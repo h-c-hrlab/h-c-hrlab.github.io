@@ -1,0 +1,16 @@
+{
+  "name": "家電のひかえ帳",
+  "short_name": "ひかえ帳",
+  "description": "家電の保証書と型番を、写真1枚で控える。こわれた時の手引きと、実家の家電も。",
+  "lang": "ja",
+  "start_url": "./?utm_source=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EDDF",
+  "theme_color": "#F3EDDF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

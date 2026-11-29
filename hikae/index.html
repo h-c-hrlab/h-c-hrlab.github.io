@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPSE6ZHVK1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function () { var sp = new URLSearchParams(location.search); sp.delete('session_id'); var q = sp.toString();
+    gtag('config', 'G-YPSE6ZHVK1', { page_location: location.origin + location.pathname + (q ? '?' + q : '') }); })();
+</script>
+<title>家電のひかえ帳｜保証書と型番を、写真1枚で控える</title>
+<meta name="description" content="家電の保証書・銘板（型番のシール）を写真に撮るだけで、1件の控えに。保証はいつまでか、壊れた時に何を伝えるか、部品の保有期間の目安、メーカーの修理窓口まで。実家の家電も。登録不要・記録は端末の中だけ。">
+<meta name="theme-color" content="#F3EDDF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;900&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --desk:#E4DDCE; --paper:#F7F2E6; --paper-2:#EFE7D4; --rule:#B9A988; --rule-2:#D6CAB0; --ink:#22304B; --ink-2:#56607A; --ink-3:#8A90A0;
+    --shu:#B23A26; --shu-soft:#F3DCD2; --ok:#3E6B4E; --ok-soft:#DDE8DA; --warn:#8C5A0E; --warn-soft:#F4E6C9;
+    --slip:#E7EEF7; --slip-rule:#9FB3D1; --slip-ink:#2B4B85;
+    --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --body:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--body);line-height:1.75;-webkit-font-smoothing:antialiased;
+    background-image:repeating-linear-gradient(0deg,rgba(90,70,40,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.03) 0 1px,transparent 1px 4px)}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0;padding:0}
+  :focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+  a{color:var(--ink)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .hide{display:none!important}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* 見出し（台紙の帯） */
+  header.top{padding:20px 0 8px}
+  .brand{display:flex;align-items:flex-end;gap:12px}
+  .seal{flex:0 0 auto;width:46px;height:46px;border:2.5px solid var(--shu);border-radius:50%;color:var(--shu);display:grid;place-items:center;font-family:var(--mincho);font-weight:900;font-size:15px;line-height:1.05;text-align:center;transform:rotate(-8deg);opacity:.9}
+  .brand h1{margin:0;font-family:var(--mincho);font-weight:900;font-size:clamp(24px,6vw,32px);letter-spacing:.08em;line-height:1.2}
+  .brand p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+  .homebar{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+  .homebar label{color:var(--ink-2)}
+  .homebar select{border:1px solid var(--rule);background:var(--paper);padding:6px 10px;border-radius:2px;min-width:9em}
+  .linkbtn{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+
+  /* 見出しの索引（伝票の耳） */
+  nav.tabs{display:flex;gap:2px;margin:14px 0 0;position:sticky;top:0;z-index:5;background:var(--desk);padding-top:6px}
+  nav.tabs button{flex:1;padding:10px 4px 8px;background:var(--paper-2);border:1px solid var(--rule);border-bottom:0;font-family:var(--mincho);font-weight:600;font-size:15px;letter-spacing:.1em;color:var(--ink-2);border-radius:3px 3px 0 0}
+  nav.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);position:relative;top:1px}
+  nav.tabs button.broken[aria-selected="true"]{background:var(--slip);color:var(--slip-ink)}
+
+  /* 台紙 */
+  .sheet{background:var(--paper);border:1px solid var(--rule);padding:18px 16px 22px;margin-bottom:22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 22px -14px rgba(60,40,10,.35)}
+  .sheet.slip{background:var(--slip);border-color:var(--slip-rule);color:var(--slip-ink)}
+  h2{font-family:var(--mincho);font-weight:900;font-size:20px;letter-spacing:.08em;margin:0 0 6px}
+  h3{font-family:var(--mincho);font-weight:600;font-size:16px;letter-spacing:.06em;margin:18px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--rule-2)}
+  .slip h3{border-color:var(--slip-rule)}
+  .lead{margin:0 0 10px;font-size:14px;color:var(--ink-2)}
+  .slip .lead{color:#4F648C}
+  .small{font-size:12.5px;color:var(--ink-2)}
+  .note{font-size:13px;border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 10px;margin:10px 0;color:#5A3F0E}
+  .note.red{border-color:var(--shu);background:var(--shu-soft);color:#6E2416}
+  .note.green{border-color:var(--ok);background:var(--ok-soft);color:#24432F}
+
+  /* ボタン（ゴム印） */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:var(--paper);font-weight:700;font-size:15px;border-radius:2px;letter-spacing:.04em}
+  .btn.main{background:var(--ink);color:var(--paper)}
+  .btn.shu{border-color:var(--shu);color:var(--shu)}
+  .btn.slipb{border-color:var(--slip-ink);color:var(--slip-ink);background:#F4F7FB}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .grow{flex:1 1 auto}
+
+  /* 残り件数（印字） */
+  .quota{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--ink-2);border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);padding:6px 2px;margin:12px 0}
+  .quota b{font-size:15px;color:var(--ink)}
+
+  /* 一覧の道具 */
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .tools input,.tools select{border:1px solid var(--rule);background:#FFFDF7;padding:8px 10px;border-radius:2px;min-height:42px}
+  .tools input{flex:1 1 12em;min-width:0}
+
+  /* 1件＝保証書の半券 */
+  .card{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;background:#FFFCF3;border:1px solid var(--rule);padding:12px 12px 12px 14px;margin:0 0 10px;text-align:left;width:100%}
+  .card::before{content:"";position:absolute;left:-1px;top:8px;bottom:8px;border-left:2px dotted var(--rule)}
+  .thumb{width:72px;height:72px;background:var(--paper-2);border:1px solid var(--rule-2);display:grid;place-items:center;overflow:hidden;font-family:var(--mincho);color:var(--ink-3);font-size:12px}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .card .k{font-family:var(--mincho);font-weight:900;font-size:17px;letter-spacing:.04em;line-height:1.3}
+  .card .m{font-size:13.5px;color:var(--ink-2);word-break:break-all}
+  .card .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+  .stamp{position:absolute;right:10px;top:10px;font-family:var(--mincho);font-weight:900;font-size:12.5px;padding:1px 7px;border:1.5px solid currentColor;border-radius:2px;transform:rotate(4deg);letter-spacing:.06em}
+  .stamp.in{color:var(--ok)} .stamp.ext{color:#2F5E8C} .stamp.out{color:var(--ink-3)} .stamp.unk{color:var(--warn)}
+  .empty{border:1px dashed var(--rule);padding:22px 14px;text-align:center;color:var(--ink-2);font-size:14px;background:rgba(255,253,245,.6)}
+
+  /* 帳票（ダイアログ） */
+  dialog{border:0;padding:0;background:transparent;max-width:min(640px,96vw);width:100%;max-height:94vh}
+  dialog::backdrop{background:rgba(30,28,20,.55)}
+  .form{background:var(--paper);border:1px solid var(--rule);padding:16px 14px 18px;max-height:92vh;overflow:auto}
+  .form h2{display:flex;justify-content:space-between;align-items:center}
+  .x{font-size:22px;line-height:1;padding:6px 8px;color:var(--ink-2)}
+  .fields{display:grid;grid-template-columns:minmax(0,1fr);border-top:1.5px solid var(--ink);margin-top:8px}
+  .f{display:grid;grid-template-columns:8.2em minmax(0,1fr);border-bottom:1px solid var(--rule)}
+  .f>span{padding:9px 8px;background:var(--paper-2);font-size:13px;font-weight:700;border-right:1px solid var(--rule);display:flex;align-items:center}
+  .f>div{padding:5px 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .f input,.f select,.f textarea{border:0;border-bottom:1px dotted var(--rule);background:transparent;padding:6px 4px;min-height:36px;width:100%;min-width:0}
+  .f textarea{resize:vertical;min-height:56px}
+  .f .yr{width:3.6em;text-align:center}
+  .pair{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;margin-right:10px}
+  .f small{color:var(--ink-2);font-size:12px}
+  .photos{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .ph{position:relative;width:96px;height:96px;border:1px solid var(--rule);background:var(--paper-2)}
+  .ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  .ph button{position:absolute;right:2px;top:2px;background:rgba(247,242,230,.92);border:1px solid var(--rule);font-size:12px;padding:0 5px}
+  .addph{width:96px;height:96px;border:1.5px dashed var(--rule);display:grid;place-items:center;text-align:center;font-size:12.5px;color:var(--ink-2);background:#FFFDF6}
+  .viewer img{max-width:100%;max-height:80vh;display:block;margin:0 auto;background:#fff}
+  .repairs{margin:6px 0 0;padding:0;list-style:none;font-size:13.5px}
+  .repairs li{border-bottom:1px dotted var(--rule);padding:4px 0;display:flex;gap:8px}
+  .repairs li span:first-child{color:var(--ink-2);white-space:nowrap}
+
+  /* こわれた（修理伝票） */
+  .pick select{width:100%;border:1px solid var(--slip-rule);background:#F8FAFD;padding:10px;min-height:46px;border-radius:2px}
+  .stepn{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border:1.5px solid var(--slip-ink);border-radius:50%;font-weight:700;font-size:13px;margin-right:6px}
+  .slip dl{margin:6px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:1px solid var(--slip-rule)}
+  .slip dt,.slip dd{margin:0;padding:6px 6px;border-bottom:1px solid var(--slip-rule);font-size:14px}
+  .slip dt{background:rgba(255,255,255,.45);font-weight:700;font-size:13px}
+  .slip dd{word-break:break-all}
+  .big{font-size:22px;font-weight:700;letter-spacing:.04em}
+  .slip textarea{width:100%;border:1px solid var(--slip-rule);background:#F8FAFD;padding:8px;min-height:72px}
+  .slip a{color:var(--slip-ink)}
+  .src{font-size:12px;color:var(--ink-2);margin-top:4px}
+  .slip .src{color:#5A6E94}
+
+  /* みとおし */
+  table.plan{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  table.plan th,table.plan td{border-bottom:1px solid var(--rule-2);padding:7px 4px;text-align:left;vertical-align:top}
+  table.plan th{font-size:12.5px;color:var(--ink-2);font-weight:700;border-bottom:1.5px solid var(--ink)}
+  table.plan td.r,table.plan th.r{text-align:right;white-space:nowrap}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);border-bottom:3px double var(--ink);padding:8px 4px;margin-top:6px}
+  .total b{font-size:22px}
+
+  /* お品書き（買い切り） */
+  .menu{border:1.5px solid var(--ink);padding:14px;background:#FFFCF3;margin-top:8px}
+  .menu ul{margin:6px 0 10px;padding-left:1.2em;font-size:14px}
+  .price{font-family:var(--mincho);font-weight:900;font-size:26px}
+  .test{display:inline-block;font-size:12px;color:var(--shu);border:1px solid var(--shu);padding:0 6px;margin-left:6px;transform:rotate(-2deg)}
+  .msg{min-height:1.4em;font-size:14px;color:var(--shu);margin:6px 0 0}
+  .code{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid var(--rule);padding:6px;background:#fff;min-height:70px}
+  .lock{font-size:12px;color:var(--shu);border:1px solid var(--shu);padding:0 5px;margin-left:4px;border-radius:2px;white-space:nowrap}
+
+  .banner{background:#FFF8E6;border:1px solid var(--warn);padding:10px 12px;margin:10px 0;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  footer{padding:6px 0 40px;font-size:12.5px;color:var(--ink-2);text-align:center}
+  footer a{color:var(--ink-2);margin:0 6px}
+
+  /* 印刷 */
+  #print{display:none}
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff}
+    body>*:not(#print){display:none!important}
+    #print{display:block;color:#000;font-family:var(--body)}
+    #print h1{font-family:var(--mincho);font-size:22pt;margin:0 0 4mm;letter-spacing:.06em}
+    #print.phone h1{font-size:30pt}
+    #print p{margin:0 0 3mm;font-size:11pt}
+    #print.phone p,#print.phone li{font-size:15pt;line-height:1.6}
+    #print table{width:100%;border-collapse:collapse;font-size:10pt}
+    #print.phone table{font-size:14pt}
+    #print th,#print td{border:1px solid #444;padding:2mm;text-align:left;vertical-align:top}
+    #print th{background:#eee}
+    #print .pf{margin-top:4mm;font-size:9pt;color:#333}
+  }
+  @media (max-width:420px){
+    .f{grid-template-columns:6.6em minmax(0,1fr)}
+    nav.tabs button{font-size:14px;letter-spacing:.04em}
+    .card{grid-template-columns:60px minmax(0,1fr)} .thumb{width:60px;height:60px}
+    .slip dl{grid-template-columns:6.4em minmax(0,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">保証<br>控</div>
+      <div><h1>家電のひかえ帳</h1><p>保証書と型番を、写真1枚で控える。実家の家電も。</p></div>
+    </div>
+    <div class="homebar">
+      <label for="home-sel">この帳面の家</label>
+      <select id="home-sel"></select>
+      <button class="linkbtn" id="btn-home-edit" type="button">名前・連絡先</button>
+      <button class="linkbtn" id="btn-home-add" type="button">家を足す</button>
+    </div>
+  </header>
+
+  <div id="banner-backup" class="banner hide"><span class="grow" id="banner-backup-text"></span><button class="btn" id="btn-banner-backup" type="button">控えを書き出す</button></div>
+  <div id="banner-home" class="banner hide"><span class="grow">ブラウザのまま使うと、しばらく開かない間に記録が消えることがあります（とくに iPhone の Safari）。<b>ホーム画面に追加</b>して開いてください。</span><button class="btn" id="btn-banner-home" type="button">やり方</button><button class="linkbtn" id="btn-banner-home-x" type="button">閉じる</button></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-list" aria-selected="true" aria-controls="pane-list">ひかえ</button>
+    <button role="tab" id="tab-broken" class="broken" aria-selected="false" aria-controls="pane-broken">こわれた</button>
+    <button role="tab" id="tab-plan" aria-selected="false" aria-controls="pane-plan">みとおし</button>
+    <button role="tab" id="tab-keep" aria-selected="false" aria-controls="pane-keep">しまう</button>
+  </nav>
+
+  <!-- ひかえ（一覧） -->
+  <section id="pane-list" class="sheet" role="tabpanel" aria-labelledby="tab-list">
+    <h2>ひかえ</h2>
+    <p class="lead">保証書・レシート・本体の銘板（型番のシール）を撮るだけで1件。品目や型番は、あとからで大丈夫です。</p>
+    <div class="row">
+      <button class="btn main" id="btn-add-photo" type="button">写真で1件ふやす</button>
+      <button class="btn" id="btn-add-blank" type="button">写真なしで書く</button>
+      <input type="file" id="file-new" accept="image/*" capture="environment" class="hide">
+    </div>
+    <div class="quota"><span id="quota-text"></span><span id="quota-plan"></span></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="さがす（品目・メーカー・型番・部屋）" aria-label="さがす">
+      <select id="sort" aria-label="並び">
+        <option value="warranty">保証が早く切れる順</option>
+        <option value="age">長く使っている順</option>
+        <option value="room">部屋ごと</option>
+        <option value="new">新しく書いた順</option>
+      </select>
+    </div>
+    <div id="list"></div>
+    <div class="note">写真で控えても、<b>保証書の原本（お店の印があるもの）は捨てないでください。</b>修理の時に原本を求められることがほとんどです。置き場所を「保証書の紙」の欄に書いておくと、探さずにすみます。</div>
+  </section>
+
+  <!-- こわれた（修理伝票） -->
+  <section id="pane-broken" class="sheet slip hide" role="tabpanel" aria-labelledby="tab-broken">
+    <h2>こわれた時</h2>
+    <p class="lead">どれが調子悪いですか。電話の前に、この伝票を上から見てください。修理するか買い替えるかは決めつけません。決めるための材料を並べます。</p>
+    <div class="note red">煙が出る・こげくさい・異常な音や熱がある時は、すぐに使うのをやめ、電源プラグを抜いてください（ガス・石油の機器は、メーカーの取扱説明書に従ってください）。</div>
+    <div class="pick"><select id="broken-sel" aria-label="こわれた家電"></select></div>
+    <div id="broken-body"></div>
+  </section>
+
+  <!-- みとおし（買い替えの積み立て） -->
+  <section id="pane-plan" class="sheet hide" role="tabpanel" aria-labelledby="tab-plan">
+    <h2>買い替えのみとおし</h2>
+    <p class="lead">国の調査で、同じ品目が平均で何年使われてから買い替えられたかをもとに、これから5年の買い替えの目安と、そのために月にいくら取っておくとよいかを出します。</p>
+    <div id="plan-body"></div>
+    <div class="note">平均は「その年に買い替えた家が、それまで使っていた年数」の平均です。<b>寿命ではありません。</b>まだ元気に動くなら、そのまま使ってください。金額は買った時の値段で計算しています（今の値段ではありません）。</div>
+    <p class="src" id="plan-src"></p>
+  </section>
+
+  <!-- しまう（控え・印刷・買い切り） -->
+  <section id="pane-keep" class="sheet hide" role="tabpanel" aria-labelledby="tab-keep">
+    <h2>しまう</h2>
+    <h3>記録が消えないように</h3>
+    <p class="lead">この帳面は、この端末のブラウザの中だけに保存されます（どこにも送りません）。そのため、ブラウザのデータを消したり、端末を替えたりすると消えます。</p>
+    <ul class="small" id="keep-status"></ul>
+    <div class="row">
+      <button class="btn main" id="btn-export" type="button">控えを書き出す（写真ごと）</button>
+      <button class="btn" id="btn-import" type="button">控えから戻す</button>
+      <input type="file" id="file-import" accept=".json,application/json" class="hide">
+    </div>
+    <p class="msg" id="keep-msg" role="status"></p>
+    <div id="howto-home" class="note green hide"></div>
+
+    <h3>紙にする</h3>
+    <p class="lead">紙の一覧は、いちばん確かな控えです。冷蔵庫の横や、保証書の箱にどうぞ。</p>
+    <div class="row">
+      <button class="btn" id="btn-print-list" type="button">一覧を印刷する</button>
+      <button class="btn" id="btn-print-phone" type="button">電話の横に貼る紙<span class="lock" id="lock-phone">買い切り</span></button>
+    </div>
+
+    <h3>保証が切れる日をカレンダーに</h3>
+    <p class="lead">保証が切れる日（30日前にお知らせ）を、スマホのカレンダーに入れるファイルを作ります。</p>
+    <button class="btn" id="btn-ics" type="button">カレンダー用のファイルを作る</button>
+    <p class="msg" id="ics-msg" role="status"></p>
+
+    <h3 id="h-menu">お品書き</h3>
+    <div class="menu">
+      <div class="row" style="justify-content:space-between"><b>買い切り</b><span><span class="price">980円</span><span class="small">（税込・1回だけ）</span><span class="test hide" id="pr-test">テスト中</span></span></div>
+      <ul>
+        <li>家を足せます（実家・別宅など）</li>
+        <li>件数が無制限（無料は30件まで）</li>
+        <li>1件に写真を何枚でも（無料は1枚）</li>
+        <li>電話の横に貼る紙（大きな字・型番と窓口の一覧）</li>
+      </ul>
+      <p class="small">無料のままでも、手引き・みとおし・カレンダー・控えの書き出し・一覧の印刷は、ずっと使えます。30件をこえても、見る・直す・消す・書き出すことはできます。月額はありません。</p>
+      <div id="buy-area" class="row"><button class="btn shu" id="btn-buy" type="button">980円で買う</button></div>
+      <div id="owned-area" class="hide"><p class="note green">買い切り済みです。ありがとうございます。</p>
+        <button class="linkbtn" id="btn-show-code" type="button">別の端末で使う（引き継ぎコード）</button>
+        <div id="code-box" class="hide"><p class="small">このコードを別の端末の「引き継ぎコードを入れる」に貼ると、買い切りが使えます。他の人には見せないでください。</p><textarea id="my-code" class="code" readonly></textarea><button class="btn" id="btn-copy" type="button">コピー</button></div>
+      </div>
+      <details class="small" style="margin-top:8px"><summary>引き継ぎコードを入れる</summary>
+        <textarea id="restore-code" class="code" placeholder="購入した端末に出るコード"></textarea>
+        <button class="btn" id="btn-restore" type="button">引き継ぐ</button>
+      </details>
+      <p class="msg" id="pr-msg" role="status"></p>
+    </div>
+
+    <h3>すべて消す</h3>
+    <button class="btn shu" id="btn-clear" type="button">この端末の帳面をすべて消す</button>
+  </section>
+
+  <footer>
+    <p>数字の出どころ：内閣府「消費動向調査」・家電公取協「補修用性能部品の保有期間」・経済産業省（確かめた日 <span id="checked-date"></span>）</p>
+    <a href="privacy.html">プライバシー</a><a href="tokushoho.html">特定商取引法の表記</a><a href="../contact.html">お問い合わせ</a>
+  </footer>
+</div>
+
+<!-- 1件の帳票 -->
+<dialog id="dlg-item" aria-labelledby="dlg-item-h">
+  <form class="form" method="dialog" id="item-form">
+    <h2 id="dlg-item-h"><span>保証書のひかえ</span><button class="x" type="button" aria-label="閉じる">×</button></h2>
+    <div class="photos" id="ed-photos"></div>
+    <input type="file" id="file-add" accept="image/*" capture="environment" class="hide">
+    <div class="fields">
+      <label class="f"><span>品目</span><div><select id="ed-kind"></select></div></label>
+      <label class="f"><span>メーカー</span><div><input id="ed-maker" list="maker-list" maxlength="40" autocomplete="off" placeholder="例：パナソニック"></div></label>
+      <label class="f"><span>型番</span><div><input id="ed-model" maxlength="60" autocomplete="off" placeholder="本体の銘板に書いてある英数字"></div></label>
+      <label class="f"><span>製造番号</span><div><input id="ed-serial" maxlength="60" autocomplete="off" placeholder="わかれば（銘板にあります）"></div></label>
+      <label class="f"><span>お買上げ日</span><div><input id="ed-bought" type="date"></div></label>
+      <label class="f"><span>お店</span><div><input id="ed-shop" maxlength="40" autocomplete="off"></div></label>
+      <label class="f"><span>値段（税込）</span><div><input id="ed-price" type="number" inputmode="numeric" min="0" max="10000000" step="1" placeholder="円"></div></label>
+      <div class="f"><span>保証</span><div><span class="pair">メーカー <input id="ed-wy" class="yr" type="number" inputmode="numeric" min="0" max="20" step="1" aria-label="メーカー保証の年数"> 年</span><span class="pair">延長保証 <input id="ed-ey" class="yr" type="number" inputmode="numeric" min="0" max="20" step="1" aria-label="延長保証の年数"> 年</span><small>どちらも保証書・延長保証の書類で確かめて入れてください。</small></div></div>
+      <label class="f"><span>保証書の紙</span><div><input id="ed-paper" maxlength="60" placeholder="例：テレビ台の引き出し・青いファイル"></div></label>
+      <label class="f"><span>部屋</span><div><input id="ed-room" maxlength="20" list="room-list" placeholder="例：台所"></div></label>
+      <label class="f" id="ed-std-row"><span>標準使用期間</span><div><input id="ed-std" class="yr" type="number" inputmode="numeric" min="1" max="40" step="1"> 年<small>本体の表示「設計上の標準使用期間」を写してください。</small></div></label>
+      <label class="f"><span>取扱説明書</span><div><input id="ed-manual" type="url" maxlength="300" placeholder="メーカーの PDF などのアドレス（https://〜）"></div></label>
+      <label class="f"><span>メモ</span><div><textarea id="ed-note" maxlength="400"></textarea></div></label>
+    </div>
+    <h3>修理・点検の記録</h3>
+    <ul class="repairs" id="ed-repairs"></ul>
+    <div class="row" style="margin-top:6px"><input id="ed-rdate" type="date" aria-label="修理の日" style="border:1px solid var(--rule);background:#FFFDF7;padding:6px;min-height:40px"><input id="ed-rtext" maxlength="120" placeholder="例：水漏れ。パッキン交換 3,300円" class="grow" style="border:1px solid var(--rule);background:#FFFDF7;padding:6px;min-height:40px;min-width:0"><button class="btn" id="btn-rep-add" type="button">足す</button></div>
+    <p class="msg" id="ed-msg" role="status"></p>
+    <div class="row" style="margin-top:14px;justify-content:space-between">
+      <button class="btn shu" id="btn-del" type="button">この控えを消す</button>
+      <button class="btn main" id="btn-save" type="button">書きとめる</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-photo" aria-label="写真"><div class="form viewer"><div class="row" style="justify-content:flex-end"><button class="x" id="btn-photo-x" type="button" aria-label="閉じる">×</button></div><img id="photo-big" alt="控えの写真"></div></dialog>
+
+<dialog id="dlg-home" aria-labelledby="dlg-home-h">
+  <form class="form" method="dialog">
+    <h2 id="dlg-home-h"><span>家の名前と連絡先</span><button class="x" type="button" aria-label="閉じる">×</button></h2>
+    <div class="fields">
+      <label class="f"><span>家の名前</span><div><input id="hm-name" maxlength="16" placeholder="例：わが家・実家"></div></label>
+      <label class="f"><span>困った時の連絡先</span><div><input id="hm-contact" maxlength="60" placeholder="例：長女 090-0000-0000（電話の横の紙にだけ出ます）"></div></label>
+    </div>
+    <p class="msg" id="hm-msg" role="status"></p>
+    <div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn shu" id="btn-home-del" type="button">この家を消す</button><button class="btn main" id="btn-home-save" type="button">書きとめる</button></div>
+  </form>
+</dialog>
+
+<datalist id="maker-list"></datalist>
+<datalist id="room-list"><option value="台所"><option value="居間"><option value="寝室"><option value="洗面所"><option value="風呂"><option value="トイレ"><option value="玄関"><option value="子ども部屋"><option value="物置"></datalist>
+<div id="print"></div>
+
+<script>
+(function () {
+  'use strict';
+  const CHECKED = '2026-11-29';
+  const KEY = 'hikae_v1', PKEY = 'hikae_premium_v1', HKEY = 'hikae_homehint_v1';
+  const PAY_API = 'https://kotei-premium.h-c-hrlab.workers.dev';
+  const LINK = 'https://buy.stripe.com/test_cNi9AT0xr5o7b7WeagfjG0g';
+  const PRICE = 980, FREE_ITEMS = 30, MIN_N = 100;
+  const SRC = {
+    cao: { name: '内閣府「消費動向調査」令和8年3月調査・第4表（二人以上の世帯、令和7年4月〜令和8年3月に買い替えた世帯）', url: 'https://www.e-stat.go.jp/stat-search/files?tstat=000001014549&toukei=00100405&cycle=0&tclass1=000001239996&tclass2=000001242596' },
+    eftc: { name: '全国家庭電気製品公正取引協議会「補修用性能部品表示対象品目と保有期間」（製造業表示規約 別表3）', url: 'https://www.eftc.or.jp/code/notation/notation_table3.html' },
+    meti: { name: '経済産業省「特定保守製品の指定の見直し」（令和3年8月1日施行）', url: 'https://www.meti.go.jp/product_safety/consumer/system/210805gaiyou.pdf' },
+    recall: { name: '消費者庁 リコール情報サイト', url: 'https://www.recall.caa.go.jp/' }
+  };
+  // 品目。avg＝平均使用年数（年）、n＝集計世帯数、fail＝買い替えの理由が故障の割合（％）、parts＝[表の品目名, 製造打ち切り後の最低年数]
+  const KINDS = [
+    { k: 'reizoko', name: '冷蔵庫', avg: 13.1, n: 243, fail: 63.8, parts: ['電気冷蔵庫', 9] },
+    { k: 'sentaku', name: '洗濯機', avg: 10.1, n: 349, fail: 76.2, parts: ['電気洗濯機', 6], std: '乾燥機能のない洗濯機' },
+    { k: 'aircon', name: 'エアコン', avg: 13.4, n: 422, fail: 66.6, parts: ['エアーコンディショナー', 9], std: 'エアコン' },
+    { k: 'tv', name: 'テレビ', avg: 10.8, n: 315, fail: 70.8, parts: ['カラーテレビ', 8] },
+    { k: 'soujiki', name: '掃除機', avg: 7.4, n: 329, fail: 69, parts: ['電気掃除機', 6] },
+    { k: 'renji', name: '電子レンジ・オーブンレンジ', parts: ['電子レンジ', 8] },
+    { k: 'suihan', name: '炊飯器', parts: ['電気釜', 6], partsNote: '表に「炊飯器」の名前はなく、近い品目の「電気釜」の年数です。' },
+    { k: 'pot', name: '電気ポット', parts: ['電気ポット', 5] },
+    { k: 'toaster', name: 'トースター', parts: ['トースター', 5] },
+    { k: 'pc', name: 'パソコン', avg: 7.7, n: 364, fail: 39 },
+    { k: 'recorder', name: 'ブルーレイ・DVDレコーダー', n: 75 },
+    { k: 'senpuki', name: '扇風機・サーキュレーター', parts: ['扇風機', 8], std: '扇風機' },
+    { k: 'kankisen', name: '換気扇', parts: ['換気扇', 6], std: '換気扇' },
+    { k: 'estove', name: '電気ストーブ', parts: ['電気ストーブ', 6] },
+    { k: 'kotatsu', name: 'こたつ', parts: ['電気コタツ', 6] },
+    { k: 'oilstove', name: '石油ストーブ（開放式）', parts: ['開放式石油ストーブ', 6] },
+    { k: 'oilff', name: '石油ストーブ（屋外排気式・FF式）', parts: ['屋外排気式石油ストーブ', 7], was: 'FF式石油温風暖房機' },
+    { k: 'oilboiler', name: '石油給湯機', tokutei: true },
+    { k: 'oilfuro', name: '石油ふろがま', tokutei: true },
+    { k: 'gasboiler', name: 'ガス給湯器・ガスふろがま', was: '屋内式のガス瞬間湯沸器・ガスふろがま' },
+    { k: 'shokusen', name: '食器洗い乾燥機', was: 'ビルトイン式の電気食器洗機' },
+    { k: 'bathdry', name: '浴室乾燥機・衣類乾燥機', was: '浴室用の電気乾燥機' },
+    { k: 'benza', name: '温水洗浄便座' },
+    { k: 'iron', name: 'アイロン', parts: ['アイロン', 5] },
+    { k: 'air', name: '空気清浄機・加湿器・除湿機' },
+    { k: 'cook', name: 'IHクッキングヒーター・コンロ' },
+    { k: 'camera', name: 'デジタルカメラ', n: 37 },
+    { k: 'bike', name: '電動アシスト自転車', n: 31 },
+    { k: 'other', name: 'その他' }
+  ];
+  const KMAP = Object.fromEntries(KINDS.map((x) => [x.k, x]));
+  // メーカーの修理・サポートの入口（2026-11-29 に公式ページの表示を確認）
+  const MAKERS = [
+    ['パナソニック', 'https://panasonic.jp/support/'], ['日立', 'https://kadenfan.hitachi.co.jp/support/'], ['東芝', 'https://www.toshiba-lifestyle.com/jp/support/'],
+    ['シャープ', 'https://jp.sharp/support/'], ['三菱電機', 'https://www.mitsubishielectric.co.jp/support/index.html'], ['ダイキン', 'https://www.daikincc.com/index.html'],
+    ['ソニー', 'https://www.sony.jp/support/'], ['アイリスオーヤマ', 'https://www.irisohyama.co.jp/support/'], ['象印', 'https://www.zojirushi.co.jp/toiawase/'],
+    ['タイガー', 'https://www.tiger-corporation.com/ja/jpn/support/'], ['ダイソン', 'https://www.dyson.co.jp/support'], ['富士通ゼネラル', 'https://www.generalww.com/jp/support/'],
+    ['リンナイ', 'https://www.rinnai.co.jp/contact/'], ['ノーリツ', 'https://www.noritz.co.jp/support/'], ['コロナ', 'https://www.corona.co.jp/support/']
+  ];
+  const ALIAS = { 'panasonic': 'パナソニック', 'ナショナル': 'パナソニック', 'hitachi': '日立', '日立製作所': '日立', 'toshiba': '東芝', 'sharp': 'シャープ', 'mitsubishi': '三菱電機', '三菱': '三菱電機', 'daikin': 'ダイキン', 'sony': 'ソニー', 'iris': 'アイリスオーヤマ', 'アイリス': 'アイリスオーヤマ', 'zojirushi': '象印', '象印マホービン': '象印', 'tiger': 'タイガー', 'タイガー魔法瓶': 'タイガー', 'dyson': 'ダイソン', 'general': '富士通ゼネラル', 'fujitsu': '富士通ゼネラル', 'ゼネラル': '富士通ゼネラル', 'rinnai': 'リンナイ', 'noritz': 'ノーリツ', 'corona': 'コロナ' };
+
+  const $ = (id) => document.getElementById(id);
+  const track = (n, p) => { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const pad = (n) => String(n).padStart(2, '0');
+  const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const parseDate = (s) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null; const d = new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); return isNaN(d) ? null : d; };
+  const addYears = (d, y) => { const x = new Date(d); x.setFullYear(x.getFullYear() + y); x.setDate(x.getDate() - 1); return x; };
+  const jp = (d) => d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  const yen = (n) => Math.round(n).toLocaleString('ja-JP') + '円';
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const kindName = (it) => (it.kind && KMAP[it.kind] ? KMAP[it.kind].name : '品目まだ');
+  const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+
+  // ---- 保存（記録は localStorage、写真は IndexedDB） ----
+  let db = { v: 1, homes: [{ id: 'h1', name: 'わが家', contact: '' }], cur: 'h1', items: [], backupAt: null, backupCount: 0 };
+  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.items) && Array.isArray(v.homes) && v.homes.length) db = Object.assign(db, v); } catch (e) {}
+  if (!db.homes.some((h) => h.id === db.cur)) db.cur = db.homes[0].id;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { alert('保存できませんでした。端末の空きが足りない可能性があります。'); return false; } };
+  let prem = null; try { prem = JSON.parse(localStorage.getItem(PKEY) || 'null'); } catch (e) {}
+  const savePrem = () => { try { if (prem) localStorage.setItem(PKEY, JSON.stringify(prem)); else localStorage.removeItem(PKEY); } catch (e) {} };
+  const owned = () => !!(prem && prem.premium && prem.plan === 'hikae_lifetime');
+
+  let idbP = null;
+  function idb() {
+    if (!idbP) idbP = new Promise((res, rej) => { const r = indexedDB.open('hikae', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    return idbP;
+  }
+  async function tx(mode, fn) { const d = await idb(); return new Promise((res, rej) => { const t = d.transaction('photos', mode); const s = t.objectStore('photos'); const out = fn(s); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); }
+  const putPhoto = (id, blob) => tx('readwrite', (s) => { s.put({ id, blob }); });
+  const getPhoto = async (id) => { const r = await tx('readonly', (s) => s.get(id)); return r ? r.blob : null; };
+  const delPhoto = (id) => tx('readwrite', (s) => { s.delete(id); });
+  const clearPhotos = () => tx('readwrite', (s) => { s.clear(); });
+  const urlCache = new Map();
+  async function photoURL(id) { if (urlCache.has(id)) return urlCache.get(id); const b = await getPhoto(id); if (!b) return null; const u = URL.createObjectURL(b); urlCache.set(id, u); return u; }
+
+  // 写真を縮める（長い辺 1200px の JPEG）
+  async function shrink(file) {
+    if (!file || !/^image\//.test(file.type || 'image/')) throw new Error('not_image');
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      const s = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      return await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('blob'))), 'image/jpeg', 0.72));
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function askPersist() { try { if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); } catch (e) {} }
+
+  // ---- 計算 ----
+  const curItems = () => db.items.filter((it) => it.home === db.cur);
+  function warranty(it) {
+    const b = parseDate(it.bought); if (!b) return { st: 'unk' };
+    const t = today(), wy = +it.wy || 0, ey = +it.ey || 0;
+    const mEnd = wy > 0 ? addYears(b, wy) : null, eEnd = ey > 0 ? addYears(b, ey) : null;
+    if (!mEnd && !eEnd) return { st: 'unk', b };
+    if (mEnd && t <= mEnd) return { st: 'in', end: mEnd, mEnd, eEnd, b };
+    if (eEnd && t <= eEnd) return { st: 'ext', end: eEnd, mEnd, eEnd, b };
+    return { st: 'out', end: eEnd && (!mEnd || eEnd > mEnd) ? eEnd : mEnd, mEnd, eEnd, b };
+  }
+  const yearsUsed = (it) => { const b = parseDate(it.bought); return b ? (today() - b) / (365.2425 * 86400000) : null; };
+  const fmtYears = (y) => (y < 1 ? Math.max(0, Math.floor(y * 12)) + 'か月' : (Math.floor(y * 10) / 10).toFixed(1).replace(/\.0$/, '') + '年');
+  function monthsLeft(end) { const t = today(); return (end.getFullYear() - t.getFullYear()) * 12 + (end.getMonth() - t.getMonth()) + (end.getDate() >= t.getDate() ? 0 : -1); }
+  const canonMaker = (m) => { const s = String(m || '').trim(); if (!s) return ''; const low = s.toLowerCase(); if (ALIAS[low]) return ALIAS[low]; if (ALIAS[s]) return ALIAS[s]; const hit = MAKERS.find(([n]) => s.indexOf(n) >= 0); return hit ? hit[0] : s; };
+  const makerURL = (m) => { const c = canonMaker(m); const hit = MAKERS.find(([n]) => n === c); return hit ? hit[1] : null; };
+  const photoLimit = () => (owned() ? 50 : 1);
+
+  // ---- 画面 ----
+  const TABS = ['list', 'broken', 'plan', 'keep'];
+  function showTab(name) {
+    TABS.forEach((t) => { $('tab-' + t).setAttribute('aria-selected', t === name ? 'true' : 'false'); $('pane-' + t).classList.toggle('hide', t !== name); });
+    if (name === 'broken') { renderBroken(); track('broken_open', {}); }
+    if (name === 'plan') { renderPlan(); track('plan_open', {}); }
+    if (name === 'keep') renderKeep();
+  }
+  TABS.forEach((t) => $('tab-' + t).addEventListener('click', () => showTab(t)));
+
+  function renderHomes() {
+    const sel = $('home-sel'); sel.textContent = '';
+    db.homes.forEach((h) => { const o = document.createElement('option'); o.value = h.id; o.textContent = h.name + '（' + db.items.filter((i) => i.home === h.id).length + '件）'; sel.append(o); });
+    sel.value = db.cur;
+  }
+  function renderQuota() {
+    const n = db.items.length;
+    if (owned()) { $('quota-text').textContent = 'この家 ' + curItems().length + '件 ／ ぜんぶで ' + n + '件'; $('quota-plan').textContent = '買い切り・無制限'; }
+    else { $('quota-text').innerHTML = '無料は<b class="num">' + FREE_ITEMS + '</b>件まで。いま <b class="num">' + n + '</b>件（あと <b class="num">' + Math.max(0, FREE_ITEMS - n) + '</b>件）'; $('quota-plan').textContent = '写真は1件に1枚'; }
+  }
+  function sortItems(arr) {
+    const s = $('sort').value, a = arr.slice();
+    if (s === 'warranty') { const key = (it) => { const w = warranty(it); return w.st === 'in' || w.st === 'ext' ? w.end.getTime() : w.st === 'unk' ? 9e15 : 8e15 + (w.end ? w.end.getTime() / 1e3 : 0); }; a.sort((x, y) => key(x) - key(y)); }
+    else if (s === 'age') a.sort((x, y) => (yearsUsed(y) ?? -1) - (yearsUsed(x) ?? -1));
+    else if (s === 'room') a.sort((x, y) => (x.room || '〜').localeCompare(y.room || '〜', 'ja') || kindName(x).localeCompare(kindName(y), 'ja'));
+    else a.sort((x, y) => (y.created || 0) - (x.created || 0));
+    return a;
+  }
+  function stampFor(w) {
+    const t = today();
+    if (w.st === 'in') return ['in', 'メーカー保証 あと' + Math.max(0, monthsLeft(w.end)) + 'か月'];
+    if (w.st === 'ext') return ['ext', '延長保証 あと' + Math.max(0, monthsLeft(w.end)) + 'か月'];
+    if (w.st === 'out') return ['out', '保証切れ'];
+    return ['unk', '保証 未記入'];
+  }
+  function renderList() {
+    renderQuota();
+    const q = $('q').value.trim().toLowerCase();
+    let arr = curItems();
+    if (q) arr = arr.filter((it) => [kindName(it), it.maker, it.model, it.room, it.shop, it.note, it.serial].join(' ').toLowerCase().indexOf(q) >= 0);
+    arr = sortItems(arr);
+    const box = $('list'); box.textContent = '';
+    if (!curItems().length) { const d = document.createElement('div'); d.className = 'empty'; d.innerHTML = 'まだ控えがありません。<br>まずは冷蔵庫か洗濯機の、<b>保証書</b>か<b>本体の銘板（型番のシール）</b>を撮ってみてください。'; box.append(d); return; }
+    if (!arr.length) { const d = document.createElement('div'); d.className = 'empty'; d.textContent = '「' + $('q').value + '」に当たる控えはありません。'; box.append(d); return; }
+    let lastRoom = null;
+    arr.forEach((it) => {
+      if ($('sort').value === 'room' && (it.room || '') !== lastRoom) { lastRoom = it.room || ''; const h = document.createElement('h3'); h.textContent = lastRoom || '部屋の記入なし'; box.append(h); }
+      const w = warranty(it), [cls, label] = stampFor(w), y = yearsUsed(it);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.dataset.id = it.id;
+      b.innerHTML = '<div class="thumb">' + (it.photos && it.photos.length ? '' : '写真<br>なし') + '</div><div><div class="k">' + esc(kindName(it)) + '</div><div class="m">' + esc([it.maker, it.model].filter(Boolean).join('　') || '型番まだ') + '</div><div class="meta"><span>お買上げ ' + (w.b ? esc(jp(w.b)) : '未記入') + '</span>' + (y != null ? '<span>使って ' + fmtYears(y) + '</span>' : '') + (it.room ? '<span>' + esc(it.room) + '</span>' : '') + '</div></div><span class="stamp ' + cls + '">' + esc(label) + '</span>';
+      b.addEventListener('click', () => openItem(it.id));
+      box.append(b);
+      if (it.photos && it.photos.length) photoURL(it.photos[0]).then((u) => { if (u) { const im = new Image(); im.alt = ''; im.src = u; const th = b.querySelector('.thumb'); th.textContent = ''; th.append(im); } });
+    });
+  }
+  $('q').addEventListener('input', renderList);
+  $('sort').addEventListener('change', renderList);
+
+  // ---- 追加 ----
+  function canAdd() { if (owned() || db.items.length < FREE_ITEMS) return true; track('limit_reached', { count: db.items.length }); alert('無料で書けるのは' + FREE_ITEMS + '件までです。今までの控えは、見る・直す・消す・書き出すことがずっとできます。件数を増やすには「しまう」の買い切りをご覧ください。'); return false; }
+  $('btn-add-photo').addEventListener('click', () => { if (canAdd()) $('file-new').click(); });
+  $('btn-add-blank').addEventListener('click', () => { if (!canAdd()) return; const it = newItem(); openItem(it.id, true); });
+  function newItem() {
+    const it = { id: newId(), home: db.cur, kind: '', maker: '', model: '', serial: '', bought: '', shop: '', price: null, wy: 1, ey: 0, paper: '', room: '', std: null, manual: '', note: '', repairs: [], photos: [], created: Date.now(), draft: true };
+    db.items.push(it); return it;
+  }
+  $('file-new').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!canAdd()) return;
+    try { const blob = await shrink(f); const pid = newId(); await putPhoto(pid, blob); const it = newItem(); it.photos.push(pid); askPersist(); openItem(it.id, true); }
+    catch (x) { alert('この写真は読み込めませんでした。別の写真でお試しください。'); }
+  });
+
+  // ---- 1件の帳票 ----
+  let editing = null;
+  const kindSel = $('ed-kind');
+  (function fillKinds() { const o0 = document.createElement('option'); o0.value = ''; o0.textContent = '（あとで選ぶ）'; kindSel.append(o0); KINDS.forEach((x) => { const o = document.createElement('option'); o.value = x.k; o.textContent = x.name; kindSel.append(o); }); const dl = $('maker-list'); MAKERS.forEach(([n]) => { const o = document.createElement('option'); o.value = n; dl.append(o); }); })();
+  function toggleStd() { const k = KMAP[kindSel.value]; $('ed-std-row').classList.toggle('hide', !(k && k.std)); }
+  kindSel.addEventListener('change', toggleStd);
+  function openItem(id, isNew) {
+    const it = db.items.find((x) => x.id === id); if (!it) return;
+    editing = it;
+    kindSel.value = it.kind || ''; $('ed-maker').value = it.maker || ''; $('ed-model').value = it.model || ''; $('ed-serial').value = it.serial || ''; $('ed-bought').value = it.bought || ''; $('ed-shop').value = it.shop || '';
+    $('ed-price').value = it.price != null ? it.price : ''; $('ed-wy').value = it.wy != null ? it.wy : ''; $('ed-ey').value = it.ey || ''; $('ed-paper').value = it.paper || ''; $('ed-room').value = it.room || ''; $('ed-std').value = it.std || ''; $('ed-manual').value = it.manual || ''; $('ed-note').value = it.note || '';
+    $('ed-rdate').value = ymd(today()); $('ed-rtext').value = ''; $('ed-msg').textContent = isNew ? '写真を見ながら、わかるところだけ書いてください。あとからでも直せます。' : '';
+    toggleStd(); renderEdPhotos(); renderRepairs();
+    $('dlg-item').showModal();
+  }
+  function renderEdPhotos() {
+    const box = $('ed-photos'); box.textContent = ''; const it = editing;
+    it.photos.forEach((pid) => {
+      const d = document.createElement('div'); d.className = 'ph'; const im = new Image(); im.alt = '控えの写真'; d.append(im);
+      photoURL(pid).then((u) => { if (u) im.src = u; });
+      im.addEventListener('click', () => { photoURL(pid).then((u) => { $('photo-big').src = u || ''; $('dlg-photo').showModal(); }); });
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '消す'; x.setAttribute('aria-label', 'この写真を消す');
+      x.addEventListener('click', async () => { if (!confirm('この写真を消しますか？')) return; it.photos = it.photos.filter((p) => p !== pid); await delPhoto(pid).catch(() => {}); urlCache.delete(pid); if (!it.draft) save(); renderEdPhotos(); renderList(); });
+      d.append(x); box.append(d);
+    });
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'addph';
+    if (it.photos.length < photoLimit()) { add.innerHTML = '＋写真<br><span class="small">保証書・レシート・銘板</span>'; add.addEventListener('click', () => $('file-add').click()); }
+    else if (!owned()) { add.innerHTML = '2枚目からは<br>買い切り'; add.addEventListener('click', () => { $('dlg-item').close(); showTab('keep'); $('h-menu').scrollIntoView({ behavior: 'smooth' }); track('premium_interest', { from: 'photo' }); }); }
+    else { add.disabled = true; add.textContent = 'これ以上は足せません'; }
+    box.append(add);
+  }
+  $('file-add').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f || !editing) return;
+    if (editing.photos.length >= photoLimit()) return;
+    try { const blob = await shrink(f); const pid = newId(); await putPhoto(pid, blob); editing.photos.push(pid); if (!editing.draft) save(); renderEdPhotos(); renderList(); askPersist(); }
+    catch (x) { $('ed-msg').textContent = 'この写真は読み込めませんでした。'; }
+  });
+  function renderRepairs() {
+    const ul = $('ed-repairs'); ul.textContent = '';
+    (editing.repairs || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)).forEach((r) => {
+      const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = r.date ? jp(parseDate(r.date) || today()) : ''; const b = document.createElement('span'); b.className = 'grow'; b.textContent = r.text;
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'linkbtn'; x.textContent = '消す'; x.addEventListener('click', () => { editing.repairs = editing.repairs.filter((z) => z !== r); renderRepairs(); });
+      li.append(a, b, x); ul.append(li);
+    });
+    if (!editing.repairs.length) { const li = document.createElement('li'); li.className = 'small'; li.textContent = 'まだありません。修理した日と内容・費用を書いておくと、次に壊れた時の判断材料になります。'; ul.append(li); }
+  }
+  $('btn-rep-add').addEventListener('click', () => { const t = $('ed-rtext').value.trim(); if (!t) { $('ed-msg').textContent = '修理の内容を書いてください。'; return; } editing.repairs.push({ date: $('ed-rdate').value || '', text: t.slice(0, 120) }); $('ed-rtext').value = ''; renderRepairs(); });
+  const intOr = (v, lo, hi) => { if (v === '' || v == null) return null; const n = Math.round(+v); return isFinite(n) && n >= lo && n <= hi ? n : NaN; };
+  $('btn-save').addEventListener('click', () => {
+    const it = editing; if (!it) return;
+    const price = intOr($('ed-price').value, 0, 10000000), wy = intOr($('ed-wy').value, 0, 20), ey = intOr($('ed-ey').value, 0, 20), std = intOr($('ed-std').value, 1, 40);
+    if ([price, wy, ey, std].some((x) => Number.isNaN(x))) { $('ed-msg').textContent = '数字の欄に、入れられない値があります（保証は0〜20年、標準使用期間は1〜40年）。'; return; }
+    const bought = $('ed-bought').value; if (bought && (!parseDate(bought) || parseDate(bought) > today())) { $('ed-msg').textContent = 'お買上げ日は、今日より前の日付にしてください。'; return; }
+    const man = $('ed-manual').value.trim(); if (man && !/^https:\/\/[^\s]+$/.test(man)) { $('ed-msg').textContent = '取扱説明書のアドレスは https:// で始まるものを入れてください。'; return; }
+    const wasDraft = !!it.draft;
+    Object.assign(it, { kind: kindSel.value, maker: $('ed-maker').value.trim(), model: $('ed-model').value.trim(), serial: $('ed-serial').value.trim(), bought, shop: $('ed-shop').value.trim(), price, wy: wy == null ? 0 : wy, ey: ey == null ? 0 : ey, paper: $('ed-paper').value.trim(), room: $('ed-room').value.trim(), std: KMAP[kindSel.value] && KMAP[kindSel.value].std ? std : null, manual: man, note: $('ed-note').value.trim() });
+    delete it.draft;
+    if (!save()) return;
+    if (wasDraft) track('item_add', { kind: it.kind || 'none', photo: it.photos.length ? 1 : 0, count: db.items.length });
+    $('dlg-item').close(); renderAll(); nudge();
+  });
+  $('btn-del').addEventListener('click', async () => {
+    const it = editing; if (!it) return;
+    if (!it.draft && !confirm('「' + kindName(it) + '」の控えを消しますか？ 写真も消えます。元に戻せません。')) return;
+    for (const p of it.photos) { await delPhoto(p).catch(() => {}); urlCache.delete(p); }
+    db.items = db.items.filter((x) => x !== it); if (!it.draft) track('item_delete', {}); editing = null; save(); $('dlg-item').close(); renderAll();
+  });
+  $('dlg-item').addEventListener('close', async () => {
+    // 書きとめずに閉じた新しい控えは捨てる
+    const it = editing; if (it && it.draft) { for (const p of it.photos) { await delPhoto(p).catch(() => {}); urlCache.delete(p); } db.items = db.items.filter((x) => x !== it); }
+    editing = null; renderAll();
+  });
+  $('btn-photo-x').addEventListener('click', () => $('dlg-photo').close());
+  // 入力中に Enter を押しても、帳票が閉じて書きかけが消えないように
+  document.querySelectorAll('dialog form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
+  document.querySelectorAll('dialog .x').forEach((x) => x.addEventListener('click', () => x.closest('dialog').close()));
+
+  // ---- 家 ----
+  $('home-sel').addEventListener('change', () => { db.cur = $('home-sel').value; save(); renderAll(); });
+  let homeEditing = null;
+  function openHome(h) { homeEditing = h; $('hm-name').value = h.name; $('hm-contact').value = h.contact || ''; $('hm-msg').textContent = ''; $('btn-home-del').classList.toggle('hide', db.homes.length < 2); $('dlg-home').showModal(); }
+  $('btn-home-edit').addEventListener('click', () => openHome(db.homes.find((h) => h.id === db.cur)));
+  $('btn-home-add').addEventListener('click', () => {
+    if (!owned()) { track('premium_interest', { from: 'home' }); alert('家を足す（実家・別宅など）のは、買い切りでできます。「しまう」のお品書きをご覧ください。'); showTab('keep'); $('h-menu').scrollIntoView({ behavior: 'smooth' }); return; }
+    const h = { id: 'h' + newId(), name: '実家', contact: '' }; db.homes.push(h); db.cur = h.id; save(); renderAll(); track('home_add', {}); openHome(h);
+  });
+  $('btn-home-save').addEventListener('click', () => { const n = $('hm-name').value.trim(); if (!n) { $('hm-msg').textContent = '家の名前を入れてください。'; return; } homeEditing.name = n.slice(0, 16); homeEditing.contact = $('hm-contact').value.trim().slice(0, 60); save(); $('dlg-home').close(); renderAll(); });
+  $('btn-home-del').addEventListener('click', async () => {
+    const h = homeEditing; const its = db.items.filter((i) => i.home === h.id);
+    if (!confirm('「' + h.name + '」と、その控え ' + its.length + '件を消しますか？ 元に戻せません。')) return;
+    for (const it of its) for (const p of it.photos) await delPhoto(p).catch(() => {});
+    db.items = db.items.filter((i) => i.home !== h.id); db.homes = db.homes.filter((x) => x !== h); db.cur = db.homes[0].id; save(); $('dlg-home').close(); renderAll();
+  });
+
+  // ---- こわれた ----
+  let brokenId = null;
+  function renderBroken() {
+    const sel = $('broken-sel'), arr = sortItems(curItems()); sel.textContent = '';
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = arr.length ? '― どれが調子悪いですか ―' : '（まだ控えがありません）'; sel.append(o0);
+    arr.forEach((it) => { const o = document.createElement('option'); o.value = it.id; o.textContent = kindName(it) + (it.room ? '（' + it.room + '）' : '') + (it.model ? '　' + it.model : ''); sel.append(o); });
+    if (brokenId && arr.some((x) => x.id === brokenId)) sel.value = brokenId; else brokenId = null;
+    drawBroken();
+  }
+  $('broken-sel').addEventListener('change', () => { brokenId = $('broken-sel').value || null; drawBroken(); if (brokenId) track('broken_pick', { kind: (db.items.find((x) => x.id === brokenId) || {}).kind || 'none' }); });
+  function drawBroken() {
+    const box = $('broken-body'); box.textContent = '';
+    const it = db.items.find((x) => x.id === brokenId); if (!it) return;
+    const K = KMAP[it.kind] || null, w = warranty(it), y = yearsUsed(it), h = [];
+    // 1 保証
+    h.push('<h3><span class="stepn">1</span>保証の目安</h3>');
+    if (w.st === 'unk') h.push('<p>お買上げ日か保証の年数が書かれていないので、わかりません。保証書を出して確かめてください。</p>');
+    else {
+      h.push('<dl><dt>お買上げ日</dt><dd>' + esc(jp(w.b)) + '（使って ' + fmtYears(y) + '）</dd>' + (w.mEnd ? '<dt>メーカー保証</dt><dd>' + esc(jp(w.mEnd)) + ' まで' + (w.st === 'in' ? '<b>（期間内の見込み）</b>' : '（過ぎています）') + '</dd>' : '') + (w.eEnd ? '<dt>延長保証</dt><dd>' + esc(jp(w.eEnd)) + ' まで' + (today() <= w.eEnd ? '<b>（期間内の見込み）</b>' : '（過ぎています）') + (it.shop ? '・' + esc(it.shop) : '') + '</dd>' : '') + '</dl>');
+      if (w.st === 'in') h.push('<p>まず<b>お買い上げのお店か、メーカーの窓口</b>へ。保証書の原本（お店の印つき）を用意してください。</p>');
+      else if (w.st === 'ext') h.push('<p>メーカーの保証は過ぎていますが、<b>延長保証</b>が使える見込みです。延長保証の窓口（お店）へ。延長保証の書類か会員証を用意してください。</p>');
+      else h.push('<p>保証の期間は過ぎている見込みです。修理は有料になることが多いので、<b>見積もり</b>を先に聞きましょう。</p>');
+      h.push('<p class="small">保証の中でも、使い方による故障・消耗品・出張料などは対象外のことがあります。条件は保証書の裏面（無料修理規定）で確かめてください。</p>');
+    }
+    // 2 電話の前に
+    h.push('<h3><span class="stepn">2</span>電話の前に、手元に</h3><dl>' +
+      '<dt>品目</dt><dd class="big">' + esc(kindName(it)) + '</dd>' +
+      '<dt>メーカー</dt><dd class="big">' + esc(it.maker || '―') + '</dd>' +
+      '<dt>型番</dt><dd class="big num">' + esc(it.model || '―（本体の銘板を見てください）') + '</dd>' +
+      (it.serial ? '<dt>製造番号</dt><dd class="num">' + esc(it.serial) + '</dd>' : '') +
+      '<dt>お買上げ</dt><dd>' + (w.b ? esc(jp(w.b)) : '―') + (it.shop ? '・' + esc(it.shop) : '') + '</dd>' +
+      '<dt>保証書の紙</dt><dd>' + esc(it.paper || '―（置き場所が書かれていません）') + '</dd></dl>');
+    h.push('<label class="small" for="symptom">いつから・どんな様子か（電話で聞かれます）</label><textarea id="symptom" maxlength="300" placeholder="例：11月28日の夜から、冷蔵室が冷えない。音はする。">' + esc(it.symptom || '') + '</textarea>');
+    // 3 部品
+    h.push('<h3><span class="stepn">3</span>修理の部品があるか</h3>');
+    if (K && K.parts) h.push('<p>この品目（表では「' + esc(K.parts[0]) + '」）の修理用の部品は、メーカーが<b>製造を打ち切ってから最低 ' + K.parts[1] + '年</b>は持っておくことになっています（業界の決まり）。' + (K.partsNote ? esc(K.partsNote) : '') + '</p><p class="small">数え始めは<b>買った日ではなく、その型番の製造を打ち切った時</b>です。メーカーによっては、もっと長く持っています。製造を終えた時期は、メーカーの窓口で型番を伝えて確かめてください。</p><p class="src">出典：<a href="' + SRC.eftc.url + '" target="_blank" rel="noopener">' + esc(SRC.eftc.name) + '</a></p>');
+    else h.push('<p>この品目は、業界の表に年数がありません。部品があるかどうかは、メーカーの窓口で型番を伝えて確かめてください。</p>');
+    // 4 平均
+    h.push('<h3><span class="stepn">4</span>ほかの家では、何年で買い替えたか</h3>');
+    if (K && K.avg && K.n >= MIN_N) {
+      h.push('<p>この1年に' + esc(K.name) + 'を買い替えた家では、それまで<b>平均 ' + K.avg + '年</b>使っていました' + (y != null ? '（この' + esc(K.name) + 'は ' + fmtYears(y) + '）' : '') + '。買い替えた理由の ' + K.fail + '% が「故障」でした。</p><p class="small">平均であって、寿命ではありません。集計した世帯は ' + K.n + '世帯です。</p><p class="src">出典：<a href="' + SRC.cao.url + '" target="_blank" rel="noopener">' + esc(SRC.cao.name) + '</a></p>');
+    } else if (K && K.n && K.n < MIN_N) h.push('<p>国の調査はありますが、集計した世帯が ' + K.n + '世帯と少ないため、ここでは使いません。</p>');
+    else h.push('<p>この品目は、国の調査（消費動向調査）の対象ではありません。</p>');
+    // 5 安全
+    const safe = [];
+    if (K && K.std) safe.push(it.std ? (y != null && y > it.std ? '<p class="note red">本体に表示された「設計上の標準使用期間」' + it.std + '年を過ぎています。古くなった部品から発火などの事故が起きるおそれがあると、表示で注意されています。点検や買い替えを考えてください。</p>' : '<p>本体に表示された「設計上の標準使用期間」は ' + it.std + '年です' + (y != null ? '（いま ' + fmtYears(y) + '）' : '') + '。</p>') : '<p class="small">' + esc(K.std) + 'には、本体に「設計上の標準使用期間」が表示されています（2009年4月に始まった制度）。控えの「標準使用期間」の欄に写しておくと、過ぎた時にここでお知らせします。</p>');
+    if (K && K.tokutei) safe.push('<p class="note">' + esc(K.name) + 'は「特定保守製品」です。メーカーへの所有者登録をしておくと、点検の時期にメーカーから案内が届きます。登録したかわからない時は、メーカーに型番を伝えて確かめてください。</p><p class="src">出典：<a href="' + SRC.meti.url + '" target="_blank" rel="noopener">' + esc(SRC.meti.name) + '</a></p>');
+    if (K && K.was) safe.push('<p class="small">' + esc(K.was) + 'は、以前は「特定保守製品」でしたが、令和3年8月1日に外れました。いまは法律による点検の案内の対象ではありません。<a href="' + SRC.meti.url + '" target="_blank" rel="noopener">経済産業省の資料</a></p>');
+    safe.push('<p>リコール（回収・無料修理）になっていないかは、<a href="' + SRC.recall.url + '" target="_blank" rel="noopener">消費者庁のリコール情報サイト</a>で型番をさがせます。</p>');
+    h.push('<h3><span class="stepn">5</span>安全のこと</h3>' + safe.join(''));
+    // 6 窓口
+    const mu = makerURL(it.maker);
+    h.push('<h3><span class="stepn">6</span>窓口</h3>' + (mu ? '<p><a class="btn slipb" href="' + esc(mu) + '" target="_blank" rel="noopener">' + esc(canonMaker(it.maker)) + 'の修理・サポート</a></p><p class="small">メーカーの公式ページの入口です（' + CHECKED.replace(/-/g, '/') + ' に確かめました）。</p>' : '<p>' + (it.maker ? esc(it.maker) + 'の公式ページの「修理」「サポート」から申し込めます。' : 'メーカーを書いておくと、主なメーカーは窓口の入口を出します。') + '</p>') + (it.manual ? '<p><a href="' + esc(it.manual) + '" target="_blank" rel="noopener">取扱説明書（書きとめたアドレス）</a>　「故障かな？と思ったら」の欄も見てください。</p>' : '') +
+      '<p class="note">電話や訪問で「点検に来ました」「無料で見ます」と言われても、その場で頼まないでください。困った時は消費者ホットライン <b>188</b> へ。</p>');
+    h.push('<div class="row" style="margin-top:10px"><button class="btn slipb" type="button" id="btn-b-edit">この控えを開く・修理の記録を足す</button></div>');
+    box.innerHTML = h.join('');
+    $('symptom').addEventListener('change', (e) => { it.symptom = e.target.value.slice(0, 300); save(); });
+    $('btn-b-edit').addEventListener('click', () => openItem(it.id));
+  }
+
+  // ---- みとおし ----
+  function renderPlan() {
+    const box = $('plan-body'); box.textContent = '';
+    const arr = curItems(), up = [], past = [], skip = [];
+    const t = today(), horizon = new Date(t); horizon.setFullYear(horizon.getFullYear() + 5);
+    arr.forEach((it) => {
+      const K = KMAP[it.kind], b = parseDate(it.bought);
+      if (!K || !K.avg || K.n < MIN_N) { skip.push([it, '国の調査に平均がない品目']); return; }
+      if (!b) { skip.push([it, 'お買上げ日がない']); return; }
+      const at = new Date(b); at.setMonth(at.getMonth() + Math.round(K.avg * 12));
+      if (at <= t) { past.push([it, at]); return; }
+      if (at > horizon) { skip.push([it, '5年より先（' + at.getFullYear() + '年ごろ）']); return; }
+      if (it.price == null) { up.push([it, at, null]); return; }
+      const m = Math.max(1, monthsLeft(at)); up.push([it, at, it.price / m]);
+    });
+    if (!arr.length) { box.innerHTML = '<div class="empty">控えがまだありません。品目とお買上げ日・値段を書くと、ここに出ます。</div>'; return; }
+    up.sort((a, b) => a[1] - b[1]);
+    const total = up.reduce((s, x) => s + (x[2] || 0), 0);
+    let html = '<h3>これから5年に、平均の年数に届くもの</h3>';
+    if (up.length) {
+      html += '<table class="plan"><thead><tr><th>品目</th><th>平均に届くころ</th><th class="r">買った時</th><th class="r">月に</th></tr></thead><tbody>' + up.map(([it, at, m]) => '<tr><td>' + esc(kindName(it)) + (it.room ? '<br><span class="small">' + esc(it.room) + '</span>' : '') + '</td><td class="num">' + at.getFullYear() + '年' + (at.getMonth() + 1) + '月</td><td class="r num">' + (it.price != null ? yen(it.price) : '―') + '</td><td class="r num">' + (m != null ? yen(m) : '<span class="small">値段なし</span>') + '</td></tr>').join('') + '</tbody></table>';
+      html += '<div class="total"><span>取っておく目安（月に）</span><b class="num">' + yen(total) + '</b></div><p class="small">「月に」は、買った時の値段を、平均の年数に届くまでの月数で割ったものです。値段が書かれていない控えは足していません。</p>';
+    } else html += '<p class="small">ありません。</p>';
+    if (past.length) html += '<h3>平均の年数を、もう過ぎているもの</h3><ul class="small">' + past.map(([it]) => '<li>' + esc(kindName(it)) + (it.room ? '（' + esc(it.room) + '）' : '') + '：使って ' + fmtYears(yearsUsed(it)) + '（平均 ' + KMAP[it.kind].avg + '年）</li>').join('') + '</ul><p class="small">元気に動いているなら、急いで替える必要はありません。調子が悪くなった時は「こわれた」の伝票を使ってください。</p>';
+    if (skip.length) html += '<details class="small"><summary>計算に入れていないもの（' + skip.length + '件）</summary><ul>' + skip.map(([it, why]) => '<li>' + esc(kindName(it)) + '：' + esc(why) + '</li>').join('') + '</ul></details>';
+    box.innerHTML = html;
+    $('plan-src').innerHTML = '出典：<a href="' + SRC.cao.url + '" target="_blank" rel="noopener">' + esc(SRC.cao.name) + '</a>。集計した世帯が' + MIN_N + '世帯に満たない品目は使っていません。';
+  }
+
+  // ---- しまう ----
+  async function renderKeep() {
+    const ul = $('keep-status'); ul.textContent = '';
+    const li = (t) => { const x = document.createElement('li'); x.textContent = t; ul.append(x); };
+    li(isStandalone() ? 'ホーム画面から開いています。' : 'ブラウザで開いています。ホーム画面に追加すると、記録が消えにくくなります。');
+    try { if (navigator.storage && navigator.storage.persisted) li((await navigator.storage.persisted()) ? 'この端末に「消さないで」と頼んであります。' : '「消さないで」の頼みは、まだ通っていません（ブラウザが決めます）。'); } catch (e) {}
+    li(db.backupAt ? '最後に控えを書き出した日：' + jp(new Date(db.backupAt)) : 'まだ控えを書き出していません。');
+    const hh = $('howto-home'); hh.classList.toggle('hide', isStandalone());
+    hh.innerHTML = '<b>ホーム画面に追加するには</b><br>iPhone：Safari の下の［共有］ボタン →「ホーム画面に追加」。<br>Android：Chrome の右上の［︙］→「ホーム画面に追加」または「アプリをインストール」。';
+    $('lock-phone').classList.toggle('hide', owned());
+    $('pr-test').classList.toggle('hide', LINK.indexOf('/test_') < 0);
+    $('buy-area').classList.toggle('hide', owned()); $('owned-area').classList.toggle('hide', !owned());
+    if (owned()) $('my-code').value = prem.token || '';
+  }
+  const kmsg = (t) => { $('keep-msg').textContent = t || ''; };
+  const b64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); });
+  async function exportAll() {
+    kmsg('書き出しています…');
+    try {
+      const photos = {};
+      for (const it of db.items) for (const p of it.photos) { const bl = await getPhoto(p); if (bl) photos[p] = await b64(bl); }
+      const data = JSON.parse(JSON.stringify(db)); delete data.backupAt; delete data.backupCount;
+      const blob = new Blob([JSON.stringify({ app: 'hikae', v: 1, exported: new Date().toISOString(), data, photos })], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '家電のひかえ帳_' + ymd(today()).replace(/-/g, '') + '.json'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      db.backupAt = Date.now(); db.backupCount = db.items.length; save(); kmsg('書き出しました（写真 ' + Object.keys(photos).length + '枚を含む）。ファイルは、メールで自分に送る・クラウドに置くなど、この端末の外にも置いてください。'); track('backup_export', { count: db.items.length }); nudge(); renderKeep();
+    } catch (e) { kmsg('書き出せませんでした。'); }
+  }
+  $('btn-export').addEventListener('click', exportAll);
+  $('btn-banner-backup').addEventListener('click', () => { showTab('keep'); exportAll(); });
+  $('btn-import').addEventListener('click', () => $('file-import').click());
+  $('file-import').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      if (f.size > 300 * 1024 * 1024) throw 0;
+      const j = JSON.parse(await f.text()); const d = j && j.app === 'hikae' && j.data;
+      if (!d || !Array.isArray(d.items) || !Array.isArray(d.homes) || !d.homes.length || !d.homes.every((h) => h && typeof h.id === 'string' && typeof h.name === 'string') || !d.items.every((i) => i && typeof i.id === 'string' && typeof i.home === 'string' && Array.isArray(i.photos))) throw 0;
+      if (!confirm('控えの内容で、この端末の帳面を置き換えますか？（' + d.items.length + '件・写真 ' + Object.keys(j.photos || {}).length + '枚）')) return;
+      await clearPhotos(); urlCache.clear();
+      for (const [pid, url] of Object.entries(j.photos || {})) { if (typeof url !== 'string' || url.indexOf('data:image/') !== 0) continue; const bl = await (await fetch(url)).blob(); await putPhoto(pid, bl); }
+      db = { v: 1, homes: d.homes.map((h) => ({ id: h.id, name: String(h.name).slice(0, 16), contact: String(h.contact || '').slice(0, 60) })), cur: d.homes.some((h) => h.id === d.cur) ? d.cur : d.homes[0].id, items: d.items.filter((i) => d.homes.some((h) => h.id === i.home)).map((i) => { delete i.draft; return i; }), backupAt: Date.now(), backupCount: d.items.length };
+      save(); renderAll(); kmsg('戻しました。'); track('backup_import', { count: db.items.length }); askPersist();
+    } catch (x) { kmsg('このファイルは読み込めませんでした。家電のひかえ帳で書き出したファイルを選んでください。'); }
+  });
+  $('btn-clear').addEventListener('click', async () => { if (!confirm('この端末の帳面（すべての家・控え・写真）を消しますか？ 元に戻せません。')) return; await clearPhotos().catch(() => {}); urlCache.clear(); db = { v: 1, homes: [{ id: 'h1', name: 'わが家', contact: '' }], cur: 'h1', items: [], backupAt: null, backupCount: 0 }; save(); renderAll(); kmsg('すべて消しました。'); track('clear_all', {}); });
+
+  // 印刷
+  function buildPrint(phone) {
+    const P = $('print'); P.className = phone ? 'phone' : ''; const home = db.homes.find((h) => h.id === db.cur), arr = sortItems(curItems());
+    if (phone) {
+      P.innerHTML = '<h1>家電がこわれたら</h1><ol><li>煙・こげくさい・へんな音の時は、すぐに使うのをやめて、電源プラグを抜く。</li><li>下の表の<b>メーカー</b>と<b>型番</b>を、メーカーの窓口に伝える。</li><li>「点検に来ました」という電話や訪問には、その場で頼まない。困ったら <b>188</b>（消費者ホットライン）。</li></ol>' + (home.contact ? '<p>困った時の連絡先：<b>' + esc(home.contact) + '</b></p>' : '') +
+        '<table><thead><tr><th>品目</th><th>部屋</th><th>メーカー</th><th>型番</th><th>買った年</th></tr></thead><tbody>' + arr.map((it) => { const b = parseDate(it.bought); return '<tr><td>' + esc(kindName(it)) + '</td><td>' + esc(it.room || '') + '</td><td>' + esc(it.maker || '') + '</td><td>' + esc(it.model || '') + '</td><td>' + (b ? b.getFullYear() + '年' : '') + '</td></tr>'; }).join('') + '</tbody></table><p class="pf">' + esc(home.name) + '・' + jp(today()) + ' 作成・家電のひかえ帳</p>';
+    } else {
+      P.innerHTML = '<h1>家電のひかえ（' + esc(home.name) + '）</h1><p>' + jp(today()) + ' 現在。保証書の原本は捨てずに、下の置き場所に。</p><table><thead><tr><th>品目</th><th>部屋</th><th>メーカー・型番</th><th>お買上げ日・お店</th><th>保証</th><th>保証書の紙</th></tr></thead><tbody>' + arr.map((it) => { const w = warranty(it); return '<tr><td>' + esc(kindName(it)) + '</td><td>' + esc(it.room || '') + '</td><td>' + esc([it.maker, it.model].filter(Boolean).join(' ')) + (it.serial ? '<br>製造番号 ' + esc(it.serial) : '') + '</td><td>' + (w.b ? jp(w.b) : '') + (it.shop ? '<br>' + esc(it.shop) : '') + '</td><td>' + (w.mEnd ? 'メーカー ' + jp(w.mEnd) + 'まで' : '') + (w.eEnd ? '<br>延長 ' + jp(w.eEnd) + 'まで' : '') + '</td><td>' + esc(it.paper || '') + '</td></tr>'; }).join('') + '</tbody></table><p class="pf">家電のひかえ帳で作成</p>';
+    }
+  }
+  $('btn-print-list').addEventListener('click', () => { if (!curItems().length) { kmsg('控えがまだありません。'); return; } buildPrint(false); track('print_list', { count: curItems().length }); window.print(); });
+  $('btn-print-phone').addEventListener('click', () => {
+    if (!owned()) { track('premium_interest', { from: 'phone_sheet' }); $('h-menu').scrollIntoView({ behavior: 'smooth' }); $('pr-msg').textContent = '電話の横に貼る紙は、買い切りで使えます。'; return; }
+    if (!curItems().length) { kmsg('控えがまだありません。'); return; }
+    buildPrint(true); track('print_phone', { count: curItems().length }); window.print();
+  });
+  window.addEventListener('afterprint', () => { $('print').textContent = ''; });
+
+  // カレンダー（.ics）
+  function icsDate(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  const icsEsc = (s) => String(s).replace(/[\\;,]/g, (m) => '\\' + m).replace(/\n/g, '\\n');
+  $('btn-ics').addEventListener('click', () => {
+    const t = today(), ev = [];
+    db.items.forEach((it) => { const w = warranty(it); [['メーカー保証', w.mEnd], ['延長保証', w.eEnd]].forEach(([lab, d]) => { if (d && d >= t) ev.push([it, lab, d]); }); });
+    if (!ev.length) { $('ics-msg').textContent = 'これから切れる保証がありません（お買上げ日と保証の年数を書くと作れます）。'; return; }
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HRlab//hikae//JA', 'CALSCALE:GREGORIAN'];
+    ev.forEach(([it, lab, d]) => { const n = new Date(d); n.setDate(n.getDate() + 1); const home = (db.homes.find((h) => h.id === it.home) || {}).name || '';
+      lines.push('BEGIN:VEVENT', 'UID:' + it.id + '-' + (lab === 'メーカー保証' ? 'm' : 'e') + '@hikae.h-c-hrlab.github.io', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + icsDate(d), 'DTEND;VALUE=DATE:' + icsDate(n), 'SUMMARY:' + icsEsc(kindName(it) + 'の' + lab + 'が今日まで（' + home + '）'), 'DESCRIPTION:' + icsEsc([it.maker, it.model].filter(Boolean).join(' ') + '\n調子の悪いところがあれば、保証が切れる前に相談を。'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(kindName(it) + 'の' + lab + 'があと30日'), 'TRIGGER:-P30D', 'END:VALARM', 'END:VEVENT'); });
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hikae_hosho.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $('ics-msg').textContent = ev.length + '件の予定を作りました。開くと、カレンダーに入れるか聞かれます。'; track('ics_export', { count: ev.length });
+  });
+
+  // 控えのすすめ・ホーム画面のすすめ
+  function nudge() {
+    const n = db.items.length, since = n - (db.backupCount || 0), old = db.backupAt && (Date.now() - db.backupAt) > 60 * 86400000;
+    const show = n >= 5 && (!db.backupAt || since >= 10 || (old && since > 0));
+    $('banner-backup').classList.toggle('hide', !show);
+    if (show) $('banner-backup-text').textContent = !db.backupAt ? '控えが' + n + '件になりました。写真ごと、ファイルに書き出しておきましょう。端末を替えた時や消えた時に戻せます。' : '前に書き出してから' + (since > 0 ? since + '件ふえました' : '時間がたちました') + '。控えを書き出し直しておきましょう。';
+    let hint = null; try { hint = localStorage.getItem(HKEY); } catch (e) {}
+    $('banner-home').classList.toggle('hide', !(n >= 1 && !isStandalone() && !hint));
+  }
+  $('btn-banner-home').addEventListener('click', () => { showTab('keep'); $('howto-home').scrollIntoView({ behavior: 'smooth' }); });
+  $('btn-banner-home-x').addEventListener('click', () => { try { localStorage.setItem(HKEY, '1'); } catch (e) {} $('banner-home').classList.add('hide'); });
+
+  // ---- 買い切り ----
+  const msg = (t) => { $('pr-msg').textContent = t || ''; };
+  async function api(path, body) { const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}; const r = await fetch(PAY_API + path, opt); let j = {}; try { j = await r.json(); } catch (e) {} return { ok: r.ok, status: r.status, data: j }; }
+  const ITEM = [{ item_id: 'hikae_lifetime', item_name: '家電のひかえ帳 買い切り' }];
+  $('btn-buy').addEventListener('click', () => { track('begin_checkout', { value: PRICE, currency: 'JPY', items: ITEM }); location.href = LINK; });
+  async function verifyPurchase(sid) {
+    showTab('keep'); msg('ご購入を確認しています…'); try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    try { const r = await api('/verify?session_id=' + encodeURIComponent(sid));
+      if (r.ok && r.data.premium && r.data.plan === 'hikae_lifetime') { prem = { token: r.data.token, plan: r.data.plan, premium: true, checkedAt: Date.now() }; savePrem(); track('purchase', { transaction_id: sid, value: PRICE, currency: 'JPY', items: ITEM }); renderAll(); msg('ありがとうございます。家を足す・件数と写真の制限なし・電話の横の紙が使えます。'); }
+      else { msg('ご購入を確認できませんでした。お支払いが完了している場合は、少し待ってからページを開き直してください。'); track('purchase_verify_failed', { reason: r.data.error || String(r.status) }); }
+    } catch (e) { try { history.replaceState(null, '', location.pathname + '?session_id=' + encodeURIComponent(sid)); } catch (x) {} msg('通信できませんでした。電波の良い所でページを開き直すと、もう一度確認します。'); }
+  }
+  $('btn-show-code').addEventListener('click', () => $('code-box').classList.toggle('hide'));
+  $('btn-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('my-code').value); msg('コピーしました。'); } catch (e) { $('my-code').select(); msg('コードを選びました。長押し（右クリック）でコピーしてください。'); } });
+  $('btn-restore').addEventListener('click', async () => {
+    const code = $('restore-code').value.trim();
+    if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(code)) { msg('コードの形が正しくありません。購入した端末に出るコードを、そのまま貼り付けてください。'); return; }
+    msg('確認しています…');
+    try { const r = await api('/status', { token: code });
+      if (r.ok && r.data.premium && r.data.plan === 'hikae_lifetime') { prem = { token: code, plan: r.data.plan, premium: true, checkedAt: Date.now() }; savePrem(); $('restore-code').value = ''; renderAll(); track('premium_restore', {}); msg('引き継ぎました。この端末でも買い切りが使えます。'); }
+      else msg('このコードは使えませんでした。');
+    } catch (e) { msg('通信できませんでした。電波の良い所でもう一度お試しください。'); }
+  });
+
+  function renderAll() { renderHomes(); renderList(); $('btn-home-add').innerHTML = owned() ? '家を足す' : '家を足す<span class="lock">買い切り</span>'; if (!$('pane-broken').classList.contains('hide')) renderBroken(); if (!$('pane-plan').classList.contains('hide')) renderPlan(); if (!$('pane-keep').classList.contains('hide')) renderKeep(); nudge(); }
+  $('checked-date').textContent = CHECKED.replace(/-/g, '/');
+  renderAll();
+  const sid = new URLSearchParams(location.search).get('session_id');
+  if (sid && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) verifyPurchase(sid);
+  else if (prem && prem.token) api('/status', { token: prem.token }).then((r) => { if (r.ok && r.data.reason === 'invalid_token') { prem = null; savePrem(); renderAll(); } }).catch(() => {});
+})();
+</script>
+</body>
+</html>
