@@ -1,0 +1,16 @@
+{
+  "name": "熟語の飛び石",
+  "short_name": "飛び石",
+  "description": "二字熟語で庭を渡る、大人の言葉パズル。",
+  "lang": "ja",
+  "start_url": "./?utm_source=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ECE7DA",
+  "theme_color": "#ECE7DA",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
