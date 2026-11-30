@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPSE6ZHVK1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YPSE6ZHVK1');
+</script>
+<title>つくったアプリ｜HRlab</title>
+<meta name="description" content="HRlabのアプリの一覧。家計・暮らし・習慣と趣味・あそび・学びの種類別。登録なしでブラウザですぐ使えます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://h-c-hrlab.github.io/apps.html">
+<meta property="og:title" content="つくったアプリ｜HRlab">
+<meta property="og:description" content="家計・暮らし・習慣と趣味・あそび・学び。登録なしでブラウザですぐ使えるアプリの一覧。">
+<meta property="og:image" content="https://h-c-hrlab.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://h-c-hrlab.github.io/apps.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M22 20V100M22 60H60M60 100V20H78A20 20 0 0 1 78 60H60M74 60L96 100' fill='none' stroke='%232563EB' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='104' cy='18' r='8' fill='%23F97316'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Shippori+Mincho+B1:wght@800&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F3F0E8;--sheet:#FBFAF6;--ink:#1C2433;--ink-2:#555C6B;--rule:#D8D2C3;--grid:rgba(37,99,235,.075);--blue:#2563EB;--blue-ink:#1E40AF;--dot:#F97316;--orange-ink:#B9420B;
+    --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--ud:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--en:"Space Grotesk","Helvetica Neue",Arial,sans-serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--ud);color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue-ink)}
+  :focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(243,240,232,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink);box-shadow:0 3px 0 -2px var(--ink)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:44px}
+  .brand b{font-family:var(--en);font-size:22px;letter-spacing:-.5px}
+  .brand b span{color:var(--blue)}
+  .back{font-size:15px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+  .top{background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid var(--rule);padding:48px 0 40px}
+  h1{font-family:var(--mincho);font-weight:800;font-size:clamp(30px,4.4vw,42px);margin:0 0 10px;letter-spacing:.04em;line-height:1.35}
+  .lead{margin:0 0 22px;color:var(--ink-2);max-width:640px}
+  .jump{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+  .jump a small{font-family:var(--en);color:var(--blue);font-size:12px}
+  .jump a:hover{box-shadow:3px 3px 0 var(--dot)}
+  main{padding:8px 0 72px}
+  .kind{padding-top:44px;scroll-margin-top:72px}
+  .head{display:flex;align-items:baseline;gap:16px;margin:0 0 18px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+  .head .no{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--blue)}
+  h2{font-family:var(--mincho);font-weight:800;font-size:26px;margin:0;letter-spacing:.04em}
+  .head p{margin:0 0 0 auto;font-size:14px;color:var(--ink-2)}
+  .apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .app{display:grid;grid-template-rows:auto 1fr auto;gap:4px;height:100%;background:#fff;border:1.5px solid var(--ink);padding:16px 18px 12px;color:var(--ink);text-decoration:none}
+  .app:hover{box-shadow:4px 4px 0 var(--dot);transform:translate(-1px,-1px)}
+  .app b{font-family:var(--mincho);font-weight:800;font-size:21px;line-height:1.45}
+  .app .d{font-size:14.5px;color:var(--ink-2);line-height:1.7}
+  .app .f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule);font-size:13px}
+  .app .f span{color:var(--ink-2)}
+  .app .f em{font-style:normal;font-weight:700;color:var(--orange-ink);white-space:nowrap}
+  .foot-note{margin:40px 0 0;font-size:14px;color:var(--ink-2)}
+  .foot-note a{display:inline-flex;min-height:44px;align-items:center}
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:13px;color:var(--ink-2)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--ink-2);display:inline-flex;min-height:44px;align-items:center}
+  @media (max-width:640px){.head p{display:none}.top{padding:34px 0 30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html" aria-label="HRlab トップへ"><svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M22 20V100M22 60H60M60 100V20H78A20 20 0 0 1 78 60H60M74 60L96 100" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="18" r="8" fill="#F97316"/></svg><b>HR<span>lab</span></b></a>
+  <a class="back" href="index.html">← トップへ戻る</a>
+</div></header>
+
+<div class="top"><div class="wrap">
+  <h1>つくったアプリ</h1>
+  <p class="lead">どれも登録なしで、ブラウザですぐ使えます。基本は無料です。記録は使う人の端末の中に保存します（ふたりの生活費だけは、ふたりで共有するためサーバーに保存）。</p>
+  <ul class="jump" aria-label="種類">
+    <li><a href="#kakei"><small>01</small>家計</a></li>
+    <li><a href="#kurashi"><small>02</small>暮らし</a></li>
+    <li><a href="#shumi"><small>03</small>習慣・趣味</a></li>
+    <li><a href="#asobi"><small>04</small>あそび</a></li>
+    <li><a href="#manabi"><small>05</small>学び</a></li>
+  </ul>
+</div></div>
+
+<main class="wrap">
+  <section class="kind" id="kakei">
+    <div class="head"><span class="no">01</span><h2>家計</h2><p>お金の出入りを見直す</p></div>
+    <ul class="apps">
+      <li><a class="app" href="kotei/" data-app="固定費みなおし"><b>固定費みなおし</b><span class="d">スマホ代・サブスク・ジムを書き込むと、見直し候補と、年間いくら浮くかがわかる。</span><span class="f"><span>ひとりで</span><em>開く →</em></span></a></li>
+      <li><a class="app" href="futari/" data-app="ふたりの生活費"><b>ふたりの生活費</b><span class="d">同棲・共働きのふたりの立て替えを記録して、毎月の精算額を出す。</span><span class="f"><span>ふたりで</span><em>開く →</em></span></a></li>
+      <li><a class="app" href="jikka/" data-app="実家のてがみ"><b>実家のてがみ</b><span class="d">親のスマホ代や使っていない有料サービスを一緒に見直し、親に渡す手紙にする。</span><span class="f"><span>親と</span><em>開く →</em></span></a></li>
+    </ul>
+  </section>
+
+  <section class="kind" id="kurashi">
+    <div class="head"><span class="no">02</span><h2>暮らし</h2><p>いざという時に困らない控え</p></div>
+    <ul class="apps">
+      <li><a class="app" href="hikae/" data-app="家電のひかえ帳"><b>家電のひかえ帳</b><span class="d">保証書と型番を写真1枚で控える。こわれた時の連絡先と、買い替えの目安も。</span><span class="f"><span>家電の控え</span><em>開く →</em></span></a></li>
+      <li><a class="app" href="https://kagicho.h-c-hrlab.workers.dev/" data-app="かぎ帳"><b>かぎ帳</b><span class="d">どのサービスに、どうログインしたか。端末の中だけで暗号化して書く帳面。</span><span class="f"><span>パスワードの控え</span><em>開く →</em></span></a></li>
+    </ul>
+  </section>
+
+  <section class="kind" id="shumi">
+    <div class="head"><span class="no">03</span><h2>習慣・趣味</h2><p>毎日をちょっと楽しく続ける</p></div>
+    <ul class="apps">
+      <li><a class="app" href="hanko/" data-app="まいにちハンコ"><b>まいにちハンコ</b><span class="d">やると決めたことに、1日1つハンコを押して続ける。</span><span class="f"><span>習慣</span><em>開く →</em></span></a></li>
+      <li><a class="app" href="oshi/" data-app="推し活レシート"><b>推し活レシート</b><span class="d">推しにいくら使ったか、推して何日か。今月の推し活をレシートに。</span><span class="f"><span>推し活</span><em>開く →</em></span></a></li>
+    </ul>
+  </section>
+
+  <section class="kind" id="asobi">
+    <div class="head"><span class="no">04</span><h2>あそび</h2><p>広告なしで、じっくり遊べる</p></div>
+    <ul class="apps">
+      <li><a class="app" href="tenugui/" data-app="てぬぐい染め"><b>てぬぐい染め</b><span class="d">数字のとおりに伝統色で塗ると、和柄の手ぬぐいが仕上がる塗り絵。</span><span class="f"><span>塗り絵</span><em>開く →</em></span></a></li>
+      <li><a class="app" href="karakuri/" data-app="からくりねじ"><b>からくりねじ</b><span class="d">家紋のねじを外して箱を開ける、本気で難しいねじ外しパズル。</span><span class="f"><span>パズル</span><em>開く →</em></span></a></li>
+      <li><a class="app" href="tobiishi/" data-app="熟語の飛び石"><b>熟語の飛び石</b><span class="d">続けて踏んだ二つの石が二字熟語になるように、庭を渡る言葉パズル。</span><span class="f"><span>言葉パズル</span><em>開く →</em></span></a></li>
+    </ul>
+  </section>
+
+  <section class="kind" id="manabi">
+    <div class="head"><span class="no">05</span><h2>学び</h2><p>日本で暮らす外国の方へ</p></div>
+    <ul class="apps">
+      <li><a class="app" href="harigami/" data-app="Harigami"><b>Harigami</b><span class="d">ごみの出し方や不在票など、日本の生活の紙を読む練習。英語ほか9言語。</span><span class="f"><span>日本語</span><em>開く →</em></span></a></li>
+    </ul>
+  </section>
+
+  <p class="foot-note"><a href="legal.html">アプリのプライバシーと規約</a>（アプリごとのページ・お問い合わせ）</p>
+</main>
+
+<footer><div class="wrap"><span><a href="index.html">トップ</a> ・ <a href="legal.html">アプリのプライバシーと規約</a> ・ <a href="tokushoho.html">特定商取引法に基づく表記</a></span><span>© 2026 HRlab</span></div></footer>
+<script>
+// どのアプリへ進んだかを数える
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-app]');
+  if (a && typeof gtag === 'function') gtag('event', 'app_click', { app: a.dataset.app, kind: a.closest('section').id });
+});
+</script>
+</body>
+</html>
