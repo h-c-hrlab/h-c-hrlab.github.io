@@ -11,10 +11,10 @@
   gtag('js', new Date());
   gtag('config', 'G-YPSE6ZHVK1');
 </script>
-<title>HRlab｜アプリ開発・SNS運用</title>
-<meta name="description" content="HRlab（代表 笠原斗夢）。暮らしのアプリ開発とSNS運用、求人票の無料点検。">
-<meta property="og:title" content="HRlab｜アプリ開発・SNS運用">
-<meta property="og:description" content="暮らしのアプリ開発とSNS運用、求人票の無料点検。">
+<title>HRlab｜人と仕事を、家族と暮らしを、つなぐ。</title>
+<meta name="description" content="HRlab は、仕事を探す人と会社、家族の毎日の暮らしをつなぐサービスをつくっています。求人まとめサイト「HR Compass」、暮らしのアプリ、求人票の無料点検。">
+<meta property="og:title" content="HRlab｜人と仕事を、家族と暮らしを、つなぐ。">
+<meta property="og:description" content="仕事を探す人と会社、家族の毎日の暮らしをつなぐサービスをつくっています。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://h-c-hrlab.github.io/">
 <meta property="og:image" content="https://h-c-hrlab.github.io/og.png">
@@ -26,117 +26,89 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M22 20V100M22 60H60M60 100V20H78A20 20 0 0 1 78 60H60M74 60L96 100' fill='none' stroke='%232563EB' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='104' cy='18' r='8' fill='%23F97316'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Shippori+Mincho+B1:wght@700;800&family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F3F0E8; --sheet:#FBFAF6; --ink:#1C2433; --ink-2:#555C6B; --rule:#D8D2C3; --grid:rgba(37,99,235,.075);
-    --blue:#2563EB; --blue-ink:#1E40AF; --dot:#F97316; --orange-ink:#B9420B;
-    --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-    --ud:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
-    --en:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
-    --pen:"Klee One","Hiragino Maru Gothic ProN",cursive;
+    --cream:#FFF8EE; --cream-2:#FBEEDC; --ink:#26303E; --ink-2:#5A6372; --line:#EADFCF;
+    --orange:#EF7A2E; --orange-2:#B4500F; --orange-soft:#FDE6D3; --blue:#2563EB; --blue-soft:#E3ECFD; --green-soft:#E1F1E6;
+    --maru:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif; --sans:"Noto Sans JP","Hiragino Sans",sans-serif; --en:"Space Grotesk",sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:var(--ud);color:var(--ink);background:var(--paper);line-height:1.85;-webkit-font-smoothing:antialiased}
-  a{color:var(--blue-ink)}
-  :focus-visible{outline:2px solid var(--dot);outline-offset:3px}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  .en{font-family:var(--en)}
-
-  /* 見出しの帯（ノートの上の欄） */
-  header{position:sticky;top:0;z-index:10;background:rgba(243,240,232,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink);box-shadow:0 3px 0 -2px var(--ink)}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.9;-webkit-font-smoothing:antialiased}
+  a{color:var(--orange-2)}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,248,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
   .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:44px}
   .brand b{font-family:var(--en);font-size:24px;letter-spacing:-.5px}
   .brand b span{color:var(--blue)}
-  nav{display:flex;gap:28px;font-size:15px}
-  nav a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:baseline;gap:6px;min-height:44px;align-items:center}
-  nav a small{font-family:var(--en);font-size:12px;color:var(--ink-2)}
-  nav a:hover span{text-decoration:underline;text-decoration-color:var(--dot);text-underline-offset:5px;text-decoration-thickness:2px}
-  .cta-sm{display:none;min-height:44px;align-items:center;padding:0 16px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
-
-  /* 方眼のページ */
-  .sheet{background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px}
-
-  .hero{padding:88px 0 96px;border-bottom:1px solid var(--rule)}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
-  .stamp{display:inline-flex;gap:14px;align-items:center;font-family:var(--en);font-size:13px;letter-spacing:.14em;color:var(--ink-2);border:1px solid var(--ink-2);padding:4px 12px;margin:0 0 26px;background:var(--sheet)}
-  .stamp b{color:var(--ink);font-weight:700}
-  h1{font-family:var(--mincho);font-weight:800;font-size:clamp(34px,4.7vw,54px);line-height:1.4;margin:0 0 24px;letter-spacing:.04em}
+  nav{display:flex;gap:26px;font-size:15px;font-family:var(--maru);font-weight:700}
+  nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  nav a:hover{color:var(--orange-2)}
+  .cta-sm{display:none;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;background:var(--orange);color:#fff;font-family:var(--maru);font-weight:700;font-size:14px;text-decoration:none}
+  .hero{padding:64px 0 40px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .kicker{display:inline-block;font-family:var(--maru);font-weight:700;font-size:14px;color:var(--orange-2);background:var(--orange-soft);border-radius:999px;padding:4px 14px;margin:0 0 18px}
+  h1{font-family:var(--maru);font-weight:900;font-size:clamp(32px,5vw,54px);line-height:1.45;margin:0 0 20px;letter-spacing:.02em}
   h1 .ln{display:inline-block;white-space:nowrap}
-  h1 .mark{position:relative;white-space:nowrap}
-  h1 .mark svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.42em;overflow:visible;pointer-events:none}
-  .lead{font-size:17px;color:var(--ink-2);margin:0 0 34px;max-width:540px}
-  .btns{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid var(--ink)}
-  .btn.primary{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--dot)}
-  .btn.primary:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--dot)}
-  .btn.text{border-color:transparent;padding:0 4px;color:var(--ink)}
-  .btn.text:hover span{text-decoration:underline;text-underline-offset:5px}
-
-  /* ロゴの書き込み */
-  .figure{position:relative;justify-self:center;width:min(100%,380px)}
-  .figure svg.logo{display:block;width:62%;height:auto;margin:34px auto 0}
-  .note{position:absolute;font-family:var(--pen);font-size:15px;color:var(--blue-ink);line-height:1.5;white-space:nowrap}
-  .note.n1{left:0;top:0}
-  .note.n2{right:0;top:2px;color:var(--orange-ink);text-align:right}
-  .note.n3{left:6%;bottom:-38px}
-  .figure svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-
-  section{padding:88px 0;border-bottom:1px solid var(--rule)}
-  .head{display:flex;align-items:baseline;gap:18px;margin:0 0 36px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
-  .head .no{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--blue)}
-  h2{font-family:var(--mincho);font-weight:800;font-size:clamp(25px,3.2vw,32px);margin:0;line-height:1.4;letter-spacing:.04em}
-  .head .en{margin-left:auto;font-size:13px;letter-spacing:.2em;color:var(--ink-2)}
-
-  /* 事業内容：罫線の記録 */
-  .entries{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-  .entry{display:grid;grid-template-columns:96px minmax(0,260px) minmax(0,1fr);gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--rule)}
-  .entry .n{font-family:var(--en);font-weight:700;font-size:44px;line-height:1;color:var(--blue);letter-spacing:-.02em}
-  .entry h3{font-family:var(--mincho);font-weight:800;font-size:22px;margin:0;line-height:1.45}
-  .entry p{margin:0;color:var(--ink-2);font-size:16px}
-  .free{display:inline-block;margin-left:10px;font-family:var(--ud);font-size:12px;font-weight:700;color:var(--orange-ink);border:1.5px solid var(--orange-ink);padding:0 6px;line-height:1.7;vertical-align:4px;transform:rotate(-4deg)}
-
-  .entry .more{display:inline-flex;min-height:44px;align-items:center;margin-left:4px;font-weight:700;color:var(--orange-ink)}
-
-  /* 代表 */
-  .about{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;align-items:start}
+  h1 .o{color:var(--orange-2)}
+  .lead{font-size:16.5px;color:var(--ink-2);margin:0 0 30px;max-width:520px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:999px;font-family:var(--maru);font-weight:700;font-size:16px;text-decoration:none}
+  .btn.primary{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(239,122,46,.28)}
+  .btn.primary:hover{background:var(--orange-2)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--orange)}
+  .art{width:100%;max-width:480px;justify-self:center}
+  section{padding:76px 0}
+  .h2{text-align:center;margin:0 0 36px}
+  .h2 .en{display:block;font-family:var(--en);font-size:13px;letter-spacing:.22em;color:var(--orange-2);margin-bottom:6px}
+  .h2 h2{margin:0;font-family:var(--maru);font-weight:900;font-size:clamp(24px,3.2vw,32px);line-height:1.5}
+  .h2 p{margin:10px auto 0;color:var(--ink-2);max-width:640px}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;margin:0;padding:0}
+  .values li{background:#fff;border-radius:22px;padding:28px 24px;text-align:center;border:1px solid var(--line)}
+  .values .ic{width:72px;height:72px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center}
+  .values h3{font-family:var(--maru);font-weight:900;font-size:19px;margin:0 0 8px}
+  .values p{margin:0;color:var(--ink-2);font-size:14.5px;text-align:left}
+  #services{background:#fff}
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--cream);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+  .card .tag{align-self:flex-start;font-family:var(--maru);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 12px}
+  .card h3{margin:0;font-family:var(--maru);font-weight:900;font-size:21px;line-height:1.5}
+  .card p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .card ul{margin:0;padding-left:1.2em;color:var(--ink-2);font-size:14px}
+  .card .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--maru);font-weight:700;text-decoration:none}
+  .free{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--orange-2);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:3px}
+  .about{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;background:#fff;border-radius:26px;padding:36px;border:1px solid var(--line)}
+  .face{width:180px;height:180px;border-radius:50%;background:var(--cream-2);display:grid;place-items:center;justify-self:center}
   .name .role{font-size:14px;color:var(--ink-2)}
-  .name .jp{font-family:var(--mincho);font-weight:800;font-size:38px;letter-spacing:.18em;line-height:1.35}
-  .name .roma{font-family:var(--en);font-size:13px;letter-spacing:.24em;color:var(--ink-2)}
-  .about .body p{margin:0 0 14px;font-size:16px}
-  .about .body .pen{font-family:var(--pen);color:var(--blue-ink);font-size:17px;margin-top:22px}
-
-  /* お問い合わせ：切り取り線の票 */
-  .slip{position:relative;max-width:720px;margin:0 auto;background:var(--sheet);border:1.5px solid var(--ink);padding:44px 40px 40px;text-align:center}
-  .slip::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-14px;height:14px;background-image:radial-gradient(circle at 7px 14px,var(--paper) 4px,transparent 4.5px);background-size:14px 14px;background-repeat:repeat-x}
-  .slip .cut{position:absolute;left:16px;right:16px;top:12px;border-top:1.5px dashed var(--rule)}
-  .slip h2{margin:4px 0 10px}
-  .slip p{color:var(--ink-2);margin:0 0 28px}
-
-  footer{padding:36px 0 44px;font-size:13px;color:var(--ink-2)}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;align-items:center}
+  .name .jp{font-family:var(--maru);font-weight:900;font-size:32px;letter-spacing:.12em;line-height:1.4}
+  .name .roma{font-family:var(--en);font-size:12.5px;letter-spacing:.24em;color:var(--ink-2);margin-bottom:12px}
+  .about p{margin:0 0 10px}
+  .contact{background:var(--orange-2);color:#fff;border-radius:28px;padding:46px 28px;text-align:center}
+  .contact h2{font-family:var(--maru);font-weight:900;font-size:clamp(22px,3vw,30px);margin:0 0 10px}
+  .contact p{margin:0 0 24px}
+  .contact .btn{background:#fff;color:var(--orange-2)}
+  footer{padding:34px 0 42px;font-size:13px;color:var(--ink-2)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;align-items:center}
   footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
   footer a{color:var(--ink-2);display:inline-flex;min-height:44px;align-items:center}
-
-  @media (max-width:820px){
+  @media (max-width:900px){
     .hero .wrap{grid-template-columns:1fr}
-    .figure{width:min(100%,320px);margin-top:10px}
-    .entry{grid-template-columns:64px minmax(0,1fr);gap:6px 16px}
-    .entry .n{font-size:34px;grid-row:span 2}
-    .about{grid-template-columns:1fr;gap:24px}
+    .art{max-width:380px;order:-1}
+    .values,.svc{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;text-align:center;padding:28px 20px}
   }
   @media (max-width:640px){
     nav{display:none}
     .cta-sm{display:inline-flex}
-    .hero{padding:56px 0 76px}
-    section{padding:60px 0}
-    .btns{flex-direction:column;align-items:stretch;gap:12px}
+    .hero{padding:34px 0 20px}
+    section{padding:56px 0}
+    .btns{flex-direction:column;align-items:stretch}
     .btn{width:100%}
-    .head .en{display:none}
-    .slip{padding:40px 20px 28px}
-    .note{font-size:13px}
+    h1{font-size:clamp(26px,7.4vw,34px)}
   }
 </style>
 </head>
@@ -149,85 +121,105 @@
       <b>HR<span>lab</span></b>
     </a>
     <nav aria-label="ページ内">
-      <a href="#services"><small>01</small><span>事業内容</span></a>
-      <a href="apps.html"><small>02</small><span>アプリ</span></a>
-      <a href="#about"><small>03</small><span>代表</span></a>
-      <a href="contact.html"><small>04</small><span>お問い合わせ</span></a>
+      <a href="#values">わたしたちの想い</a>
+      <a href="#services">事業</a>
+      <a href="#about">代表</a>
+      <a href="contact.html">お問い合わせ</a>
     </nav>
     <a class="cta-sm" href="contact.html">お問い合わせ</a>
   </div>
 </header>
 
 <main id="top">
-  <div class="hero sheet">
+  <div class="hero">
     <div class="wrap">
       <div>
-        <p class="stamp"><b>HRlab</b><span>APP DEVELOPMENT / SOCIAL MEDIA</span></p>
-        <h1><span class="ln">つくって、伝えて、</span><br><span class="mark">届くまでを。<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C40 7 78 15 118 9 S178 8 197 12" fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-        <p class="lead">HRlabは、暮らしの「ちょっと面倒」を減らすアプリをつくり、SNSで届けています。採用（HR）の現場の知識を活かして、求人票づくりもお手伝いしています。</p>
+        <p class="kicker">人と、仕事と、暮らしのそばに</p>
+        <h1><span class="ln">人と<span class="o">仕事</span>を、</span><br><span class="ln">家族と<span class="o">暮らし</span>を、</span><br><span class="ln">つなぐ。</span></h1>
+        <p class="lead">働く人がいて、その人を待つ家族がいる。HRlab は、仕事を探す人と会社、そして毎日の暮らしをつなぐサービスをつくっています。</p>
         <div class="btns">
-          <a class="btn primary" href="contact.html">お問い合わせ</a>
-          <a class="btn text" href="apps.html"><span>つくったアプリを見る</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn primary" href="#services">事業を見る</a>
+          <a class="btn ghost" href="contact.html">お問い合わせ</a>
         </div>
       </div>
-      <div class="figure" aria-hidden="true">
-        <span class="note n1">HR＝人事の現場から</span>
-        <span class="note n2">lab＝つくって<br>試すところ</span>
-        <svg class="logo" viewBox="0 0 120 120"><path d="M22 20V100M22 60H60M60 100V20H78A20 20 0 0 1 78 60H60M74 60L96 100" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="18" r="8" fill="#F97316"/></svg>
-        <svg class="lines" viewBox="0 0 380 330" preserveAspectRatio="none"><path d="M70 30 C78 56 86 70 102 92" fill="none" stroke="#1E40AF" stroke-width="1.4" stroke-linecap="round"/><path d="M96 86 L102 92 L100 83" fill="none" stroke="#1E40AF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M312 60 C300 72 290 78 280 84" fill="none" stroke="#B9420B" stroke-width="1.4" stroke-linecap="round"/><path d="M287 85 L280 84 L284 78" fill="none" stroke="#B9420B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+      <svg class="art" viewBox="0 0 480 400" role="img" aria-label="家と、手をつないだ家族と、仕事のかばんが、点線でつながっている絵">
+        <circle cx="240" cy="210" r="170" fill="#FBEEDC"/>
+        <path d="M70 120 C 150 60, 330 60, 410 120" fill="none" stroke="#EF7A2E" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g transform="translate(58 92)"><path d="M0 34 L34 6 L68 34 V76 H0 Z" fill="#fff" stroke="#26303E" stroke-width="3" stroke-linejoin="round"/><rect x="25" y="46" width="18" height="30" rx="3" fill="#FDE6D3" stroke="#26303E" stroke-width="3"/><circle cx="34" cy="24" r="5" fill="#EF7A2E"/></g>
+        <g transform="translate(356 100)"><rect x="0" y="16" width="66" height="48" rx="9" fill="#fff" stroke="#26303E" stroke-width="3"/><path d="M22 16 V8 h22 v8" fill="none" stroke="#26303E" stroke-width="3" stroke-linejoin="round"/><path d="M0 36 H66" stroke="#2563EB" stroke-width="3"/><circle cx="33" cy="36" r="5" fill="#2563EB"/></g>
+        <g stroke="#26303E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="170" cy="210" r="22" fill="#FDE6D3"/><path d="M140 330 V272 a30 30 0 0 1 60 0 V330" fill="#EF7A2E"/>
+          <circle cx="310" cy="206" r="24" fill="#FDE6D3"/><path d="M278 330 V270 a32 32 0 0 1 64 0 V330" fill="#2563EB"/>
+          <circle cx="240" cy="252" r="17" fill="#FDE6D3"/><path d="M218 330 V300 a22 22 0 0 1 44 0 V330" fill="#4C9A6A"/>
+          <path d="M200 290 L222 304" fill="none"/><path d="M258 304 L280 290" fill="none"/>
+        </g>
+        <path d="M150 340 H330" stroke="#26303E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100 172 C 120 230, 140 250, 158 262" fill="none" stroke="#EF7A2E" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M390 168 C 370 220, 350 246, 334 258" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path d="M240 60 c-10 -14 -30 -6 -22 10 l22 22 l22 -22 c8 -16 -12 -24 -22 -10z" fill="#EF7A2E"/>
+      </svg>
     </div>
   </div>
 
-  <section id="services">
+  <section id="values">
     <div class="wrap">
-      <div class="head"><span class="no">01</span><h2>事業内容</h2><span class="en">SERVICES</span></div>
-      <ol class="entries">
-        <li class="entry">
-          <span class="n">01</span>
-          <h3>アプリ開発</h3>
-          <p>家計・習慣・暮らしの記録や、全国の求人をまとめて探せる「HR Compass」など、一般の方向けのアプリを企画からつくっています。<a class="more" href="apps.html">つくったアプリの一覧 →</a></p>
-        </li>
-        <li class="entry">
-          <span class="n">02</span>
-          <h3>SNS運用</h3>
-          <p>投稿の企画、原稿づくり、数字の振り返りまで。続けられる発信の仕組みを整えます。</p>
-        </li>
-        <li class="entry">
-          <span class="n">03</span>
-          <h3>求人票の点検<span class="free">無料</span></h3>
-          <p>お問い合わせフォームから求人票の内容を送ってもらえれば、直すところを3つ返します。</p>
-        </li>
-      </ol>
+      <div class="h2"><span class="en">OUR VALUES</span><h2>わたしたちの想い</h2><p>仕事は、その人と家族の暮らしを支えるもの。だから、探す人にも、雇う会社にも、まっすぐでありたいと考えています。</p></div>
+      <ul class="values">
+        <li><div class="ic" style="background:var(--orange-soft)"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="13" cy="12" r="5" fill="none" stroke="#B4500F" stroke-width="2.6"/><circle cx="26" cy="12" r="5" fill="none" stroke="#B4500F" stroke-width="2.6"/><path d="M4 32c0-6 4-10 9-10s9 4 9 10M17 32c0-6 4-10 9-10s9 4 9 10" fill="none" stroke="#B4500F" stroke-width="2.6" stroke-linecap="round"/></svg></div><h3>人と人をつなぐ</h3><p>仕事を探す人と、人を探す会社。人事の現場にいたからこそ、どちらの気持ちもわかります。その間に、わかりやすい橋をかけます。</p></li>
+        <li><div class="ic" style="background:var(--green-soft)"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M5 18 L19 6 L33 18 V33 H5 Z" fill="none" stroke="#3F7F58" stroke-width="2.6" stroke-linejoin="round"/><path d="M19 29 c-5-4-8-6-8-9a4 4 0 0 1 8-1a4 4 0 0 1 8 1c0 3-3 5-8 9z" fill="#3F7F58"/></svg></div><h3>家族の暮らしを支える</h3><p>家計の見直し、実家の手続き、家電の控え。毎日の「ちょっと面倒」を減らして、家族と過ごす時間を増やすアプリをつくっています。</p></li>
+        <li><div class="ic" style="background:var(--blue-soft)"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="14" fill="none" stroke="#2563EB" stroke-width="2.6"/><path d="M19 8 l4 11 h-8 z" fill="#2563EB"/><path d="M19 30 l-4 -11 h8 z" fill="none" stroke="#2563EB" stroke-width="2"/></svg></div><h3>正直であること</h3><p>終わった求人は外す。料金は最初から見せる。数字は確かめたものだけを使う。信頼は、小さな正直の積み重ねだと考えています。</p></li>
+      </ul>
     </div>
   </section>
 
-  <section id="about" class="sheet">
+  <section id="services">
     <div class="wrap">
-      <div class="head"><span class="no">03</span><h2>代表プロフィール</h2><span class="en">ABOUT</span></div>
-      <div class="about">
-        <div class="name">
-          <div class="role">代表</div>
-          <div class="jp">笠原 斗夢</div>
-          <div class="roma">TOMU KASAHARA</div>
+      <div class="h2"><span class="en">SERVICES</span><h2>3つの「つなぐ」</h2></div>
+      <div class="svc">
+        <div class="card">
+          <span class="tag" style="background:var(--blue-soft);color:#1D4ED8">仕事を探す人と、会社を</span>
+          <h3>求人まとめサイト<br>HR Compass</h3>
+          <p>全国の求人を、都道府県・職種・給与・働き方でまとめて探せます。毎日たしかめて、終わった求人は外します。会社さまの求人掲載は、いまの期間0円です。</p>
+          <a class="go" href="kyujin/" data-app="HR Compass">HR Compass を見る →</a>
         </div>
-        <div class="body">
-          <p>アプリ開発とSNS運用を軸に、HRlabを運営しています。</p>
-          <p>人事の仕事の出身です。中小企業の経営者・採用担当の方に向けて、求人票・面接・定着の見直しを現場の目線でお手伝いしています。</p>
-          <p class="pen">使う人が、迷わずに続けられるものを。</p>
+        <div class="card">
+          <span class="tag" style="background:var(--green-soft);color:#2F6B47">家族と、暮らしを</span>
+          <h3>暮らしのアプリ</h3>
+          <p>家族の毎日を支える、登録なしで使えるアプリ。基本は無料で、記録は使う人の端末の中に保存します。</p>
+          <ul><li>固定費みなおし・ふたりの生活費</li><li>実家のてがみ・家電のひかえ帳</li><li>まいにちハンコ ほか</li></ul>
+          <a class="go" href="apps.html">アプリの一覧 →</a>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--orange-soft);color:var(--orange-2)">会社と、働く人を</span>
+          <h3>採用のお手伝い</h3>
+          <p>人事の経験をいかして、求人票の見直しや、採用につながる SNS の発信をお手伝いします。</p>
+          <ul><li>求人票の点検<span class="free">無料</span>　直すところを3つお返しします</li><li>SNS運用　企画・原稿・振り返りまで</li></ul>
+          <a class="go" href="contact.html">相談する →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="about">
     <div class="wrap">
-      <div class="slip">
-        <span class="cut" aria-hidden="true"></span>
-        <p class="stamp" style="margin-bottom:14px"><b>04</b><span>CONTACT</span></p>
-        <h2>お問い合わせ</h2>
-        <p>アプリ開発・SNS運用のご相談、求人票の無料点検は、フォームからお気軽にどうぞ。</p>
-        <a class="btn primary" href="contact.html">お問い合わせフォームへ</a>
+      <div class="h2"><span class="en">ABOUT</span><h2>代表あいさつ</h2></div>
+      <div class="about">
+        <div class="face" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 120 120"><path d="M22 20V100M22 60H60M60 100V20H78A20 20 0 0 1 78 60H60M74 60L96 100" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="104" cy="18" r="8" fill="#F97316"/></svg></div>
+        <div>
+          <div class="name"><div class="role">代表</div><div class="jp">笠原 斗夢</div><div class="roma">TOMU KASAHARA</div></div>
+          <p>人事の仕事を通じて、たくさんの「働く人」と、その人を支える家族に出会ってきました。仕事が決まることは、その家族の暮らしが前に進むことでもあります。</p>
+          <p>HRlab は、仕事を探す人と会社、そして毎日の暮らしを、わかりやすく、正直につなぐことを大切にしています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <h2>お気軽にご相談ください</h2>
+        <p>求人掲載・求人票の無料点検・SNS運用のご相談は、フォームからどうぞ。</p>
+        <a class="btn" href="contact.html">お問い合わせフォームへ</a>
       </div>
     </div>
   </section>
@@ -236,12 +228,13 @@
 <footer>
   <div class="wrap">
     <ul>
+      <li><a href="kyujin/">HR Compass</a></li>
       <li><a href="apps.html">つくったアプリ</a></li>
       <li><a href="legal.html">アプリのプライバシーと規約</a></li>
       <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
       <li><a href="contact.html">お問い合わせ</a></li>
     </ul>
-    <span><span class="en">© 2026 HRlab</span> ・ 代表 笠原 斗夢</span>
+    <span style="font-family:var(--en)">© 2026 HRlab</span>
   </div>
 </footer>
 
