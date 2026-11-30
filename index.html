@@ -56,7 +56,7 @@
 
   /* ヒーロー */
   .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff}
-  .hero .wrap{position:relative;z-index:1;padding-top:110px;padding-bottom:110px}
+  .hero .wrap{position:relative;z-index:1;padding-top:84px;padding-bottom:90px}
   .hero .en{font-family:var(--en);font-weight:700;letter-spacing:.2em;font-size:13px;color:#9FB6E8;margin:0 0 18px}
   .hero h1{margin:0 0 22px;font-weight:900;font-size:clamp(34px,5.6vw,64px);line-height:1.35;letter-spacing:.02em}
   .hero h1 .ln{display:inline-block;white-space:nowrap}
@@ -64,7 +64,14 @@
   .hero p.lead{max-width:560px;margin:0 0 34px;color:#D2DCEC;font-size:16px}
   .hero .scroll{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1.5px solid rgba(255,255,255,.6);border-radius:4px;color:#fff;text-decoration:none;font-family:var(--en);font-weight:700;letter-spacing:.1em;font-size:14px}
   .hero .scroll:hover{background:rgba(255,255,255,.08)}
-  .net{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:min(640px,62vw);opacity:.95;pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+  .devices{position:relative;padding:0 18px 26px 0}
+  .laptop .screen{background:#1B2A44;border:10px solid #23324E;border-bottom-width:14px;border-radius:12px 12px 0 0;overflow:hidden;aspect-ratio:16/10}
+  .laptop .screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .laptop .base{height:14px;background:linear-gradient(#C9D3E3,#9FAEC6);border-radius:0 0 14px 14px;margin:0 -6%}
+  .phone{position:absolute;right:-6px;bottom:6px;width:21%;border:6px solid #23324E;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  .phone img{width:100%;height:auto;display:block;aspect-ratio:9/17;object-fit:cover;object-position:top}
+  .cap{position:absolute;left:0;bottom:-6px;margin:0;font-size:12px;color:#9FB6E8}
 
   section{padding:100px 0}
   .sec-h{margin:0 0 44px}
@@ -131,7 +138,8 @@
     .mission,.svc article,.msg{grid-template-columns:1fr;gap:26px}
     .svc article{padding:26px 22px}
     .svc article:nth-child(even) .shot{order:0}
-    .net{opacity:.35;width:520px;right:-180px}
+    .hero-grid{grid-template-columns:1fr}
+    .devices{max-width:560px}
     .co-table th{width:120px}
   }
   @media (max-width:720px){
@@ -164,19 +172,18 @@
 
 <main id="top">
   <div class="hero">
-    <svg class="net" viewBox="0 0 640 480" aria-hidden="true">
-      <g stroke="#3B6FD9" stroke-width="1.4" opacity=".55" fill="none">
-        <path d="M80 300 L220 180 L360 260 L500 120 L600 220"/><path d="M220 180 L300 70 L500 120"/><path d="M360 260 L420 400 L600 220"/><path d="M80 300 L180 410 L420 400"/><path d="M300 70 L360 260"/><path d="M180 410 L360 260"/>
-      </g>
-      <g fill="#2563EB"><circle cx="220" cy="180" r="7"/><circle cx="360" cy="260" r="9"/><circle cx="500" cy="120" r="7"/><circle cx="300" cy="70" r="5"/><circle cx="180" cy="410" r="6"/><circle cx="600" cy="220" r="5"/></g>
-      <g fill="#F97316"><circle cx="80" cy="300" r="6"/><circle cx="420" cy="400" r="7"/></g>
-      <circle cx="360" cy="260" r="26" fill="none" stroke="#9FB6E8" stroke-width="1.2" opacity=".6"/>
-    </svg>
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <p class="en">CONNECTING PEOPLE, WORK, AND LIFE</p>
       <h1><span class="ln">人と仕事を、</span><br><span class="ln">暮らしを、つなぐ<span class="dot">。</span></span></h1>
       <p class="lead">HRlab は、仕事を探す人と会社をつなぐ求人サービスと、家族の毎日を支える暮らしのアプリをつくっています。</p>
       <a class="scroll" href="#services">SERVICE →</a>
+      </div>
+      <div class="devices" aria-label="運営している求人サイト HR Compass の画面">
+        <div class="laptop"><div class="screen"><img src="img/hero-kyujin-pc.png" alt="HR Compass のパソコンの画面" width="1280" height="800"></div><div class="base"></div></div>
+        <div class="phone"><img src="img/hero-kyujin-sp.png" alt="HR Compass のスマホの画面" width="390" height="780"></div>
+        <p class="cap">運営中の求人サイト「HR Compass」</p>
+      </div>
     </div>
   </div>
 
