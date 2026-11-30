@@ -16,61 +16,65 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M22 20V100M22 60H60M60 100V20H78A20 20 0 0 1 78 60H60M74 60L96 100' fill='none' stroke='%232563EB' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='104' cy='18' r='8' fill='%23F97316'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Shippori+Mincho+B1:wght@800&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#0F172A;--text:#1E293B;--muted:#475569;--line:#E2E8F0;--soft:#F8FAFC;--accent:#2563EB;--accent-soft:#EFF6FF;--err:#B91C1C}
+  :root{--paper:#F3F0E8;--sheet:#FBFAF6;--ink:#1C2433;--text:#1C2433;--muted:#555C6B;--rule:#D8D2C3;--field:#B9B2A2;--accent:#2563EB;--blue-ink:#1E40AF;--dot:#F97316;--err:#B42318;
+    --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--ud:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;--en:"Space Grotesk","Helvetica Neue",Arial,sans-serif}
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Noto Sans JP',sans-serif;color:var(--text);background:var(--soft);line-height:1.8;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:var(--ud);color:var(--text);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue-ink)}
+  :focus-visible{outline:2px solid var(--dot);outline-offset:3px}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:10;background:rgba(243,240,232,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink);box-shadow:0 3px 0 -2px var(--ink)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
-  .brand:hover{text-decoration:none}
-  .brand b{font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-.5px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:44px}
+  .brand b{font-family:var(--en);font-size:24px;letter-spacing:-.5px}
   .brand b span{color:var(--accent)}
-  .back{font-size:15px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+  .back{font-size:15px;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
 
-  main{padding:56px 0 80px}
-  .head{max-width:680px;margin:0 auto 32px}
-  .label{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:3px;color:var(--accent);font-weight:500;margin:0 0 8px}
-  h1{font-size:clamp(26px,4vw,34px);color:var(--ink);margin:0 0 12px;line-height:1.4}
+  main{padding:52px 0 80px}
+  .head{max-width:680px;margin:0 auto 28px}
+  .label{display:inline-flex;gap:12px;font-family:var(--en);font-size:13px;letter-spacing:.14em;color:var(--muted);border:1px solid var(--muted);padding:3px 11px;margin:0 0 18px}
+  .label b{color:var(--ink)}
+  h1{font-family:var(--mincho);font-weight:800;font-size:clamp(28px,4vw,36px);color:var(--ink);margin:0 0 10px;line-height:1.4;letter-spacing:.04em}
   .head p{margin:0;color:var(--muted)}
 
-  form,.done{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px}
-  .field{margin-bottom:24px}
-  label,.legend{display:block;font-weight:500;color:var(--ink);margin-bottom:8px;font-size:16px}
-  .req{display:inline-block;margin-left:8px;font-size:12px;font-weight:500;color:#fff;background:var(--accent);border-radius:4px;padding:1px 7px;vertical-align:2px}
-  .opt{display:inline-block;margin-left:8px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 7px;vertical-align:2px}
-  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#fff;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;min-height:48px}
-  textarea{min-height:180px;resize:vertical;line-height:1.7}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+  form,.done{position:relative;max-width:680px;margin:0 auto;background:var(--sheet);border:1.5px solid var(--ink);padding:40px 36px 36px}
+  form::before{content:"";position:absolute;left:16px;right:16px;top:12px;border-top:1.5px dashed var(--rule)}
+  .field{margin-bottom:26px}
+  label,.legend{display:block;font-weight:700;color:var(--ink);margin-bottom:8px;font-size:16px}
+  .req{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#B9420B;border:1.5px solid #B9420B;padding:0 6px;line-height:1.6;vertical-align:2px}
+  .opt{display:inline-block;margin-left:8px;font-size:12px;color:var(--muted);border:1px solid var(--field);padding:0 6px;line-height:1.6;vertical-align:2px}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:#fff;border:1px solid var(--field);border-radius:0;padding:12px 14px;min-height:48px}
+  textarea{min-height:180px;resize:vertical;line-height:1.7;background-image:linear-gradient(transparent calc(1.7em - 1px),#ECE7DA 1px);background-size:100% 1.7em;background-attachment:local;background-position:0 12px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:3px 3px 0 var(--dot)}
   .hint{font-size:14px;color:var(--muted);margin-top:6px}
-  .radios{display:grid;gap:10px}
-  .radio{display:flex;align-items:center;gap:12px;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:400;margin:0}
-  .radio input{width:20px;height:20px;accent-color:var(--accent);margin:0;flex:0 0 auto}
-  .radio:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .radios{display:grid;gap:8px}
+  .radio{display:flex;align-items:center;gap:12px;border:1px solid var(--field);background:#fff;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:400;margin:0}
+  .radio input{width:20px;height:20px;accent-color:var(--ink);margin:0;flex:0 0 auto}
+  .radio:has(input:checked){border-color:var(--ink);box-shadow:inset 4px 0 0 var(--dot)}
   .check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer}
-  .check input{width:20px;height:20px;accent-color:var(--accent);margin:4px 0 0;flex:0 0 auto}
+  .check input{width:20px;height:20px;accent-color:var(--ink);margin:4px 0 0;flex:0 0 auto}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .error{color:var(--err);font-size:14px;margin-top:6px;display:none}
   .field.invalid .error{display:block}
   .field.invalid input,.field.invalid textarea,.field.invalid .radios .radio{border-color:var(--err)}
-  button{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:8px}
-  button:hover{opacity:.9}
-  button:disabled{opacity:.55;cursor:wait}
-  .note{font-size:13px;color:var(--muted);margin-top:16px;text-align:center}
+  button{width:100%;min-height:56px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;margin-top:8px;box-shadow:4px 4px 0 var(--dot)}
+  button:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--dot)}
+  button:disabled{opacity:.6;cursor:wait}
+  .note{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
   .done{text-align:center;display:none}
-  .done h2{color:var(--ink);font-size:24px;margin:16px 0 8px}
+  .done h2{font-family:var(--mincho);font-weight:800;color:var(--ink);font-size:26px;margin:14px 0 8px}
   .done p{color:var(--muted);margin:0 0 24px}
-  .done a{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
-  .setup{max-width:680px;margin:0 auto 20px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:14px 18px;font-size:14px;color:#9A3412;display:none}
-  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--muted);background:#fff}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .done a{display:inline-flex;min-height:48px;align-items:center;padding:0 24px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none}
+  .setup{max-width:680px;margin:0 auto 20px;background:#FFF4E8;border:1px solid #F2B98A;padding:14px 18px;font-size:14px;color:#8A330A;display:none}
+  footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--muted);display:inline-flex;min-height:44px;align-items:center}
   @media (max-width:640px){
     main{padding:32px 0 56px}
-    form,.done{padding:24px 18px;border-radius:14px}
+    form,.done{padding:36px 18px 24px}
     .brand b{font-size:21px}
   }
 </style>
@@ -90,7 +94,7 @@
 <main>
   <div class="wrap">
     <div class="head">
-      <p class="label">CONTACT</p>
+      <p class="label"><b>HRlab</b><span>CONTACT</span></p>
       <h1>お問い合わせ</h1>
       <p>アプリ開発・SNS運用のご相談、求人票の無料点検はこちらから。内容を確認のうえ、ご入力のメールアドレスにお返事します。</p>
     </div>
@@ -149,7 +153,7 @@
     </form>
 
     <div class="done" id="done" role="status" aria-live="polite">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1C2433" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
       <h2>送信しました</h2>
       <p>お問い合わせありがとうございます。<br>内容を確認のうえ、ご入力のメールアドレスにお返事します。</p>
       <a href="index.html">トップへ戻る</a>
@@ -159,8 +163,8 @@
 
 <footer>
   <div class="wrap">
-    <span style="font-family:'Space Grotesk',sans-serif">© 2026 HRlab</span>
-    <span>代表 笠原 斗夢</span>
+    <span><a href="legal.html">アプリのプライバシーと規約</a> ・ <a href="tokushoho.html">特定商取引法に基づく表記</a></span>
+    <span><span style="font-family:var(--en)">© 2026 HRlab</span> ・ 代表 笠原 斗夢</span>
   </div>
 </footer>
 
