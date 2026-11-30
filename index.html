@@ -115,6 +115,7 @@
   .news li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line);font-size:15px}
   .news time{font-family:var(--en);font-weight:700;color:var(--ink-3)}
   .news a{color:var(--ink)}
+  .news li.none{display:block;color:var(--ink-3)}
   .svc .links{display:flex;flex-wrap:wrap;gap:10px}
   /* COMPANY */
   #company{background:var(--bg)}
@@ -175,7 +176,9 @@
     <nav aria-label="ページ内">
       <a href="#mission"><b>MISSION</b><small>ミッション</small></a>
       <a href="#services"><b>SERVICE</b><small>事業内容</small></a>
-<!--NEWSNAV--><!--/NEWSNAV-->      <a href="#company"><b>COMPANY</b><small>運営者情報</small></a>
+<!--NEWSNAV-->
+      <a href="#news"><b>NEWS</b><small>お知らせ</small></a>
+<!--/NEWSNAV-->      <a href="#company"><b>COMPANY</b><small>運営者情報</small></a>
       <a class="cta" href="contact.html"><b>CONTACT</b></a>
     </nav>
     <a class="cta-sm" href="contact.html">お問い合わせ</a>
@@ -267,7 +270,14 @@
     </div>
   </section>
 
-<!--NEWSSEC--><!--/NEWSSEC-->
+<!--NEWSSEC-->  <section id="news">
+    <div class="wrap">
+      <div class="sec-h"><span class="en">NEWS</span><span class="ja">お知らせ</span></div>
+      <ul class="news"><li class="none">現在、お知らせはありません。</li></ul>
+    </div>
+  </section>
+
+<!--/NEWSSEC-->
   <section id="company">
     <div class="wrap">
       <div class="sec-h"><span class="en">COMPANY</span><span class="ja">運営者情報</span></div>
