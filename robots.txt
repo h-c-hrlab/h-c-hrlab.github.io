@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://h-c-hrlab.github.io/sitemap.xml
+Sitemap: https://h-c-hrlab.github.io/kyujin/sitemap.xml

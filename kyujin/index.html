@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPSE6ZHVK1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YPSE6ZHVK1');
+</script>
+<title>HR Compass｜全国の求人をまとめて、正直に探せる</title>
+<meta name="description" content="全国の求人を、都道府県・職種・給与・働き方でまとめて探せます。求人は毎日確かめて最終確認日を表示し、終わった求人は外します。登録なし・無料。">
+<link rel="canonical" href="https://h-c-hrlab.github.io/kyujin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HR Compass｜全国の求人をまとめて、正直に探せる">
+<meta property="og:url" content="https://h-c-hrlab.github.io/kyujin/">
+<meta property="og:image" content="https://h-c-hrlab.github.io/kyujin/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1559C7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18202B; --ink-2:#4C5664; --ink-3:#7A8492; --line:#DCE3EC; --bg:#F3F6FA; --white:#fff;
+    --blue:#1559C7; --blue-2:#0F47A3; --blue-soft:#E8F0FC; --yellow:#FFE24A; --yellow-2:#F5C400; --orange:#D94A0B; --green:#0F7B4F;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans JP","Hiragino Sans",sans-serif;color:var(--ink);line-height:1.7;background:var(--white);-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--yellow-2);outline-offset:2px}
+  a{color:var(--blue)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* ヘッダー */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:900;font-size:21px;letter-spacing:.02em;min-height:44px}
+  .logo svg{width:34px;height:34px}
+  nav.gnav{display:flex;align-items:center;gap:22px;font-weight:700;font-size:14.5px}
+  nav.gnav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  nav.gnav a:hover{color:var(--blue)}
+  .btn-y{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;background:var(--yellow);color:var(--ink);font-weight:900;text-decoration:none;border-radius:6px;box-shadow:0 2px 0 var(--yellow-2)}
+  .btn-y:hover{background:#FFEA70}
+
+  /* ヒーロー */
+  .hero{background:linear-gradient(180deg,#EAF2FF 0%,#F7FAFE 70%,#fff 100%);padding:46px 0 34px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(21,89,199,.10),transparent);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:var(--blue);background:#fff;border:1px solid #C9D9F3;border-radius:999px;padding:4px 12px;margin:0 0 14px}
+  .hero h1 .ln{display:inline-block;white-space:nowrap}
+  .hero h1{margin:0 0 10px;font-weight:900;font-size:clamp(30px,5.2vw,52px);line-height:1.3;letter-spacing:.01em}
+  .mk{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 .08em}
+  .hero .lead{margin:0 0 22px;color:var(--ink-2);font-size:clamp(14.5px,1.8vw,16.5px);max-width:640px}
+  .promise{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .promise li{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13.5px;font-weight:700}
+  .promise li svg{width:16px;height:16px;flex:none}
+
+  /* 検索の箱 */
+  .search{position:relative;z-index:1;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(21,58,120,.12);padding:16px;display:grid;grid-template-columns:1fr 1fr 1.6fr auto;gap:10px;align-items:end}
+  .search label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 4px}
+  .search select,.search input{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:#fff}
+  .search .go{min-height:50px;padding:0 26px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:900;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .search .go:hover{background:var(--blue-2)}
+
+  section{padding:46px 0}
+  .h2{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+  .h2 h2{margin:0;font-weight:900;font-size:clamp(21px,2.8vw,27px)}
+  .h2 small{color:var(--ink-3);font-weight:700;font-size:13px}
+
+  /* 職種から探す */
+  .trades{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:0;padding:0}
+  .trades button{width:100%;min-height:96px;background:#fff;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;padding:10px 6px}
+  .trades button:hover{border-color:var(--blue);box-shadow:0 4px 12px rgba(21,89,199,.12)}
+  .trades button[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-2)}
+  .trades svg{width:34px;height:34px;color:var(--blue)}
+  .trades .n{font-size:11.5px;color:var(--ink-3);font-weight:500}
+
+  /* 結果 */
+  #jobs{background:var(--bg)}
+  .layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:start}
+  .side{background:#fff;border-radius:12px;border:1px solid var(--line);padding:14px;position:sticky;top:78px}
+  .side h3{margin:0 0 10px;font-size:15px;font-weight:900}
+  .fg{margin:0 0 14px}
+  .fg .t{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{position:relative;display:inline-flex;align-items:center;min-height:38px;padding:0 11px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:13px;user-select:none}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+  .side select,.side input{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:#fff}
+  .reset{background:none;border:0;color:var(--ink-2);text-decoration:underline;cursor:pointer;min-height:40px;padding:0;font-size:13px}
+  .count{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .count b{font-size:20px;font-weight:900}
+  .count small{color:var(--ink-3)}
+  .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .job{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+  .job:hover{box-shadow:0 6px 18px rgba(21,58,120,.08)}
+  .job .co{font-size:13px;color:var(--ink-2);font-weight:700;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .job .kind{font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;background:#EEF2F7;color:var(--ink-2)}
+  .job .kind.req{background:#FFF3C4;color:#7A5A00}
+  .job h3{margin:0;font-size:18px;font-weight:900;line-height:1.45}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;margin:0}
+  .facts div{display:flex;gap:6px;align-items:flex-start;font-size:14px}
+  .facts dt{color:var(--ink-3);font-size:12px;font-weight:700;white-space:nowrap;padding-top:2px}
+  .facts dd{margin:0;font-weight:700}
+  .facts .pay dd{color:var(--orange);font-size:16px;font-weight:900}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tags span{font-size:12px;font-weight:700;color:var(--blue-2);background:var(--blue-soft);border-radius:4px;padding:2px 7px}
+  .tags span.q{color:var(--green);background:#E5F4EC}
+  .job .sum{margin:0;color:var(--ink-2);font-size:13.5px}
+  .job .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+  .meta{font-size:12px;color:var(--ink-3)}
+  .old{font-size:11px;font-weight:700;color:#8A2D0B;background:#FDEBE2;border-radius:4px;padding:1px 6px;margin-left:4px}
+  .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .ghost{background:none;border:0;color:var(--ink-2);font-size:13px;min-height:40px;padding:0 6px;cursor:pointer;text-decoration:underline}
+  .ghost[aria-pressed=true]{color:var(--orange);text-decoration:none;font-weight:700}
+  .goto{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:900;text-decoration:none;font-size:14.5px}
+  .goto:hover{background:var(--blue-2)}
+  .empty{background:#fff;border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+  .empty p{margin:0 0 6px}
+
+  .arealinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px 20px;margin:0;padding:0;list-style:none}
+  .arealinks h3{margin:0 0 4px;font-size:13px;color:var(--ink-3)}
+  .arealinks a{display:inline-flex;min-height:36px;align-items:center;margin-right:10px;font-weight:700;font-size:14px}
+  /* 正直さ */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+  .why li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .why .no{font-weight:900;color:var(--blue);font-size:13px;letter-spacing:.08em}
+  .why h3{margin:4px 0 6px;font-size:17px;font-weight:900}
+  .why p{margin:0;color:var(--ink-2);font-size:14px}
+
+  /* 会社向けの帯 */
+  .band{background:var(--blue);color:#fff;border-radius:16px;padding:26px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .band h2{margin:0 0 4px;font-weight:900;font-size:clamp(20px,2.6vw,26px)}
+  .band p{margin:0;opacity:.9;font-size:14.5px}
+  .band .big{font-size:1.5em;color:var(--yellow)}
+
+  footer{background:#0E1A2E;color:#C8D2E0;padding:28px 0 34px;font-size:13px}
+  footer a{color:#fff;display:inline-flex;min-height:40px;align-items:center}
+  footer .links{display:flex;flex-wrap:wrap;gap:0 18px}
+
+  dialog{border:0;border-radius:14px;padding:20px;max-width:440px;width:calc(100% - 28px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(14,26,46,.55)}
+  dialog h2{margin:0 0 8px;font-size:18px;font-weight:900}
+  dialog label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+  dialog select,dialog textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;font-size:16px;padding:9px;background:#fff}
+  dialog textarea{min-height:90px}
+  .dbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+  .dbtns button{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+  .dbtns .main{background:var(--blue);border-color:var(--blue);color:#fff}
+  .note{font-size:12.5px;color:var(--ink-3)}
+  .filter-open{display:none}
+
+  @media (max-width:900px){
+    nav.gnav .hide-sp{display:none}
+    .search{grid-template-columns:1fr 1fr}
+    .search .kw,.search .go{grid-column:1/-1}
+    .search .go{justify-content:center}
+    .trades{grid-template-columns:repeat(3,1fr)}
+    .layout{grid-template-columns:1fr}
+    .side{position:static;display:none}
+    .side.open{display:block}
+    .filter-open{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-weight:700;cursor:pointer}
+    .facts{grid-template-columns:1fr 1fr}
+    .why{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .logo{font-size:18px}
+    .btn-y{padding:0 12px;font-size:13px}
+    .facts{grid-template-columns:1fr}
+    .job .foot{flex-direction:column;align-items:stretch}
+    .goto{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="HR Compass トップ"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#1559C7"/><circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M20 7l4.5 13H15.5z" fill="#FFE24A"/><path d="M20 33l-4.5-13h9z" fill="#fff"/><circle cx="20" cy="20" r="2.2" fill="#18202B"/></svg><span id="site-name">HR Compass</span></a>
+    <nav class="gnav" aria-label="サイト内">
+      <a class="hide-sp" href="#jobs">仕事をさがす</a>
+      <a class="hide-sp" href="about.html">このサイトについて</a>
+      <a class="btn-y" href="for-company.html">求人掲載は0円</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">全国47都道府県・すべての職種</p>
+      <h1><span class="ln">あちこちの求人を、</span><br><span class="ln"><span class="mk">ひとつで</span>探せる。</span></h1>
+      <p class="lead">介護・製造・倉庫・ドライバー・飲食・事務・建設まで。給与・働き方・未経験OK・寮・在宅などの条件で、ほしい求人がすぐ見つかります。</p>
+      <ul class="promise">
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0F7B4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>毎日たしかめて最終確認日を表示</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0F7B4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>終わった求人は外す</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0F7B4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>登録なし・無料</li>
+      </ul>
+      <form class="search" id="hero-search" role="search" aria-label="仕事をさがす">
+        <div><label for="h-pref">エリア</label><select id="h-pref"><option value="">全国</option></select></div>
+        <div><label for="h-trade">職種</label><select id="h-trade"><option value="">すべての職種</option></select></div>
+        <div class="kw"><label for="h-q">キーワード</label><input type="search" id="h-q" placeholder="職種名・資格・市区町村・会社名" enterkeyhint="search"></div>
+        <button class="go" type="submit"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M13 13l5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>さがす</button>
+      </form>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="h2"><h2>職種からさがす</h2><small>押すと下の一覧が絞り込まれます</small></div>
+      <ul class="trades" id="trades"></ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="h2"><h2>都道府県からさがす</h2></div>
+      <!--AREA-LINKS--><p class="note">求人が載り次第、ここに都道府県が並びます。</p><!--/AREA-LINKS-->
+    </div>
+  </section>
+
+  <section id="jobs">
+    <div class="wrap layout">
+      <aside class="side" id="side" aria-label="こだわり条件">
+        <h3>こだわり条件</h3>
+        <form id="f" onsubmit="return false">
+          <div class="fg"><label class="t" for="pref">エリア</label><select id="pref"><option value="">全国</option></select></div>
+          <div class="fg"><label class="t" for="trade">職種</label><select id="trade"><option value="">すべて</option></select></div>
+          <div class="fg"><label class="t" for="emp">働き方</label><select id="emp"><option value="">すべて</option><option>正社員</option><option>アルバイト・パート</option><option>業務委託</option><option>期間・日雇い</option></select></div>
+          <div class="fg"><label class="t" for="pay">給与（円以上）</label><div style="display:flex;gap:6px"><select id="payu" aria-label="給与の単位" style="width:6.5em"><option>時給</option><option>日給</option><option>月給</option></select><input type="number" id="pay" inputmode="numeric" min="0" step="100" placeholder="例 1200"></div></div>
+          <div class="fg"><span class="t">条件</span><div class="chips" id="flags"></div></div>
+          <div class="fg"><label class="t" for="q">キーワード</label><input type="search" id="q" placeholder="資格・市区町村・会社名"></div>
+          <button class="reset" type="button" id="reset">条件をすべて外す</button>
+        </form>
+      </aside>
+      <div>
+        <div class="count" aria-live="polite"><span><b id="n">0</b> 件の求人<span id="of"></span></span><small id="updated"></small></div>
+        <p><button class="filter-open" type="button" id="open-side" aria-controls="side" aria-expanded="false">こだわり条件で絞る</button></p>
+        <ul class="list" id="list"></ul>
+        <div class="empty" id="empty" hidden>
+          <p><b>条件にあう求人はまだありません。</b></p>
+          <p class="note">いまは載っている求人が少ない時期です。条件をゆるめてみてください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="h2"><h2>3つのやくそく</h2></div>
+      <ul class="why">
+        <li><span class="no">01</span><h3>毎日たしかめる</h3><p>載っている求人は毎日1回、元のページを確かめ直し、最終確認日を書いています。</p></li>
+        <li><span class="no">02</span><h3>終わった求人は外す</h3><p>元のページがなくなった求人・期限を過ぎた求人は外します。1か月以上前の求人には印をつけます。</p></li>
+        <li><span class="no">03</span><h3>知らせてもらえる</h3><p>おかしな求人は「この求人のことを知らせる」から。2日以内に確かめて、直すか外します。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <div><h2>採用をお考えの会社さまへ　求人掲載は<span class="big">0円</span></h2><p>情報を送るだけで、求人ページをこちらで作ります。Google しごと検索にも載る形で公開します。</p></div>
+        <a class="btn-y" href="for-company.html">掲載について見る →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="about.html">このサイトについて（運営者・情報の正しさ・苦情）</a>
+      <a href="for-company.html">求人掲載をお考えの会社さま</a>
+      <a href="../legal.html">プライバシー</a>
+    </div>
+    <p>運営：HRlab ／ 求職者の方から料金はいただきません。応募は各求人の会社へ直接どうぞ。</p>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="rp">
+    <h2>この求人のことを知らせる</h2>
+    <p class="note" id="rp-job"></p>
+    <label for="rp-why">どんなことですか</label>
+    <select id="rp-why"><option>募集が終わっている</option><option>内容が元のページと違う</option><option>怪しい（お金を求める・個人のLINEに誘う など）</option><option>その他</option></select>
+    <label for="rp-memo">くわしく（任意）</label>
+    <textarea id="rp-memo" maxlength="500" placeholder="名前や連絡先は書かないでください"></textarea>
+    <p class="note">いただいた内容は、求人を直す・外すためだけに使います。2日以内に確かめます。</p>
+    <div class="dbtns"><button value="cancel" formnovalidate>やめる</button><button class="main" id="rp-send" value="send">送る</button></div>
+    <p class="note" id="rp-msg" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const REGIONS = [['北海道・東北', ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県']], ['関東', ['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県']], ['甲信越・北陸', ['新潟県','富山県','石川県','福井県','山梨県','長野県']], ['東海', ['岐阜県','静岡県','愛知県','三重県']], ['関西', ['滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県']], ['中国', ['鳥取県','島根県','岡山県','広島県','山口県']], ['四国', ['徳島県','香川県','愛媛県','高知県']], ['九州・沖縄', ['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県']]];
+  const SLUG = {'北海道':'hokkaido','青森県':'aomori','岩手県':'iwate','宮城県':'miyagi','秋田県':'akita','山形県':'yamagata','福島県':'fukushima','茨城県':'ibaraki','栃木県':'tochigi','群馬県':'gunma','埼玉県':'saitama','千葉県':'chiba','東京都':'tokyo','神奈川県':'kanagawa','新潟県':'niigata','富山県':'toyama','石川県':'ishikawa','福井県':'fukui','山梨県':'yamanashi','長野県':'nagano','岐阜県':'gifu','静岡県':'shizuoka','愛知県':'aichi','三重県':'mie','滋賀県':'shiga','京都府':'kyoto','大阪府':'osaka','兵庫県':'hyogo','奈良県':'nara','和歌山県':'wakayama','鳥取県':'tottori','島根県':'shimane','岡山県':'okayama','広島県':'hiroshima','山口県':'yamaguchi','徳島県':'tokushima','香川県':'kagawa','愛媛県':'ehime','高知県':'kochi','福岡県':'fukuoka','佐賀県':'saga','長崎県':'nagasaki','熊本県':'kumamoto','大分県':'oita','宮崎県':'miyazaki','鹿児島県':'kagoshima','沖縄県':'okinawa'};
+  const CATS = [['介護・福祉','kaigo'],['医療・看護','iryo'],['保育・教育','kyoiku'],['運送・ドライバー','driver'],['倉庫・軽作業','butsuryu'],['製造・工場','seizo'],['建設・土木・設備','kensetsu'],['飲食','inshoku'],['販売・接客','hanbai'],['IT・エンジニア','it'],['営業','eigyo'],['事務','jimu'],['清掃・警備','seiso'],['美容・理容','biyo'],['その他','other']];
+  const TRADES = CATS.map(c => c[0]);
+  const ICON = {
+    '介護・福祉': '<path d="M18 31s-11-7-11-15a6 6 0 0111-3 6 6 0 0111 3c0 8-11 15-11 15z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '医療・看護': '<path d="M14 5h8v9h9v8h-9v9h-8v-9H5v-8h9z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '保育・教育': '<path d="M4 13l14-7 14 7-14 7zM10 16v8c4 4 12 4 16 0v-8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '運送・ドライバー': '<path d="M3 9h18v15H3zM21 14h7l4 5v5H21M9 28a3 3 0 100-6 3 3 0 000 6zM26 28a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
+    '倉庫・軽作業': '<path d="M4 14l14-8 14 8v17H4zM10 31V19h16v12M10 24h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '製造・工場': '<path d="M4 31V15l8 5v-5l8 5v-5l8 5V6h4v25z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '建設・土木・設備': '<path d="M5 22a13 13 0 0126 0zM3 22h30v4H3zM18 9v4" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+    '飲食': '<path d="M9 4v10a3 3 0 006 0V4M12 14v18M25 4c-3 2-4 6-4 10h4v18" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    '販売・接客': '<path d="M6 11h24l-2 20H8zM12 11V8a6 6 0 0112 0v3" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    'IT・エンジニア': '<path d="M4 6h28v18H4zM12 31h12M18 24v7M13 12l-4 3 4 3M23 12l4 3-4 3" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+    '営業': '<path d="M5 12h26v18H5zM13 12V7h10v5M5 19h26" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '事務': '<path d="M8 4h16l5 5v23H8zM13 14h11M13 20h11M13 26h7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+    '清掃・警備': '<path d="M18 3l12 5v9c0 8-6 13-12 15C12 30 6 25 6 17V8z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
+    '美容・理容': '<path d="M10 30a4 4 0 100-8 4 4 0 000 8zM26 30a4 4 0 100-8 4 4 0 000 8zM12 23L26 4M24 23L10 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+    'その他': '<circle cx="9" cy="18" r="2.5" fill="currentColor"/><circle cx="18" cy="18" r="2.5" fill="currentColor"/><circle cx="27" cy="18" r="2.5" fill="currentColor"/>'
+  };
+  const FLAGS = ['未経験OK', '寮・社宅', '日払い・週払い', '土日休み', '在宅・リモート', '週1日から', '交通費支給', '社会保険', '資格取得の支援'];
+  const FORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLScbb3Cz3fWTu_LXmCgPouxXD6EpmUThvQdlQ_z-QRE2o2QyxQ/formResponse', type: 'entry.554139611', name: 'entry.1972534745', company: 'entry.971438256', email: 'entry.1383021964', message: 'entry.1435386452' };
+  const KEY = 'genba_v1';
+  const $ = id => document.getElementById(id);
+  const track = (n, p) => { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} };
+  let st = { pref: '', trade: '', emp: '', payu: '時給', pay: '', flags: [], q: '', saved: [], onlySaved: false };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  let JOBS = [], UPDATED = '';
+  const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } for (const c of kids) if (c != null && c !== false) e.append(c); return e; };
+  const svg = (inner) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 36 36'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = inner; return s; };
+  const yen = n => n == null ? '' : n.toLocaleString('ja-JP');
+  const short = p => p.replace(/[府県]$/, '');
+  const daysAgo = d => d ? Math.floor((Date.now() - new Date(d + 'T00:00:00')) / 864e5) : null;
+
+  // 部品をつくる
+  REGIONS.forEach(([r, ps]) => { for (const id of ['h-pref', 'pref']) { const g = el('optgroup', { label: r }); ps.forEach(p => g.append(el('option', { value: p }, p))); $(id).append(g); } });
+  { const u = new URLSearchParams(location.search), sp = u.get('pref'), sc = u.get('cat'); if (sp || sc) { st.pref = Object.keys(SLUG).find(k => SLUG[k] === sp) || ''; st.trade = (CATS.find(c => c[1] === sc) || [''])[0]; } }
+  TRADES.forEach(t => { $('h-trade').append(el('option', {}, t)); $('trade').append(el('option', {}, t)); });
+  FLAGS.forEach(f => $('flags').append(el('label', { class: 'chip' }, el('input', { type: 'checkbox', value: f, 'data-flag': '1' }), f)));
+  $('flags').append(el('label', { class: 'chip' }, el('input', { type: 'checkbox', id: 'only-saved' }), '★ 気になる だけ'));
+  const tradeBtns = {};
+  TRADES.forEach(t => { const n = el('span', { class: 'n' }, ''); const b = el('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { st.trade = st.trade === t ? '' : t; save(); fill(); render(); document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' }); track('trade_tile', { trade: t }); } }, svg(ICON[t]), t, n); tradeBtns[t] = { b, n }; $('trades').append(el('li', {}, b)); });
+
+  const fill = () => {
+    $('pref').value = st.pref; $('payu').value = st.payu || '時給';
+    document.querySelectorAll('[data-flag]').forEach(i => i.checked = st.flags.includes(i.value));
+    $('trade').value = st.trade; $('emp').value = st.emp; $('pay').value = st.pay; $('q').value = st.q; $('only-saved').checked = st.onlySaved;
+    for (const t in tradeBtns) tradeBtns[t].b.setAttribute('aria-pressed', String(st.trade === t));
+  };
+  let tmr;
+  const logSearch = () => { clearTimeout(tmr); tmr = setTimeout(() => track('search', { pref: st.pref, trade: st.trade, emp: st.emp, pay: st.pay ? 1 : 0, flags: st.flags.join(','), has_q: st.q ? 1 : 0 }), 1500); };
+  const read = () => {
+    st.pref = $('pref').value; st.payu = $('payu').value;
+    st.flags = [...document.querySelectorAll('[data-flag]:checked')].map(i => i.value);
+    st.trade = $('trade').value; st.emp = $('emp').value; st.pay = $('pay').value; st.q = $('q').value.trim(); st.onlySaved = $('only-saved').checked;
+    save(); fill(); render(); logSearch();
+  };
+  $('f').addEventListener('input', read); $('f').addEventListener('change', read);
+  $('reset').addEventListener('click', () => { Object.assign(st, { pref: '', trade: '', emp: '', pay: '', flags: [], q: '', onlySaved: false }); save(); fill(); render(); });
+  $('hero-search').addEventListener('submit', e => {
+    e.preventDefault();
+    st.pref = $('h-pref').value; st.trade = $('h-trade').value; st.q = $('h-q').value.trim();
+    save(); fill(); render(); logSearch(); document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('open-side').addEventListener('click', () => { const o = $('side').classList.toggle('open'); $('open-side').setAttribute('aria-expanded', String(o)); });
+
+  const match = j => {
+    if (st.pref && j.pref !== st.pref) return false;
+    if (st.trade && j.trade !== st.trade) return false;
+    if (st.emp && !(j.employment || []).includes(st.emp)) return false;
+    if (st.pay) { const p = +st.pay; if (!(j.pay && j.pay.unit === st.payu && (j.pay.max || j.pay.min || 0) >= p)) return false; }
+    if (st.flags.length && !st.flags.every(f => (j.flags || []).includes(f))) return false;
+    if (st.onlySaved && !st.saved.includes(j.id)) return false;
+    if (st.q) { const hay = [j.company, j.title, j.city, j.pref, j.summary, ...(j.quals || []), ...(j.flags || [])].join(' '); if (!st.q.split(/\s+/).every(w => hay.includes(w))) return false; }
+    return true;
+  };
+  const payText = p => (!p || !p.unit || p.min == null) ? '元のページで確認' : p.unit + ' ' + yen(p.min) + (p.max && p.max !== p.min ? '〜' + yen(p.max) : '') + '円';
+
+  const card = j => {
+    const ago = daysAgo(j.posted || j.firstSeen), on = st.saved.includes(j.id), req = j.kind === '依頼';
+    const fact = (k, v, cls) => el('div', cls ? { class: cls } : {}, el('dt', {}, k), el('dd', {}, v));
+    const link = j.page
+      ? el('a', { class: 'goto', href: j.page, onclick: () => track('job_click', { trade: j.trade, pref: j.pref, kind: j.kind }) }, 'くわしく見る →')
+      : el('a', { class: 'goto', href: j.url, target: '_blank', rel: 'noopener', onclick: () => track('job_click', { trade: j.trade, pref: j.pref, kind: j.kind }) }, '元の求人へ →');
+    return el('li', { class: 'job' },
+      el('div', { class: 'co' }, j.company, el('span', { class: 'kind' + (req ? ' req' : '') }, req ? '会社から掲載' : '会社の採用ページより'), j.corp ? el('span', { class: 'meta' }, '法人番号 ' + j.corp + '（登記あり）') : null),
+      el('h3', {}, j.title),
+      el('dl', { class: 'facts' }, fact('給与', payText(j.pay), 'pay'), fact('勤務地', j.pref + ' ' + (j.city || '')), fact('働き方', (j.employment || []).join('・') || '元のページで確認'), fact('職種', j.trade)),
+      ((j.flags || []).length || (j.quals || []).length) ? el('div', { class: 'tags' }, ...(j.flags || []).map(f => el('span', {}, f)), ...(j.quals || []).map(q => el('span', { class: 'q' }, q))) : null,
+      j.summary ? el('p', { class: 'sum' }, j.summary) : null,
+      el('div', { class: 'foot' },
+        el('span', { class: 'meta' }, (j.checked || '').replace(/-/g, '/') + ' に確認', ago != null && ago >= 30 ? el('span', { class: 'old' }, ago >= 60 ? '2か月以上前の求人' : '1か月以上前の求人') : null),
+        el('span', { class: 'acts' },
+          el('button', { class: 'ghost', type: 'button', 'aria-pressed': String(on), onclick: e => { const v = !st.saved.includes(j.id); st.saved = v ? [...st.saved, j.id] : st.saved.filter(x => x !== j.id); save(); e.target.setAttribute('aria-pressed', String(v)); e.target.textContent = v ? '★ 気になる' : '☆ 気になる'; track('job_save', { on: v ? 1 : 0 }); } }, on ? '★ 気になる' : '☆ 気になる'),
+          el('button', { class: 'ghost', type: 'button', onclick: () => openReport(j) }, '知らせる'),
+          link))
+    );
+  };
+
+  const render = () => {
+    const list = JOBS.filter(match);
+    $('list').replaceChildren(...list.map(card));
+    $('n').textContent = list.length;
+    $('of').textContent = list.length !== JOBS.length ? '（全 ' + JOBS.length + ' 件中）' : '';
+    $('updated').textContent = UPDATED ? '求人の確認：' + UPDATED.replace(/-/g, '/') : '';
+    $('empty').hidden = list.length > 0;
+    for (const t in tradeBtns) tradeBtns[t].n.textContent = JOBS.filter(j => j.trade === t).length + ' 件';
+  };
+
+  let cur = null;
+  const openReport = j => { cur = j; $('rp-job').textContent = j.company + '／' + j.title; $('rp-msg').textContent = ''; $('rp-memo').value = ''; $('dlg').showModal(); };
+  $('rp-send').addEventListener('click', async e => {
+    e.preventDefault(); if (!cur) return;
+    const body = new URLSearchParams();
+    body.append(FORM.type, 'その他'); body.append(FORM.name, 'HR Compass 求人の通報'); body.append(FORM.company, ''); body.append(FORM.email, 'none@example.invalid');
+    body.append(FORM.message, ['理由：' + $('rp-why').value, '求人ID：' + cur.id, '会社：' + cur.company, '仕事：' + cur.title, 'URL：' + cur.url, 'くわしく：' + $('rp-memo').value.trim()].join('\n'));
+    $('rp-send').disabled = true;
+    try { await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body }); $('rp-msg').textContent = '送りました。ありがとうございます。'; track('report_sent', { why: $('rp-why').value }); setTimeout(() => $('dlg').close(), 1400); }
+    catch (err) { $('rp-msg').textContent = '送れませんでした。通信をたしかめて、もう一度お試しください。'; }
+    finally { $('rp-send').disabled = false; }
+  });
+
+  fill();
+  fetch('jobs.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { JOBS = d.jobs || []; UPDATED = d.updated || ''; render(); }).catch(() => { $('n').textContent = '—'; $('of').textContent = '　求人を読み込めませんでした。時間をおいて開き直してください。'; });
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') window.__genba = { st, get jobs() { return JOBS; }, render };
+})();
+</script>
+</body>
+</html>
