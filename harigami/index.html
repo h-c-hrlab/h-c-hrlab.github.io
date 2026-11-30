@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPSE6ZHVK1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YPSE6ZHVK1');
+</script>
+<title>Harigami — Read the papers of daily life in Japan</title>
+<meta name="description" content="Learn to read real-life Japanese papers: garbage rules, missed-delivery slips, and building notices. Tap any word for its reading and meaning in English, Chinese, Vietnamese, Korean, Filipino, Nepali, Indonesian, Portuguese, or Burmese. Free, no ads.">
+<meta name="theme-color" content="#B98E5E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cork:#B98E5E; --cork-2:#A87D4F; --paper:#FFFEF8; --ink:#1F2430; --ink-2:#555B68; --ink-3:#8A8F9A; --line:#D9D3C4;
+    --red:#C23B2A; --blue:#2E5E9E; --green:#3D7A4A; --yellow:#FFF3B8; --pin:#D2402F;
+    --jp:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    --jpm:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Noto Sans Devanagari","Nirmala UI","Noto Sans Myanmar","Myanmar Text","Padauk","PingFang SC","Microsoft YaHei","Noto Sans SC","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;color:var(--ink);font-family:var(--ui);line-height:1.6;background:var(--cork);
+    background-image:radial-gradient(rgba(70,45,15,.28) 1px,transparent 1.6px),radial-gradient(rgba(255,235,200,.25) 1px,transparent 1.8px),radial-gradient(rgba(60,35,10,.18) 1.4px,transparent 2px);
+    background-size:7px 7px,11px 11px,17px 17px;background-position:0 0,3px 5px,8px 2px}
+  button,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0;padding:0}
+  :focus-visible{outline:3px solid #1F6FEB;outline-offset:2px}
+  a{color:var(--blue)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 12px}
+  .hide{display:none!important}
+  .card{background:var(--paper);border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 22px -12px rgba(40,25,5,.6);padding:16px;margin:14px 0;position:relative}
+  .pin::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F08A7E,var(--pin) 55%,#8E2015);box-shadow:0 3px 3px rgba(0,0,0,.35)}
+  .tape::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(255,255,240,.55);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+  header.top{padding:16px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .logo{background:var(--paper);padding:8px 14px 6px;transform:rotate(-1.5deg);box-shadow:0 6px 14px -8px rgba(40,25,5,.7);position:relative}
+  .logo b{font-family:var(--jpm);font-size:26px;letter-spacing:.12em;display:block;line-height:1.1}
+  .logo span{font-size:12px;color:var(--ink-2)}
+  .langbox{background:var(--paper);padding:6px 10px;display:flex;gap:6px;align-items:center;font-size:13px;box-shadow:0 6px 14px -8px rgba(40,25,5,.7)}
+  .langbox select{border:1px solid var(--line);background:#fff;padding:6px;border-radius:4px;max-width:12em}
+  nav.tabs{display:flex;gap:6px;margin:10px 0 0}
+  nav.tabs button{flex:1;background:rgba(255,254,248,.75);padding:9px 4px;font-weight:700;font-size:14px;border-radius:2px}
+  nav.tabs button[aria-selected="true"]{background:var(--paper);box-shadow:0 4px 10px -6px rgba(40,25,5,.7)}
+
+  h2{font-size:20px;margin:0 0 6px;line-height:1.35}
+  h3{font-size:16px;margin:16px 0 6px}
+  .lead{color:var(--ink-2);margin:0 0 8px;font-size:15px}
+  .small{font-size:13px;color:var(--ink-2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--ink);background:#fff;font-weight:700}
+  .btn.main{background:var(--ink);color:#fff}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .list{display:grid;gap:14px;margin-top:14px}
+  .item{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;text-align:left;width:100%}
+  .item .ic{width:72px;height:80px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--jpm);font-weight:900;font-size:22px;transform:rotate(-3deg)}
+  .item .t{font-weight:700;font-size:16px}
+  .item .st{font-size:12.5px;color:var(--green);font-weight:700}
+
+  /* 紙 */
+  .paper{background:var(--paper);color:#111;font-family:var(--jp);padding:22px 18px 20px;position:relative;margin:18px 2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.06),0 16px 30px -16px rgba(40,25,5,.75);overflow:hidden}
+  .paper::after{content:"練習用の見本　SAMPLE　練習用の見本　SAMPLE　練習用の見本　SAMPLE　練習用の見本　SAMPLE";position:absolute;left:-20%;top:40%;width:140%;text-align:center;transform:rotate(-24deg);font-size:26px;font-weight:900;color:rgba(194,59,42,.12);letter-spacing:.2em;white-space:nowrap;pointer-events:none}
+  .paper.slip{background:#FFF6D6;border:1px solid #E5D49A}
+  .paper.slip .ttl{margin-top:26px}
+  .paper .stamp{top:10px}
+  .paper .ttl{font-family:var(--jpm);font-weight:900;font-size:22px;text-align:center;letter-spacing:.12em;margin:0 0 4px}
+  .paper .to{font-weight:700}
+  .paper table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+  .paper td,.paper th{border:1px solid #888;padding:6px;vertical-align:top}
+  .paper th{background:#F2EFE6;font-weight:700;text-align:left;white-space:nowrap}
+  .paper ul{margin:6px 0;padding-left:1.2em}
+  .paper p{margin:6px 0}
+  .paper .from{text-align:right;font-size:14px;margin-top:10px}
+  .paper .chip{display:inline-block;color:#fff;font-weight:700;padding:0 6px;border-radius:3px;font-size:13px;margin-right:4px}
+  .paper .boxed{border:2px solid #111;padding:8px;margin:8px 0}
+  .paper .stamp{position:absolute;right:14px;top:14px;border:2px solid var(--red);color:var(--red);font-weight:900;padding:2px 6px;transform:rotate(8deg);font-size:13px}
+  .sms{background:#E9ECF2;border-radius:16px;padding:10px 12px;margin:10px 0 4px;font-size:14px;max-width:90%;position:relative}
+  .sms .who{font-size:12px;color:#555}
+  .warn{color:var(--red);font-weight:900}
+  .w{font:inherit;color:inherit;background:linear-gradient(transparent 62%,rgba(255,214,92,.65) 62%);border-radius:2px;padding:0 1px;cursor:pointer}
+  .w.sel{background:rgba(255,214,92,.95)}
+  .w.seen{background:linear-gradient(transparent 62%,rgba(126,196,140,.55) 62%)}
+  ruby rt{font-size:.55em;color:#444;font-weight:400}
+
+  /* 語の板 */
+  .wordbar{position:sticky;bottom:0;z-index:5;background:#fff;border-top:3px solid var(--ink);padding:10px 14px 12px;margin:0 -12px;box-shadow:0 -8px 18px -10px rgba(0,0,0,.4)}
+  .wordbar .jp{font-family:var(--jp);font-weight:900;font-size:24px}
+  .wordbar .kana{font-family:var(--jp);color:var(--ink-2);font-size:15px;margin-left:8px}
+  .wordbar .m{font-size:17px;font-weight:700;margin-top:2px}
+  .wordbar .en{font-size:13px;color:var(--ink-2)}
+  .wordbar .tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+  .linkbtn{color:var(--blue);text-decoration:underline;font-size:13px}
+
+  .notes li{margin:4px 0}
+  .city{background:var(--yellow);padding:8px 10px;font-size:14px;margin:10px 0;border-left:4px solid #D9A400}
+  .quiz .q{font-weight:700;margin:14px 0 6px}
+  .opts{display:grid;gap:6px}
+  .opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:10px 12px;min-height:44px}
+  .opt.jp{font-family:var(--jp);font-size:18px}
+  .opt.right{border-color:var(--green);background:#E5F2E7}
+  .opt.bad{border-color:var(--red);background:#FBE7E3}
+  .opt[disabled]{cursor:default}
+  .result{font-weight:700;margin-top:8px}
+
+  .flash{text-align:center;padding:26px 10px}
+  .flash .jp{font-family:var(--jp);font-weight:900;font-size:36px}
+  .flash .kana{font-family:var(--jp);color:var(--ink-2)}
+  .flash .m{font-size:20px;font-weight:700;margin:10px 0}
+
+  dialog{border:0;padding:0;background:transparent;width:min(520px,94vw)}
+  dialog::backdrop{background:rgba(20,20,30,.5)}
+  dialog .card{margin:0}
+  textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:6px;padding:8px}
+  footer{padding:10px 0 40px;text-align:center;font-size:13px}
+  footer .card{display:inline-block;padding:8px 14px}
+  footer a{margin:0 6px}
+  [lang="my"]{line-height:1.9}
+  @media (max-width:420px){.paper{padding:18px 12px} .paper table{font-size:14px} .paper .ttl{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo pin"><b>張り紙</b><span>Harigami · <span data-t="ui.tagline"></span></span></div>
+    <label class="langbox"><span data-t="ui.lang"></span><select id="lang" aria-label="Language"></select></label>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-home" aria-selected="true" data-t="ui.sheets"></button>
+    <button role="tab" id="tab-words" aria-selected="false" data-t="ui.words"></button>
+    <button role="tab" id="tab-about" aria-selected="false" data-t="ui.about"></button>
+  </nav>
+
+  <!-- ホーム -->
+  <section id="pane-home">
+    <div class="card tape"><p class="lead" data-t="ui.intro"></p><p class="small" data-t="ui.assume"></p><p class="small"><b data-t="ui.free"></b></p></div>
+    <div class="list" id="sheet-list"></div>
+  </section>
+
+  <!-- 紙を読む -->
+  <section id="pane-sheet" class="hide">
+    <div class="row" style="margin-top:12px;justify-content:space-between"><button class="btn" id="btn-back" data-t="ui.back"></button><label class="small" style="background:var(--paper);padding:6px 10px;border-radius:4px"><input type="checkbox" id="furi"> <span data-t="ui.furigana"></span></label></div>
+    <div id="paper"></div>
+    <p class="small" style="background:var(--paper);display:inline-block;padding:2px 8px" data-t="ui.sample"></p>
+    <div class="card"><h2 id="sheet-title"></h2>
+      <h3 data-t="ui.says"></h3><ul class="notes" id="says"></ul>
+      <h3 data-t="ui.todo"></h3><ul class="notes" id="todo"></ul>
+      <div class="city"><span data-t="ui.cityrule"></span> <a href="https://www.moj.go.jp/isa/support/portal/guidebook_all.html" target="_blank" rel="noopener" data-t="ui.guidebook"></a></div>
+      <p class="small" data-t="ui.help"></p>
+      <h3 data-t="ui.src"></h3><ul class="small" id="srcs"></ul>
+      <div class="row" style="margin-top:10px"><button class="btn main" id="btn-check" data-t="ui.check"></button></div>
+    </div>
+    <div class="wordbar hide" id="wordbar" aria-live="polite">
+      <div><span class="jp" id="wb-jp"></span><span class="kana" id="wb-kana"></span></div>
+      <div class="m" id="wb-m"></div><div class="en" id="wb-en"></div>
+      <div class="tools"><span class="small" data-t="ui.tapword"></span><button class="linkbtn" id="btn-report-word" data-t="ui.report"></button></div>
+    </div>
+    <p class="small hide" id="tap-hint" style="background:var(--paper);display:inline-block;padding:4px 10px" data-t="ui.tapword"></p>
+  </section>
+
+  <!-- 確かめる -->
+  <section id="pane-quiz" class="hide">
+    <div class="row" style="margin-top:12px"><button class="btn" id="btn-qback" data-t="ui.back"></button></div>
+    <div class="card"><h2 data-t="ui.check"></h2><p class="lead" data-t="ui.checklead"></p></div>
+    <div id="qpaper"></div>
+    <div class="card quiz" id="quiz"></div>
+  </section>
+
+  <!-- 覚えた語 -->
+  <section id="pane-words" class="hide">
+    <div class="card pin"><h2 data-t="ui.review"></h2><p class="lead" data-t="ui.reviewlead"></p>
+      <div id="flash"></div>
+    </div>
+    <div class="card"><h3 data-t="ui.words"></h3><div id="wordlist" class="small"></div></div>
+  </section>
+
+  <!-- このアプリについて -->
+  <section id="pane-about" class="hide">
+    <div class="card pin">
+      <h2>Harigami 張り紙</h2>
+      <p data-t="ui.intro"></p>
+      <p class="small" data-t="ui.trans"></p>
+      <p class="small" data-t="ui.cityrule"></p>
+      <p><a href="https://www.moj.go.jp/isa/support/portal/guidebook_all.html" target="_blank" rel="noopener" data-t="ui.guidebook"></a></p>
+      <p class="small" data-t="ui.help"></p>
+      <p class="small">Made by HRlab (Japan). <a href="privacy.html" data-t="ui.privacy"></a> · <a href="../contact.html" data-t="ui.contact"></a></p>
+    </div>
+  </section>
+
+  <footer><span class="card"><a href="privacy.html" data-t="ui.privacy"></a><a href="../contact.html" data-t="ui.contact"></a></span></footer>
+</div>
+
+<dialog id="dlg-report" aria-labelledby="rp-h">
+  <div class="card">
+    <h2 id="rp-h" data-t="ui.report"></h2>
+    <p class="small" id="rp-what"></p>
+    <p class="small" data-t="ui.reportlead"></p>
+    <textarea id="rp-text" maxlength="600"></textarea>
+    <p class="small" data-t="ui.reportnote"></p>
+    <p class="small" id="rp-msg" role="status"></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="rp-cancel" data-t="ui.cancel"></button><button class="btn main" id="rp-send" data-t="ui.send"></button></div>
+  </div>
+</dialog>
+
+<!-- 紙（日本語の見本。語は <w k="キー">） -->
+<template id="p-gomi">
+  <div class="paper pin">
+    <p class="ttl">みどり市　家庭<w k="moyasu">ごみ</w>の出し方</p>
+    <p>ごみは<w k="bunbetsu">分別</w>して、<w k="shushubi">収集日</w>の<w k="asa">朝8時30分まで</w>に、決められた<w k="shusekijo">集積所</w>に出してください。</p>
+    <table>
+      <tr><th>種類</th><th>収集日</th><th>出し方</th></tr>
+      <tr><td><span class="chip" style="background:#C23B2A">可燃</span><w k="moyasu">燃やすごみ</w></td><td>毎週 月・木</td><td><w k="shitei">指定袋</w>に入れる</td></tr>
+      <tr><td><span class="chip" style="background:#2E5E9E">不燃</span><w k="moyasanai">燃やさないごみ</w></td><td>第2水曜</td><td>割れ物は紙に包む</td></tr>
+      <tr><td><span class="chip" style="background:#3D7A4A">資源</span><w k="shigen">資源ごみ</w>：<w k="bin">びん・かん</w>／<w k="petto">ペットボトル</w></td><td>毎週 火</td><td><w k="petto">ペットボトル</w>は<w k="hazusu">キャップとラベルをはずし</w>、<w k="arau">中を軽く洗う</w></td></tr>
+      <tr><td><span class="chip" style="background:#7A5BA8">プラ</span><w k="pura">プラスチック製容器包装</w></td><td>毎週 金</td><td>汚れを落とす</td></tr>
+      <tr><td><span class="chip" style="background:#8A6A3A">古紙</span><w k="koshi">古紙</w></td><td>第1・第3土曜</td><td>ひもでしばる</td></tr>
+    </table>
+    <ul>
+      <li><w k="zenjitsu">前日の夜</w>は<w k="dasanai">出さないでください</w>。</li>
+      <li><w k="shukujitsu">祝日も収集します</w>。</li>
+    </ul>
+    <div class="boxed"><b><w k="sodai">粗大ごみ</w></b>（家具・自転車など）は、事前に<w k="moushikomi">申し込み</w>が必要です。<w k="yuryo">有料</w>です。</div>
+    <p class="from">みどり市 清掃課（架空）</p>
+  </div>
+</template>
+<template id="q-gomi">
+  <div class="paper tape">
+    <p class="ttl">あおば町　ごみ収集カレンダー</p>
+    <table>
+      <tr><th>燃やすごみ</th><td>毎週 火・金</td></tr>
+      <tr><th>プラスチック</th><td>毎週 水</td></tr>
+      <tr><th>びん・かん・ペットボトル</th><td>第2・第4 月曜</td></tr>
+      <tr><th>古紙</th><td>第1・第3 木曜</td></tr>
+      <tr><th>粗大ごみ</th><td>電話で申し込み（有料）</td></tr>
+    </table>
+    <p>収集日の<b>朝8時まで</b>に出してください。</p>
+    <p class="from">あおば町役場（架空）</p>
+  </div>
+</template>
+
+<template id="p-fuzai">
+  <div class="paper slip pin">
+    <span class="stamp">みどり運輸（架空）</span>
+    <p class="ttl"><w k="fuzai">ご不在連絡票</w></p>
+    <p><w k="ukagai">お届けにうかがいました</w>が、<w k="orusu">ご不在でした</w>ので、<w k="nimotsu">お荷物</w>を<w k="mochikaeri">持ち帰りました</w>。</p>
+    <table>
+      <tr><th>日時</th><td>12月3日（木）14:20</td></tr>
+      <tr><th><w k="irainushi">ご依頼主</w></th><td>あおば商店 様</td></tr>
+      <tr><th><w k="hinmei">品名</w></th><td>食品（<w k="reizou">冷蔵</w>）</td></tr>
+      <tr><th><w k="denpyo">伝票番号</w></th><td>0000-1111-2222</td></tr>
+    </table>
+    <div class="boxed"><b><w k="saihaitatsu">再配達</w>のお申し込み</b><br><w k="kibou">ご希望の日時</w>と<w k="jikantai">時間帯</w>をお知らせください。<br>
+      <w k="gozenchu">午前中</w>・14〜16時・16〜18時・18〜20時・19〜21時<br>
+      <w k="uketsuke">受付時間</w> 8:00〜21:00（電話・公式サイト）</div>
+    <p><w k="hokan">保管期限</w>：12月10日（木）。過ぎると<w k="hensou">ご依頼主に返送</w>します。</p>
+    <p class="small">※<w k="takuhaibox">宅配ボックス</w>には入りませんでした（<w k="reizou">冷蔵</w>のため）。</p>
+  </div>
+  <div class="paper tape">
+    <p class="ttl" style="font-size:17px"><span class="warn"><w k="fushin">不審な</w>SMSの例（<w k="sagi">詐欺</w>）</span></p>
+    <div class="sms"><div class="who">SMS</div>【配送】<w k="nimotsu">お荷物</w>のお届けにあがりましたが<w k="orusu">不在</w>のため<w k="mochikaeri">持ち帰りました</w>。下記よりご確認ください。<br><span style="color:#1F6FEB">hxxp://xxxx.example.invalid</span></div>
+    <p class="small">リンクは開かない。自分で調べた公式サイト・アプリで確認する。</p>
+  </div>
+</template>
+<template id="q-fuzai">
+  <div class="paper slip tape">
+    <span class="stamp">あおば急便（架空）</span>
+    <p class="ttl">ご不在連絡票</p>
+    <table>
+      <tr><th>日時</th><td>12月1日（火）11:05</td></tr>
+      <tr><th>品名</th><td>衣類</td></tr>
+      <tr><th>保管期限</th><td>12月8日（火）</td></tr>
+    </table>
+    <p>再配達をご希望の方は、伝票番号を用意して、お申し込みください。</p>
+  </div>
+  <div class="paper tape"><div class="sms"><div class="who">SMS</div>お客様宛にお荷物のお届けにあがりましたが不在の為持ち帰りました。こちらでご確認ください。<span style="color:#1F6FEB">hxxp://xxxx.example.invalid</span></div></div>
+</template>
+
+<template id="p-dansui">
+  <div class="paper pin">
+    <p class="to"><w k="kyojusha">居住者各位</w></p>
+    <p class="ttl"><w k="dansui">断水</w>の<w k="oshirase">お知らせ</w></p>
+    <p><w k="kyusuikan">給水管</w>の<w k="kouji">工事</w>のため、下記の<w k="nichiji">日時</w>に<w k="zenko">全戸</w>で<w k="dansui">断水</w>します。</p>
+    <p style="text-align:center">記</p>
+    <div class="boxed"><w k="nichiji">日時</w>：12月10日（木）9:00〜15:00（予定）<w k="uten">雨天決行</w></div>
+    <ul>
+      <li><w k="dansui">断水</w>中は<w k="demasen">水が出ません</w>（台所・お風呂・トイレ）。</li>
+      <li>前日までに、<w k="kumioki">くみ置き</w>をお願いします。</li>
+      <li><w k="kyutouki">給湯器</w>・<w k="sentakuki">洗濯機</w>の<w k="hikae">使用はお控えください</w>。</li>
+      <li><w k="kouji">工事</w>の後、<w k="nigori">濁り水</w>が出ることがあります。<w k="nagasu">しばらく流してから</w>ご使用ください。</li>
+    </ul>
+    <p><w k="meiwaku">ご迷惑をおかけします</w>が、<w k="kyouryoku">ご協力</w>をお願いいたします。</p>
+    <p class="from"><w k="toiawase">お問い合わせ先</w>：みどりハウジング（<w k="kanri">管理会社</w>・架空）</p>
+  </div>
+</template>
+<template id="q-dansui">
+  <div class="paper tape">
+    <p class="to">居住者各位</p>
+    <p class="ttl">エレベーター定期点検のお知らせ</p>
+    <div class="boxed">日時：12月15日（火）10:00〜12:00</div>
+    <p>点検中は、エレベーターがご利用になれません。階段をご利用ください。</p>
+    <p class="from">あおば管理（架空）</p>
+  </div>
+</template>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = window.HARIGAMI;
+  const LANGS = D.langs;  // [[code, 表示名], ...]
+  const FORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLScbb3Cz3fWTu_LXmCgPouxXD6EpmUThvQdlQ_z-QRE2o2QyxQ/formResponse', type: 'entry.554139611', name: 'entry.1972534745', company: 'entry.971438256', email: 'entry.1383021964', message: 'entry.1435386452' };
+  const KEY = 'harigami_v1';
+  const $ = (id) => document.getElementById(id);
+  const track = (n, p) => { try { if (typeof gtag === 'function') gtag('event', n, p || {}); } catch (e) {} };
+  let st = { lang: '', done: {}, words: {} };
+  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) st = Object.assign(st, v); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  if (!st.lang) { const nav = (navigator.languages || [navigator.language || 'en']).map((l) => l.toLowerCase()); const hit = nav.map((l) => l.split('-')[0]).map((l) => l === 'fil' ? 'tl' : l).find((l) => LANGS.some(([c]) => c === l)); st.lang = hit || 'en'; }
+  const T = (k) => (D.tr[st.lang] && D.tr[st.lang][k]) || D.tr.en[k] || '';
+  const SHEETS = D.sheets;
+  const wordOf = (sid, k) => { const s = SHEETS.find((x) => x.id === sid); const w = s && s.words.find((x) => x[0] === k); return w ? { k, sid, jp: w[1], kana: w[2] } : null; };
+
+  // ---- 言葉 ----
+  function applyLang() {
+    document.documentElement.lang = st.lang === 'tl' ? 'fil' : st.lang;
+    document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t); });
+    $('lang').value = st.lang;
+  }
+  LANGS.forEach(([c, n]) => { const o = document.createElement('option'); o.value = c; o.textContent = n; $('lang').append(o); });
+  $('lang').addEventListener('change', () => { st.lang = $('lang').value; save(); applyLang(); render(); track('lang_set', { lang: st.lang }); });
+
+  // ---- 画面 ----
+  const PANES = ['home', 'sheet', 'quiz', 'words', 'about'];
+  function show(p) { PANES.forEach((x) => $('pane-' + x).classList.toggle('hide', x !== p)); ['home', 'words', 'about'].forEach((t) => $('tab-' + t).setAttribute('aria-selected', String(t === p || (t === 'home' && (p === 'sheet' || p === 'quiz'))))); window.scrollTo({ top: 0 }); }
+  ['home', 'words', 'about'].forEach((t) => $('tab-' + t).addEventListener('click', () => { show(t); render(); }));
+  function render() {
+    const box = $('sheet-list'); box.textContent = '';
+    SHEETS.forEach((s, i) => {
+      const b = document.createElement('button'); b.className = 'card item ' + (i % 2 ? 'tape' : 'pin'); b.style.transform = 'rotate(' + [-.6, .5, -.3][i % 3] + 'deg)';
+      const seen = s.words.filter((w) => st.words[s.id + '.' + w[0]]).length;
+      b.innerHTML = '<span class="ic">' + ['ごみ', '不在', '断水'][i] + '</span><span><span class="t"></span><br><span class="small"></span><br><span class="st"></span></span>';
+      b.querySelector('.t').textContent = T(s.id + '.title');
+      b.querySelector('.small').textContent = T('ui.progress') + ': ' + seen + ' / ' + s.words.length;
+      b.querySelector('.st').textContent = st.done[s.id] ? '✓ ' + T('ui.score') + ' ' + st.done[s.id].score + '/3' : '';
+      b.addEventListener('click', () => openSheet(s.id)); box.append(b);
+    });
+    renderWords();
+  }
+
+  // ---- 紙を読む ----
+  let cur = null, selKey = null;
+  function paperFrom(tpl, sid, tappable) {
+    const frag = $(tpl).content.cloneNode(true);
+    frag.querySelectorAll('w').forEach((w) => {
+      const k = w.getAttribute('k'), info = wordOf(sid, k), text = w.textContent;
+      const b = document.createElement(tappable ? 'button' : 'span'); b.className = tappable ? 'w' : '';
+      if (tappable) { b.type = 'button'; b.dataset.k = k; if (st.words[sid + '.' + k]) b.classList.add('seen'); }
+      if ($('furi').checked && info && /[一-鿿]/.test(text)) { const r = document.createElement('ruby'); r.textContent = text; const rt = document.createElement('rt'); rt.textContent = info.kana.replace(/ /g, ''); r.append(rt); b.append(r); }
+      else b.textContent = text;
+      if (tappable) b.addEventListener('click', () => pick(k));
+      w.replaceWith(b);
+    });
+    return frag;
+  }
+  function openSheet(sid) {
+    cur = SHEETS.find((s) => s.id === sid); selKey = null;
+    $('paper').textContent = ''; $('paper').append(paperFrom('p-' + sid, sid, true));
+    $('sheet-title').textContent = T(sid + '.title');
+    const fill = (id, prefix, n) => { const ul = $(id); ul.textContent = ''; for (let i = 0; i < n; i++) { const li = document.createElement('li'); li.textContent = T(sid + '.' + prefix + '.' + i); ul.append(li); } };
+    fill('says', 'says', cur.says.length); fill('todo', 'todo', cur.todo.length);
+    const sl = $('srcs'); sl.textContent = ''; cur.src.forEach(([n, u], i) => { const li = document.createElement('li'); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T(sid + '.src.' + i); li.append(a); sl.append(li); });
+    $('wordbar').classList.add('hide'); $('tap-hint').classList.remove('hide');
+    show('sheet'); track('sheet_open', { sheet: sid });
+    // 最後まで読んだか（「確かめる」のボタンが見えたら）
+    readEnd = false; if (seenEnd) seenEnd.disconnect();
+    seenEnd = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) markReadEnd(); }); seenEnd.observe($('btn-check'));
+  }
+  let readEnd = false, seenEnd = null;
+  function markReadEnd() { if (readEnd || !cur) return; readEnd = true; track('sheet_read_end', { sheet: cur.id }); if (seenEnd) seenEnd.disconnect(); }
+  $('furi').addEventListener('change', () => { if (cur) { $('paper').textContent = ''; $('paper').append(paperFrom('p-' + cur.id, cur.id, true)); if (selKey) markSel(); } });
+  function markSel() { document.querySelectorAll('#paper .w').forEach((b) => b.classList.toggle('sel', b.dataset.k === selKey)); }
+  function pick(k) {
+    selKey = k; const info = wordOf(cur.id, k); if (!info) return;
+    $('wb-jp').textContent = info.jp; $('wb-kana').textContent = info.kana;
+    $('wb-m').textContent = T(cur.id + '.w.' + k); $('wb-en').textContent = st.lang === 'en' ? '' : 'English: ' + D.tr.en[cur.id + '.w.' + k];
+    $('wordbar').classList.remove('hide'); $('tap-hint').classList.add('hide');
+    const id = cur.id + '.' + k; if (!st.words[id]) { st.words[id] = { box: 0, due: 0, t: Date.now() }; save(); }
+    document.querySelectorAll('#paper .w').forEach((b) => { if (b.dataset.k === k) b.classList.add('seen'); });
+    markSel(); track('word_tap', { sheet: cur.id });
+  }
+  $('btn-back').addEventListener('click', () => { show('home'); render(); });
+
+  // ---- 確かめる（別の見本で） ----
+  function shuffle(a, seed) { const r = a.slice(); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+  $('btn-check').addEventListener('click', () => { markReadEnd(); openQuiz(cur.id); });
+  $('btn-qback').addEventListener('click', () => openSheet(cur.id));
+  function openQuiz(sid) {
+    cur = SHEETS.find((s) => s.id === sid);
+    $('qpaper').textContent = ''; $('qpaper').append(paperFrom('q-' + sid, sid, false));
+    const box = $('quiz'); box.textContent = ''; let answered = 0, score = 0;
+    cur.quiz.forEach(([q, opts, ans, jp], qi) => {
+      const p = document.createElement('p'); p.className = 'q'; p.textContent = (qi + 1) + '. ' + T(sid + '.q.' + qi); box.append(p);
+      const g = document.createElement('div'); g.className = 'opts';
+      shuffle(opts.map((o, i) => i), qi + sid.length * 7 + (Date.now() % 97)).forEach((oi) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (jp ? ' jp' : ''); b.textContent = jp ? opts[oi] : T(sid + '.q.' + qi + '.o.' + oi); b.dataset.i = oi;
+        b.addEventListener('click', () => {
+          g.querySelectorAll('.opt').forEach((x) => { x.disabled = true; if (+x.dataset.i === ans) x.classList.add('right'); });
+          if (oi === ans) score++; else b.classList.add('bad');
+          const r = document.createElement('p'); r.className = 'result'; r.textContent = oi === ans ? T('ui.correct') : T('ui.wrong'); g.after(r);
+          if (++answered === cur.quiz.length) finish(score);
+        });
+        g.append(b);
+      });
+      box.append(g);
+    });
+    show('quiz'); track('quiz_open', { sheet: sid });
+  }
+  function finish(score) {
+    st.done[cur.id] = { score, t: Date.now() }; save(); track('quiz_done', { sheet: cur.id, score });
+    const box = $('quiz'); const p = document.createElement('p'); p.className = 'result'; p.textContent = T('ui.score') + ': ' + score + ' / ' + cur.quiz.length; box.append(p);
+    const i = SHEETS.indexOf(cur), nx = SHEETS[i + 1];
+    const b = document.createElement('button'); b.className = 'btn main'; b.style.marginTop = '10px'; b.textContent = nx ? T('ui.next') : T('ui.done');
+    b.addEventListener('click', () => { if (nx) openSheet(nx.id); else { show('home'); render(); } }); box.append(b);
+  }
+
+  // ---- 覚えた語（間隔をあけてくり返す） ----
+  const GAP = [0, 1, 3, 7, 21].map((d) => d * 86400000);
+  function dueWords() { const now = Date.now(); return Object.entries(st.words).filter(([, v]) => v.due <= now).map(([id]) => id); }
+  let flashId = null;
+  function renderWords() {
+    const list = $('wordlist'); list.textContent = '';
+    const ids = Object.keys(st.words);
+    if (!ids.length) { list.textContent = T('ui.nowords'); }
+    ids.forEach((id) => { const [sid, k] = id.split('.'); const w = wordOf(sid, k); if (!w) return; const d = document.createElement('div'); d.style.padding = '3px 0'; d.style.borderBottom = '1px dotted #ddd'; const j = document.createElement('b'); j.style.fontFamily = 'var(--jp)'; j.textContent = w.jp; const r = document.createElement('span'); r.textContent = '（' + w.kana + '） ' + T(sid + '.w.' + k); d.append(j, r); list.append(d); });
+    const due = dueWords(); const f = $('flash'); f.textContent = '';
+    if (!ids.length) return;
+    if (!due.length) { f.textContent = T('ui.reviewdone'); return; }
+    flashId = due[0]; const [sid, k] = flashId.split('.'); const w = wordOf(sid, k);
+    f.innerHTML = '<div class="flash"><div class="jp"></div><div class="kana hide"></div><div class="m hide"></div><div class="row" style="justify-content:center"><button class="btn" id="fl-show"></button></div><div class="row hide" id="fl-ans" style="justify-content:center"><button class="btn" id="fl-again"></button><button class="btn main" id="fl-know"></button></div></div>';
+    f.querySelector('.jp').textContent = w.jp; f.querySelector('.kana').textContent = w.kana; f.querySelector('.m').textContent = T(sid + '.w.' + k);
+    $('fl-show').textContent = T('ui.show'); $('fl-again').textContent = T('ui.again'); $('fl-know').textContent = T('ui.know');
+    $('fl-show').addEventListener('click', () => { f.querySelectorAll('.kana,.m').forEach((x) => x.classList.remove('hide')); $('fl-show').parentNode.classList.add('hide'); $('fl-ans').classList.remove('hide'); });
+    const grade = (ok) => { const v = st.words[flashId]; v.box = ok ? Math.min(v.box + 1, GAP.length - 1) : 0; v.due = Date.now() + (ok ? GAP[v.box] : 60000); save(); track('review', { ok: ok ? 1 : 0 }); renderWords(); };
+    $('fl-again').addEventListener('click', () => grade(false)); $('fl-know').addEventListener('click', () => grade(true));
+  }
+
+  // ---- 訳の誤りを知らせる ----
+  let rpKey = null;
+  $('btn-report-word').addEventListener('click', () => { if (!cur || !selKey) return; rpKey = cur.id + '.w.' + selKey; const w = wordOf(cur.id, selKey); $('rp-what').textContent = w.jp + ' → ' + T(rpKey); $('rp-text').value = ''; $('rp-msg').textContent = ''; $('dlg-report').showModal(); });
+  $('rp-cancel').addEventListener('click', () => $('dlg-report').close());
+  $('rp-send').addEventListener('click', async () => {
+    const note = $('rp-text').value.trim(); if (!note) { $('rp-text').focus(); return; }
+    const body = new URLSearchParams();
+    body.append(FORM.type, 'その他'); body.append(FORM.name, 'Harigami 訳の報告'); body.append(FORM.company, ''); body.append(FORM.email, 'none@example.invalid');
+    body.append(FORM.message, '[Harigami 訳の報告] 言語: ' + st.lang + ' / キー: ' + rpKey + ' / 今の訳: ' + T(rpKey) + ' / 英語: ' + D.tr.en[rpKey] + '\n' + note.slice(0, 600));
+    $('rp-send').disabled = true;
+    try { await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body }); $('rp-msg').textContent = T('ui.sent'); track('report_sent', { lang: st.lang }); setTimeout(() => $('dlg-report').close(), 1500); }
+    catch (e) { $('rp-msg').textContent = '…'; }
+    $('rp-send').disabled = false;
+  });
+
+  applyLang(); render();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__hg = { st: () => st, openSheet, openQuiz };
+})();
+</script>
+</body>
+</html>
