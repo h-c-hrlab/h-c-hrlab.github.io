@@ -1,0 +1,157 @@
+/* HR GARAGE：コンクリートの床・合板の棚・養生テープ・ステンシルの文字 */
+:root{
+  --floor:#E7E3DB;--floor2:#DCD7CC;--ply:#D8B98A;--ply-d:#B8925C;--ink:#1F1D1A;--sub:#57524A;
+  --tape:#EFE3C2;--orange:#E8551E;--orange-d:#B83F12;--paper:#FBF8F1;--line:#1F1D1A;
+  --stencil:"Big Shoulders Stencil Display","Impact",sans-serif;
+  --heavy:"Dela Gothic One","Hiragino Sans","Noto Sans JP",sans-serif;
+  --ud:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;font-family:var(--ud);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  background-color:var(--floor);
+  background-image:radial-gradient(rgba(31,29,26,.06) 1px,transparent 1.2px),radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.2px);
+  background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:10;background:var(--ink);color:var(--tape)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{font-family:var(--stencil);font-weight:800;font-size:28px;letter-spacing:.04em;color:var(--tape);text-decoration:none;line-height:1;margin:0}
+.logo .hr{color:var(--orange)}
+.top nav{display:flex;align-items:center;gap:4px}
+.top nav a{color:var(--tape);text-decoration:none;font-size:14px;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{text-decoration:underline}
+.top nav .nav-cta{background:var(--orange);color:#fff;font-weight:700;margin-left:6px;padding:10px 14px}
+@media (max-width:640px){.top nav a:not(.nav-cta){display:none}}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;background:var(--orange);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+
+/* はじめの画面 */
+.hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+.hero-in{position:relative;z-index:1;padding:56px 20px 64px}
+.stamp{display:inline-block;margin:0 0 22px;padding:4px 14px;background:var(--tape);font-weight:700;font-size:14px;transform:rotate(-1.5deg);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+h1{font-family:var(--heavy);font-weight:400;font-size:clamp(34px,6.4vw,64px);line-height:1.3;margin:0 0 22px;letter-spacing:.02em}
+.mark{color:var(--orange)}
+.lead{font-size:clamp(16px,2vw,18px);max-width:560px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.small{font-size:14px;color:var(--sub);margin:0}
+.hero-art{position:absolute;right:-10px;bottom:-14px;width:min(46vw,460px);opacity:.95;z-index:0}
+@media (max-width:820px){.hero-art{position:static;display:block;width:70%;max-width:340px;margin:-24px auto -18px}}
+
+/* 節 */
+.sec{padding:64px 0;border-bottom:3px solid var(--ink)}
+.plank{background-color:var(--ply);
+  background-image:repeating-linear-gradient(90deg,rgba(120,80,30,.10) 0 2px,transparent 2px 9px,rgba(120,80,30,.06) 9px 10px,transparent 10px 23px),
+                   repeating-linear-gradient(0deg,transparent 0 179px,rgba(31,29,26,.35) 179px 181px)}
+.h2{font-family:var(--heavy);font-weight:400;font-size:clamp(24px,3.6vw,34px);margin:0 0 14px;display:flex;align-items:baseline;gap:14px;line-height:1.35}
+.no{font-family:var(--stencil);font-weight:800;color:var(--orange);font-size:1.3em;line-height:1}
+.plank .no{color:var(--ink)}
+.sec-lead{max-width:720px;margin:0 0 30px}
+
+/* 服の札 */
+.tags{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.tag{position:relative;background:var(--paper);border:2px solid var(--ink);padding:26px 16px 16px;text-align:center}
+.tag::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:20px;margin-left:-37px;background:var(--tape);opacity:.93;transform:rotate(-3deg)}
+.tag:nth-child(2n)::before{transform:rotate(2deg)}
+.tag svg{width:100%;max-width:140px;height:auto;display:block;margin:0 auto 8px}
+.tag svg path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.tag h3{font-family:var(--heavy);font-weight:400;font-size:20px;margin:0}
+.yen{font-family:var(--stencil);font-weight:800;font-size:34px;line-height:1.1;margin:4px 0 2px;color:var(--orange-d)}
+.yen span{font-family:var(--ud);font-size:14px;font-weight:700;color:var(--ink);margin-left:2px}
+.spec{font-size:13px;color:var(--sub);margin:0}
+
+/* 料金表 */
+.table-scroll{overflow-x:auto;background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 rgba(31,29,26,.85)}
+table.price{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+.price caption{caption-side:top;text-align:left;font-size:13px;color:var(--sub);padding:10px 14px 0}
+.price th,.price td{padding:12px 14px;border-bottom:1px solid #CFC6B4;text-align:right;white-space:nowrap}
+.price thead th{border-bottom:2px solid var(--ink);text-align:right;font-size:15px;line-height:1.4}
+.price thead th:first-child,.price tbody th{text-align:left}
+.price small{font-weight:400;color:var(--sub)}
+.price tbody tr:last-child th,.price tbody tr:last-child td{border-bottom:0}
+.price td.na{color:#A39A8A;text-align:center}
+.note{font-size:14px;margin:16px 0 0;max-width:760px}
+
+/* なぜ */
+.story{display:grid;gap:8px}
+.story-body{max-width:680px;background:var(--paper);border:2px solid var(--ink);padding:28px 26px;position:relative}
+.story-body::before{content:"";position:absolute;left:-10px;top:18px;width:24px;height:70px;background:var(--tape);opacity:.9;transform:rotate(4deg)}
+.story-body p{margin:0 0 14px}
+.sign{text-align:right;font-weight:700;margin:0!important}
+
+/* 流れ */
+.flow{list-style:none;counter-reset:f;padding:0;margin:0 0 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.flow li{counter-increment:f;background:var(--paper);border:2px solid var(--ink);padding:18px 18px 18px;position:relative}
+.flow li::before{content:counter(f);font-family:var(--stencil);font-weight:800;font-size:44px;line-height:1;color:var(--orange);display:block;margin-bottom:6px}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.flow span{font-size:15px}
+.rules{background:var(--ink);color:var(--tape);padding:22px 24px;margin-bottom:30px;max-width:760px}
+.rules h3{margin:0 0 6px;font-size:17px;color:#fff}
+.rules ul{margin:0;padding-left:1.2em}
+.rules strong{color:#FFB08C}
+.center{text-align:center;margin:0}
+
+/* 買う方へ */
+.buy{margin:0;display:grid;gap:0;max-width:760px;border-top:2px solid var(--ink)}
+.buy div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--sub)}
+.buy dt{font-weight:700}
+.buy dd{margin:0}
+@media (max-width:520px){.buy div{grid-template-columns:1fr;gap:2px}}
+
+/* よくある質問 */
+details{background:var(--paper);border:2px solid var(--ink);margin:0 0 12px;max-width:760px}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:48px;list-style:none;position:relative;padding-right:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:8px;font-family:var(--stencil);font-size:28px;font-weight:800;color:var(--orange-d)}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 18px 16px}
+
+/* 下の欄 */
+.foot{background:var(--ink);color:var(--tape);padding:34px 0 40px}
+.foot a{color:var(--tape)}
+.foot-in p{margin:0 0 8px;font-size:14px}
+.small-logo{font-size:24px;margin-bottom:12px!important}
+.copy{color:#A9A190}
+
+/* 申し込み */
+.form-head{padding-top:48px;padding-bottom:18px}
+.form-head p{max-width:640px}
+.sheet{max-width:680px;margin:0 auto 70px;background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 rgba(31,29,26,.85);padding:34px 28px 30px;position:relative}
+.sheet::before{content:"";position:absolute;top:-12px;left:28px;width:90px;height:22px;background:var(--tape);opacity:.93;transform:rotate(-3deg)}
+.field{margin-bottom:24px}
+.field>label,.legend{display:block;font-weight:700;margin-bottom:8px;font-size:16px}
+.req,.opt{display:inline-block;margin-left:8px;font-size:12px;padding:0 6px;line-height:1.7;vertical-align:2px;border:1.5px solid}
+.req{color:var(--orange-d)}
+.opt{color:var(--sub);border-width:1px}
+input[type=text],input[type=email],input[type=url],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #8F877A;border-radius:0;padding:12px 14px;min-height:50px}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:3px 3px 0 var(--orange)}
+.hint{font-size:14px;color:var(--sub);margin-top:6px}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:12px;border:1.5px solid #8F877A;background:#fff;padding:12px 14px;min-height:50px;cursor:pointer;margin:0;font-weight:400}
+.choice input{width:20px;height:20px;accent-color:var(--orange);margin:0;flex:0 0 auto}
+.choice:has(input:checked){border-color:var(--ink);box-shadow:inset 5px 0 0 var(--orange)}
+.items-pick{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.choice{white-space:nowrap}
+.check,.field>label.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer;margin:0 0 10px}
+.check input{width:22px;height:22px;accent-color:var(--orange);margin:3px 0 0;flex:0 0 auto}
+.guardian{display:none;border-left:5px solid var(--orange);background:#FFF3EC;padding:14px 16px;margin-top:12px}
+.guardian.show{display:block}
+.error{color:#B42318;font-size:14px;margin-top:6px;display:none}
+.field.invalid .error{display:block}
+.field.invalid input[type=text],.field.invalid input[type=email],.field.invalid textarea,.field.invalid .choice{border-color:#B42318}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.privacy{font-size:14px;background:#F2ECDF;padding:14px 16px;margin:0 0 20px}
+.privacy h3{font-size:15px;margin:0 0 4px}
+.privacy ul{margin:0;padding-left:1.2em}
+button.btn{font:inherit;font-weight:700;font-size:17px;cursor:pointer;width:100%}
+button.btn:disabled{opacity:.6;cursor:wait}
+.done{display:none;text-align:center}
+.done h2{font-family:var(--heavy);font-weight:400;font-size:28px;margin:8px 0}
