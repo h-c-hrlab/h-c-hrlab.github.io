@@ -246,3 +246,4 @@ button.btn:disabled{opacity:.5;cursor:wait}
 @media (max-width:720px){.areas{grid-template-columns:1fr 1fr}.areas li:last-child{grid-column:1/-1;max-width:50%}}
 .works-cta{text-align:center;padding:110px 20px;background:#fff;border-top:1px solid var(--line)}
 .works-cta h2{font-weight:500;font-size:clamp(24px,3vw,32px);letter-spacing:.12em;line-height:1.6;margin:0 0 34px}
+.ti-name small,.team-head h2 small{font-size:.62em;font-weight:400;color:var(--sub);letter-spacing:.08em;margin-left:.8em}
