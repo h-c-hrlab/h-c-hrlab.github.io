@@ -190,3 +190,27 @@ button.btn{font:inherit;font-size:15px;letter-spacing:.2em;cursor:pointer;width:
 button.btn:disabled{opacity:.5;cursor:wait}
 .done{display:none;text-align:center;padding-top:60px}
 .done h2{font-weight:500;font-size:26px;letter-spacing:.14em;margin:0 0 16px}
+
+/* ===== 制作例 ===== */
+.works-head{padding-top:84px;padding-bottom:40px}
+.works-head h1{font-weight:500;font-size:clamp(26px,3.4vw,36px);letter-spacing:.14em;margin:0 0 18px}
+.works-head p{max-width:680px;color:#444;font-size:15px;margin:0 0 12px}
+.works-head b{font-weight:500;border-bottom:1px solid var(--ink)}
+.works-meta{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px!important;color:var(--sub)!important;margin-top:20px!important}
+.works-meta span{font-family:var(--en);letter-spacing:.06em}
+.works{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:48px 22px;border-top:1px solid var(--ink);padding-top:36px}
+.work .mock{background:#E8E7E3;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.work .mock svg{width:92%;height:auto;transition:transform .5s}
+.work:hover .mock svg{transform:scale(1.04)}
+.wno{font-family:var(--en);font-size:11px;letter-spacing:.24em;color:var(--sub);margin:16px 0 4px}
+.work h3{font-weight:500;font-size:15px;letter-spacing:.08em;margin:0 0 2px;line-height:1.6}
+.wspec{font-size:12px;color:var(--sub);margin:0 0 6px}
+.wprice{font-family:var(--en);font-size:20px;font-weight:400;letter-spacing:.04em;margin:0}
+.wprice span{font-family:var(--ja);font-size:12px;margin-left:3px}
+.sold{font-size:12px;margin:4px 0 0;color:var(--ink)}
+@media (max-width:1000px){.works{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.works{grid-template-columns:repeat(2,1fr);gap:36px 14px}.wprice{font-size:18px}}
+.works-cta{text-align:center;padding:110px 20px;margin-top:100px;background:var(--gray)}
+.works-cta h2{font-weight:500;font-size:clamp(24px,3vw,32px);letter-spacing:.12em;line-height:1.6;margin:0 0 34px}
+.top nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.to-works{margin:44px 0 0}
