@@ -19,88 +19,97 @@
 <meta property="og:url" content="https://h-c-hrlab.github.io/garage/">
 <meta property="og:image" content="https://h-c-hrlab.github.io/garage/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F1D1A'/%3E%3Cpath d='M10 30L32 14L54 30V52H10Z' fill='none' stroke='%23E8551E' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M20 52V38H44V52M20 44H44' stroke='%23EFE3C2' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='300' fill='%23fff' text-anchor='middle' letter-spacing='1'%3EHR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Dela+Gothic+One&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="garage.css">
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
-    <a class="logo" href="./" aria-label="HR GARAGE トップ"><span class="hr">HR</span> GARAGE</a>
+  <div class="bar">
+    <a class="logo" href="./" aria-label="HR GARAGE トップ">HR GARAGE</a>
     <nav aria-label="ページ内">
-      <a href="#items">服</a>
-      <a href="#price">料金</a>
-      <a href="#flow">作者になる</a>
+      <a href="#items">ITEMS</a>
+      <a href="#price">PRICE</a>
+      <a href="#flow">CREATOR</a>
       <a class="nav-cta" href="apply.html">作品を送る</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap hero-in">
-      <p class="stamp">作者を募集中 ／ 販売は2027年1月から</p>
-      <h1>描いた1枚が、<br>だれかの<span class="mark">服</span>になる。</h1>
-      <p class="lead">あなたの絵を、Tシャツ・パーカー・トレーナー・ハンカチにして売ります。<br>宣伝はしなくていい。売れたら、利益の3割をお支払いします。</p>
-      <div class="cta">
-        <a class="btn" href="apply.html">作品を送る</a>
-        <a class="btn ghost" href="#items">並べる服を見る</a>
-      </div>
-      <p class="small">申し込みは無料。手描きの絵を、スマホで撮った写真でもかまいません。</p>
+  <section class="hero" aria-label="はじめに">
+    <div class="hero-photos" aria-hidden="true">
+      <img src="img/sea.jpg" alt="" width="1600" height="2400" fetchpriority="high">
+      <img src="img/hoodie.jpg" alt="" width="1200" height="1797">
     </div>
-    <svg class="hero-art" viewBox="0 0 400 300" aria-hidden="true">
-      <g fill="none" stroke="#1F1D1A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M130 60 L170 40 Q200 62 230 40 L270 60 L310 110 L276 130 L262 112 L262 262 L138 262 L138 112 L124 130 L90 110 Z" fill="#F6F1E6"/>
-        <path d="M170 40 Q200 76 230 40"/>
-      </g>
-      <g fill="none" stroke="#E8551E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M168 150 q14 -26 32 -4 q18 22 34 -6"/>
-        <path d="M172 192 l20 -18 l14 16 l22 -24"/>
-      </g>
-      <rect x="150" y="18" width="100" height="22" fill="#EFE3C2" opacity=".92" transform="rotate(-4 200 29)"/>
-    </svg>
+    <div class="hero-copy">
+      <p class="eyebrow">WEAR YOUR ART</p>
+      <p class="big-en">YOUR<br>DRAWING,<br><span>ON CLOTHES.</span></p>
+      <h1>描いた1枚が、<br>だれかの服になる。</h1>
+      <p class="hero-sub">作者を募集しています　／　販売は2027年1月から</p>
+      <a class="btn light" href="apply.html">作品を送る<span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <img src="img/draw.jpg" alt="" width="1200" height="1800" loading="lazy">
+    <img src="img/sweat.jpg" alt="" width="1200" height="1800" loading="lazy">
+    <img src="img/press.jpg" alt="" width="1200" height="1600" loading="lazy">
+    <img src="img/hoodie.jpg" alt="" width="1200" height="1797" loading="lazy" style="object-position:50% 70%">
+  </div>
+
+  <section class="intro wrap">
+    <p class="kicker">HR GARAGE <i>for</i> ALL CREATORS</p>
+    <div class="intro-grid">
+      <h2 class="lead-ja">宣伝しなくていい。<br>描くことだけ、<wbr>してください。</h2>
+      <div class="intro-text">
+        <p>あなたの絵を、Tシャツ・パーカー・トレーナー・ハンカチにして売ります。作るのも、売るのも、送るのもこちらが受け持ちます。売れたら、利益の3割をお支払いします。</p>
+        <p class="meta">申し込み無料　／　手描きの写真でも可　／　年齢・性別は問いません</p>
+        <a class="btn" href="apply.html">作品を送る<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </section>
 
   <section id="items" class="sec">
     <div class="wrap">
-      <h2 class="h2"><span class="no">01</span>並べる服</h2>
-      <p class="sec-lead">注文が入ってから1枚ずつ作ります。値段は予定です（白い服・前だけに印刷した場合）。2027年1月の販売開始の時に決めます。</p>
+      <header class="sec-head">
+        <p class="en">ITEMS</p>
+        <h2>並べる服と小物</h2>
+        <p class="sec-lead">注文が入ってから1枚ずつ作ります。値段は予定です（白い服・前だけに印刷した場合、税込・送料込み）。2027年1月の販売開始の時に決めます。</p>
+      </header>
       <ul class="tags">
-        <li class="tag">
-          <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 14 L50 8 Q60 16 70 8 L82 14 L102 34 L90 44 L84 38 L84 92 L36 92 L36 38 L30 44 L18 34 Z"/></svg>
-          <h3>Tシャツ</h3><p class="yen">2,850<span>円〜</span></p><p class="spec">綿100%・5.6オンス　120〜XXXL</p>
-        </li>
-        <li class="tag">
-          <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M42 18 Q60 2 78 18 L100 34 L108 84 L94 86 L86 46 L86 94 L34 94 L34 46 L26 86 L12 84 L20 34 Z"/><path d="M48 20 Q60 36 72 20 M50 60 H70 V74 H50 Z"/></svg>
-          <h3>パーカー</h3><p class="yen">5,500<span>円〜</span></p><p class="spec">裏毛・9.7オンス　XS〜4XL</p>
-        </li>
-        <li class="tag">
-          <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M40 14 L50 10 Q60 18 70 10 L80 14 L100 30 L108 84 L94 86 L86 44 L86 94 L34 94 L34 44 L26 86 L12 84 L20 30 Z"/><path d="M34 88 H86 M50 10 Q60 22 70 10"/></svg>
-          <h3>トレーナー</h3><p class="yen">5,500<span>円〜</span></p><p class="spec">裏毛・9.7オンス　XS〜4XL</p>
-        </li>
-        <li class="tag">
-          <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M30 20 H90 V80 H30 Z"/><path d="M38 28 H82 V72 H38 Z" stroke-dasharray="4 5"/></svg>
-          <h3>ハンカチ</h3><p class="yen">1,530<span>円〜</span></p><p class="spec">タオル地・片面に全面印刷</p>
-        </li>
-        <li class="tag">
-          <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M28 38 H92 L88 94 H32 Z"/><path d="M44 38 Q44 10 60 10 Q76 10 76 38"/></svg>
-          <h3>トートバッグ</h3><p class="yen">2,610<span>円〜</span></p><p class="spec">キャンバス地・片面</p>
-        </li>
+        <li class="tag"><p class="no">01</p><h3>Tシャツ</h3><p class="yen">2,850<span>円〜</span></p><p class="spec">綿100%・5.6oz ／ 120〜XXXL</p></li>
+        <li class="tag"><p class="no">02</p><h3>パーカー</h3><p class="yen">5,500<span>円〜</span></p><p class="spec">裏毛・9.7oz ／ XS〜4XL</p></li>
+        <li class="tag"><p class="no">03</p><h3>トレーナー</h3><p class="yen">5,500<span>円〜</span></p><p class="spec">裏毛・9.7oz ／ XS〜4XL</p></li>
+        <li class="tag"><p class="no">04</p><h3>ハンカチ</h3><p class="yen">1,530<span>円〜</span></p><p class="spec">タオル地・片面に全面印刷</p></li>
+        <li class="tag"><p class="no">05</p><h3>トートバッグ</h3><p class="yen">2,610<span>円〜</span></p><p class="spec">キャンバス地・片面</p></li>
       </ul>
     </div>
   </section>
 
-  <section id="price" class="sec plank">
+  <section class="feature">
+    <img src="img/draw.jpg" alt="" width="1200" height="1800" loading="lazy" aria-hidden="true" style="object-position:40% 75%">
+    <div class="feature-copy">
+      <p class="en">DESIGN</p>
+      <h2>線1本の絵でも、<br>服になる。</h2>
+      <p>上手さより、着たくなるかどうかで選びます。ボールペンの落書き、文字だけの作品、スマホで撮った手描きの写真でもかまいません。服にした時の見本は、こちらで作ってお見せします。</p>
+    </div>
+  </section>
+
+  <section id="price" class="sec">
     <div class="wrap">
-      <h2 class="h2"><span class="no">02</span>印刷する場所と料金</h2>
-      <p class="sec-lead">料金が変わるのは<strong>印刷する場所</strong>と<strong>服の色</strong>だけ。絵の大きさや色の数では変わりません（印刷できる枠の中なら同じ値段）。</p>
+      <header class="sec-head">
+        <p class="en">PRICE</p>
+        <h2>印刷する場所と料金</h2>
+        <p class="sec-lead">料金が変わるのは<strong>印刷する場所</strong>と<strong>服の色</strong>だけ。絵の大きさや色の数では変わりません（印刷できる枠の中なら同じ値段）。</p>
+      </header>
       <div class="table-scroll">
         <table class="price">
-          <caption>税込・送料込み（予定の価格）</caption>
+          <caption>単位：円　税込・送料込み（予定の価格）</caption>
           <thead>
-            <tr><th scope="col">印刷する場所</th><th scope="col">Tシャツ<br><small>白 ／ 色つき</small></th><th scope="col">トレーナー<br><small>白 ／ 色つき</small></th><th scope="col">パーカー<br><small>白 ／ 色つき</small></th></tr>
+            <tr><th scope="col">印刷する場所</th><th scope="col">Tシャツ<small>白 ／ 色つき</small></th><th scope="col">トレーナー<small>白 ／ 色つき</small></th><th scope="col">パーカー<small>白 ／ 色つき</small></th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">前だけ</th><td>2,850 ／ 3,510</td><td>5,500 ／ 6,250</td><td>5,500 ／ 6,250</td></tr>
@@ -112,71 +121,88 @@
           </tbody>
         </table>
       </div>
-      <p class="note">単位は円。パーカーは袖に印刷できません。ハンカチ（1,530円）とトートバッグ（2,610円）は片面だけです。作品ごとに、選べる組み合わせを作者と決めて2〜3通りに絞ります。</p>
+      <p class="note">パーカーは袖に印刷できません。ハンカチ（1,530円）とトートバッグ（2,610円）は片面だけです。作品ごとに、選べる組み合わせを作者と決めて2〜3通りに絞ります。</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap story">
-      <h2 class="h2"><span class="no">03</span>なぜ、これをやるのか</h2>
-      <div class="story-body">
-        <p>求人の仕事をしていて、「自分には何もできない」と話す若い人にたくさん会いました。けれど、描いた絵が服になって、知らない人が買ってくれる。それだけで、人の顔つきは変わります。</p>
-        <p>自分のブランドを立ち上げるのは、お金も時間もかかります。在庫を抱え、宣伝に追われ、続かなくなる人も少なくありません。だから HR GARAGE では、作るのも、売るのも、送るのもこちらが受け持ちます。作者は、描くことに集中してください。</p>
-        <p class="sign">運営　HRlab（元人事）</p>
-      </div>
+  <section class="feature reverse dark">
+    <img src="img/sea.jpg" alt="" width="1600" height="2400" loading="lazy" aria-hidden="true" style="object-position:60% 60%">
+    <div class="feature-copy">
+      <p class="en">STORY</p>
+      <h2>「自分にもできた」を、<br>1枚の服から。</h2>
+      <p>求人の仕事をしていて、「自分には何もできない」と話す若い人にたくさん会いました。けれど、描いた絵が服になって、知らない人が買ってくれる。それだけで、人の顔つきは変わります。</p>
+      <p>自分のブランドを立ち上げるのは、お金も時間もかかります。在庫を抱え、宣伝に追われ、続かなくなる人も少なくありません。だから HR GARAGE では、作るのも、売るのも、送るのもこちらが受け持ちます。</p>
+      <p class="sign">運営　HRlab（元人事）</p>
     </div>
   </section>
 
-  <section id="flow" class="sec plank">
+  <section id="flow" class="sec">
     <div class="wrap">
-      <h2 class="h2"><span class="no">04</span>作者になるまで</h2>
+      <header class="sec-head">
+        <p class="en">FOR CREATORS</p>
+        <h2>作者になるまで</h2>
+      </header>
       <ol class="flow">
-        <li><b>絵を送る</b><span>申し込みのページから。手描きをスマホで撮った写真でもかまいません。</span></li>
-        <li><b>こちらで選ぶ</b><span>服にした時の見本を作って、お見せします。直したいところは相談して決めます。</span></li>
-        <li><b>ショップに並ぶ</b><span>写真の撮影・説明文・発送・お客さまへの対応はこちらで。作者の宣伝は要りません。</span></li>
-        <li><b>売れたら振り込み</b><span>利益（売価から消費税・送料・決済手数料・服と印刷の代金を引いた額）の3割を、月に1回お振り込み。明細もお渡しします。振込手数料はこちらが持ちます。</span></li>
+        <li><span class="n">01</span><b>絵を送る</b><span>申し込みのページから。手描きをスマホで撮った写真でもかまいません。</span></li>
+        <li><span class="n">02</span><b>こちらで選ぶ</b><span>服にした時の見本を作って、お見せします。直したいところは相談して決めます。</span></li>
+        <li><span class="n">03</span><b>ショップに並ぶ</b><span>写真・説明文・発送・お客さまへの対応はこちらで。作者の宣伝は要りません。</span></li>
+        <li><span class="n">04</span><b>売れたら振り込み</b><span>利益（売価から消費税・送料・決済手数料・服と印刷の代金を引いた額）の3割を、月に1回お振り込み。明細もお渡しします。振込手数料はこちらが持ちます。</span></li>
       </ol>
       <div class="rules">
-        <h3>送る前に</h3>
+        <p class="en">BEFORE YOU SEND</p>
         <ul>
           <li>年齢・性別は問いません。<strong>18歳未満の方は、保護者の方の同意</strong>が要ります。</li>
           <li>キャラクター・ロゴ・ほかの人の写真や絵が入ったものは扱えません。</li>
           <li>選ばれなかった作品の権利は、もちろん作者のものです。</li>
         </ul>
       </div>
-      <p class="center"><a class="btn" href="apply.html">作品を送る</a></p>
+      <p class="center"><a class="btn" href="apply.html">作品を送る<span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <h2 class="h2"><span class="no">05</span>買う方へ</h2>
-      <dl class="buy">
-        <div><dt>作り方</dt><dd>ご注文を受けてから、1枚ずつ印刷して作ります。</dd></div>
-        <div><dt>お届け</dt><dd>ご注文からおよそ1週間で発送します。</dd></div>
-        <div><dt>返品</dt><dd>1枚ずつ作るため、お客さまのご都合での返品はお受けできません。印刷のずれ・汚れなどの不良品は、交換か返金で対応します。</dd></div>
-        <div><dt>販売開始</dt><dd>2027年1月の予定です。</dd></div>
-      </dl>
+  <section class="sec gray">
+    <div class="wrap two">
+      <div>
+        <header class="sec-head">
+          <p class="en">FOR BUYERS</p>
+          <h2>買う方へ</h2>
+        </header>
+        <dl class="buy">
+          <div><dt>作り方</dt><dd>ご注文を受けてから、1枚ずつ印刷して作ります。</dd></div>
+          <div><dt>お届け</dt><dd>ご注文からおよそ1週間で発送します。</dd></div>
+          <div><dt>返品</dt><dd>1枚ずつ作るため、お客さまのご都合での返品はお受けできません。印刷のずれ・汚れなどの不良品は、交換か返金で対応します。</dd></div>
+          <div><dt>販売開始</dt><dd>2027年1月の予定です。</dd></div>
+        </dl>
+      </div>
+      <div>
+        <header class="sec-head">
+          <p class="en">Q&amp;A</p>
+          <h2>よくある質問</h2>
+        </header>
+        <details><summary>申し込みにお金はかかりますか？</summary><p>かかりません。服を作る代金もこちらが持ちます。</p></details>
+        <details><summary>絵が上手くないと、だめですか？</summary><p>上手さより、着たくなるかどうかで選びます。線1本の絵や文字だけの作品でもかまいません。</p></details>
+        <details><summary>選ばれたかどうかは、いつわかりますか？</summary><p>申し込みから2週間ほどで、メールでお知らせします。</p></details>
+        <details><summary>同じ絵を、ほかの場所でも売っていいですか？</summary><p>作品ごとに相談して決め、約束ごとを書面にします。</p></details>
+        <details><summary>あとから取り下げられますか？</summary><p>できます。お申し出から販売を止めるまでの期間は、約束ごとの書面に書きます。</p></details>
+      </div>
     </div>
   </section>
 
-  <section class="sec plank">
-    <div class="wrap">
-      <h2 class="h2"><span class="no">06</span>よくある質問</h2>
-      <details><summary>申し込みにお金はかかりますか？</summary><p>かかりません。服を作る代金もこちらが持ちます。</p></details>
-      <details><summary>絵が上手くないと、だめですか？</summary><p>上手さより、着たくなるかどうかで選びます。線1本の絵や文字だけの作品でもかまいません。</p></details>
-      <details><summary>選ばれたかどうかは、いつわかりますか？</summary><p>申し込みから2週間ほどで、メールでお知らせします。</p></details>
-      <details><summary>同じ絵を、ほかの場所でも売っていいですか？</summary><p>作品ごとに相談して決め、約束ごとを書面にします。</p></details>
-      <details><summary>あとから取り下げられますか？</summary><p>できます。お申し出から販売を止めるまでの期間は、約束ごとの書面に書きます。</p></details>
+  <section class="last">
+    <img src="img/press.jpg" alt="" width="1200" height="1600" loading="lazy" aria-hidden="true">
+    <div class="last-copy">
+      <p class="big-en">WE PRINT.<br>YOU DRAW.</p>
+      <a class="btn light" href="apply.html">作品を送る<span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="logo small-logo"><span class="hr">HR</span> GARAGE</p>
-    <p><a href="apply.html">作品を送る</a> ・ <a href="../contact.html">お問い合わせ</a></p>
-    <p class="copy">運営 <a href="../">HRlab</a>　© 2026 HRlab</p>
+    <p class="logo">HR GARAGE</p>
+    <p class="links"><a href="apply.html">作品を送る</a><a href="../contact.html">お問い合わせ</a><a href="../">運営 HRlab</a></p>
+    <p class="credit">写真はイメージです（販売する服ではありません）。Photos: Edwin Mijares, Abraham Flores, pure julia, Mediamodifier, Naomi August／Unsplash</p>
+    <p class="copy">© 2026 HRlab</p>
   </div>
 </footer>
 </body>
