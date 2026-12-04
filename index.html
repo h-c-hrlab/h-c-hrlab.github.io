@@ -64,16 +64,18 @@
   .hero p.lead{max-width:560px;margin:0 0 34px;color:#D2DCEC;font-size:16px}
   .hero .scroll{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:1.5px solid rgba(255,255,255,.6);border-radius:4px;color:#fff;text-decoration:none;font-family:var(--en);font-weight:700;letter-spacing:.1em;font-size:14px}
   .hero .scroll:hover{background:rgba(255,255,255,.08)}
-  .hero-grid{display:grid;grid-template-columns:.95fr 1.25fr;gap:20px;align-items:center}
+  .hero-grid{display:grid;grid-template-columns:.9fr 1.3fr;gap:24px;align-items:center}
   .hero-grid > div:first-child{position:relative;z-index:2}
-  .devices{position:relative;padding:0 0 26px 0;margin-right:-180px;margin-left:-40px;opacity:.88;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 88%,transparent 100%)}
-  .devices::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,0) 55%,rgba(11,31,58,.55) 100%);pointer-events:none}
-  .laptop .screen{background:#1B2A44;border:10px solid #23324E;border-bottom-width:14px;border-radius:12px 12px 0 0;overflow:hidden;aspect-ratio:16/10}
-  .laptop .screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-  .laptop .base{height:14px;background:linear-gradient(#C9D3E3,#9FAEC6);border-radius:0 0 14px 14px;margin:0 -6%}
-  .phone{position:absolute;right:150px;bottom:-4px;width:19%;border:6px solid #23324E;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 16px 36px rgba(0,0,0,.35)}
-  .phone img{width:100%;height:auto;display:block;aspect-ratio:9/17;object-fit:cover;object-position:top}
-  .cap{position:absolute;left:24%;bottom:-6px;margin:0;font-size:12px;color:#9FB6E8;z-index:1}
+  .devices{position:relative;margin-right:-120px;padding:10px 0 40px}
+  .devices::before{content:"";position:absolute;left:8%;right:0;top:6%;bottom:0;background:radial-gradient(closest-side,rgba(96,165,250,.35),rgba(11,31,58,0));filter:blur(10px);z-index:0}
+  .lap{position:relative;z-index:1}
+  .lap .scr{background:#0E1626;border:1px solid #33435F;padding:1.4%;border-radius:14px 14px 0 0;box-shadow:0 40px 80px rgba(0,0,0,.45)}
+  .lap .scr img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px}
+  .lap i{display:block;height:16px;margin:0 -7%;background:linear-gradient(#DDE4EE,#A9B6C9 70%,#8695AD);border-radius:0 0 16px 16px;box-shadow:0 18px 30px rgba(0,0,0,.35)}
+  .ph{position:relative;z-index:2;background:#0E1626;padding:2.4%;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.4),inset 0 0 0 1px #33435F}
+  .ph img{display:block;width:100%;height:auto;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:17px}
+  .devices .ph{position:absolute;right:10%;bottom:6px;width:21%}
+  .cap{position:relative;z-index:2;margin:18px 0 0;font-size:12.5px;color:#9FB6E8;letter-spacing:.04em}
 
   section{padding:100px 0}
   .sec-h{margin:0 0 44px}
@@ -93,12 +95,20 @@
   .pillars span{color:var(--ink-2);font-size:14px}
 
   /* SERVICE */
-  .svc{display:grid;gap:28px}
-  .svc article{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:44px}
-  .svc article:nth-child(even) .shot{order:2}
-  .shot{border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(11,31,58,.14);background:var(--bg);aspect-ratio:1200/630}
-  .shot img{width:100%;height:100%;object-fit:cover;display:block}
-  .shot.draw{display:grid;place-items:center;background:linear-gradient(135deg,#EAF0FB,#F7F9FC)}
+  .svc{display:grid;gap:120px}
+  .svc article{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center}
+  .svc article:nth-child(even){grid-template-columns:1fr 1.15fr}
+  .svc article:nth-child(even) .stage{order:2}
+  .stage{position:relative;padding:48px 44px 40px;border-radius:20px;background:linear-gradient(150deg,#EEF3FB 0%,#F8FAFD 60%,#FFF4EC 100%)}
+  .stage .lap{width:88%}
+  .stage .lap .scr{box-shadow:0 30px 60px rgba(11,31,58,.22)}
+  .stage .lap i{box-shadow:0 14px 24px rgba(11,31,58,.18)}
+  .stage .ph{box-shadow:0 24px 48px rgba(11,31,58,.28),inset 0 0 0 1px #33435F}
+  .stage .phs{position:absolute;right:30px;bottom:26px;width:24%}
+  .stage.phones{display:block}
+  .stage.phones .phs{position:static;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7%;padding:0 4%}
+  .stage.phones .ph:nth-child(2){transform:translateY(-22px)}
+  .stage.draw{display:grid;place-items:center;aspect-ratio:16/11}
   .svc .no{font-family:var(--en);font-weight:700;color:var(--ink-3);font-size:15px;letter-spacing:.06em}
   .svc .no em{font-style:normal;color:var(--blue);font-size:30px;margin-right:10px;vertical-align:-3px}
   .svc h3{margin:6px 0 4px;font-weight:900;font-size:clamp(22px,2.8vw,30px);line-height:1.45}
@@ -146,12 +156,11 @@
   @media (max-width:900px){
     nav{gap:20px}
     .mission,.svc article,.msg{grid-template-columns:1fr;gap:26px}
-    .svc article{padding:26px 22px}
-    .svc article:nth-child(even) .shot{order:0}
+    .svc{gap:80px}
+    .svc article:nth-child(even) .stage{order:0}
+    .stage{padding:28px 22px 24px}
     .hero-grid{grid-template-columns:1fr}
-    .devices{max-width:none;margin:0 -60px 0 -10px}
-    .phone{right:40px}
-    .cap{left:10px}
+    .devices{margin:20px -40px 0 0}
     .co-table th{width:120px}
     .news li{grid-template-columns:1fr;gap:2px}
   }
@@ -198,8 +207,8 @@
       <a class="scroll" href="#services">SERVICE →</a>
       </div>
       <div class="devices" aria-label="運営している求人サイト HR Compass の画面">
-        <div class="laptop"><div class="screen"><img src="img/hero-kyujin-pc.png" alt="HR Compass のパソコンの画面" width="1280" height="800"></div><div class="base"></div></div>
-        <div class="phone"><img src="img/hero-kyujin-sp.png" alt="HR Compass のスマホの画面" width="390" height="780"></div>
+        <div class="lap"><div class="scr"><img src="img/shots/kyujin-pc.webp" alt="HR Compass のパソコンの画面" width="2400" height="1500" fetchpriority="high"></div><i></i></div>
+        <div class="ph"><img src="img/shots/kyujin-sp.webp" alt="HR Compass のスマホの画面" width="1170" height="2532"></div>
         <p class="cap">運営中の求人サイト「HR Compass」</p>
       </div>
     </div>
@@ -227,7 +236,7 @@
       <div class="sec-h"><span class="en">SERVICE</span><span class="ja">事業内容</span></div>
       <div class="svc"><!--SERVICES-->
         <article id="svc-hr">
-          <div class="shot"><img src="kyujin/og.png" alt="求人サイト HR Compass の画面" loading="lazy" style="object-position:top"></div>
+          <div class="stage"><div class="lap"><div class="scr"><img src="img/shots/kyujin-pc.webp" alt="求人サイト HR Compass の画面" loading="lazy" width="2400" height="1500"></div><i></i></div><div class="phs"><div class="ph"><img src="img/shots/kyujin-sp.webp" alt="" loading="lazy" width="1170" height="2532"></div></div></div>
           <div>
             <div class="no"><em>01</em>HR事業</div>
             <h3>求人サイト「HR Compass」・採用支援</h3>
@@ -238,7 +247,7 @@
           </div>
         </article>
         <article id="svc-garage">
-          <div class="shot"><img src="garage/og.png" alt="HR GARAGE の画面" loading="lazy" style="object-position:top"></div>
+          <div class="stage"><div class="lap"><div class="scr"><img src="img/shots/garage-pc.webp" alt="HR GARAGE の画面" loading="lazy" width="2400" height="1500"></div><i></i></div><div class="phs"><div class="ph"><img src="img/shots/garage-sp.webp" alt="" loading="lazy" width="1170" height="2532"></div></div></div>
           <div>
             <div class="no"><em>02</em>アパレル事業<span class="soon">作者を募集中</span></div>
             <h3>HR GARAGE（描いた絵を服にして売る）</h3>
@@ -249,7 +258,7 @@
           </div>
         </article>
         <article id="svc-web">
-          <div class="shot"><img src="img/hero-company-pc.png" alt="制作した LP（HR Compass の会社さま向けページ）の画面" loading="lazy" style="object-position:top"></div>
+          <div class="stage"><div class="lap"><div class="scr"><img src="img/shots/company-pc.webp" alt="制作した LP（HR Compass の会社さま向けページ）の画面" loading="lazy" width="2400" height="1500"></div><i></i></div></div>
           <div>
             <div class="no"><em>03</em>Web制作・集客支援事業</div>
             <h3>HP・LP制作／SEO・MEO対策</h3>
@@ -260,7 +269,7 @@
           </div>
         </article>
         <article id="svc-shop">
-          <div class="shot draw" aria-hidden="true"><svg width="66%" viewBox="0 0 400 220"><rect x="30" y="40" width="150" height="150" rx="12" fill="#fff" stroke="#C9D3E3" stroke-width="2"/><path d="M60 80h90M60 105h60" stroke="#C9D3E3" stroke-width="8" stroke-linecap="round"/><rect x="60" y="128" width="90" height="36" rx="8" fill="#0B1F3A"/><path d="M85 146h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M230 70 h110 l20 30 v90 h-150 v-90 z" fill="#fff" stroke="#C9D3E3" stroke-width="2" stroke-linejoin="round"/><path d="M210 100h150" stroke="#C9D3E3" stroke-width="2"/><path d="M262 100 v-14 a23 23 0 0 1 46 0 v14" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="160" r="16" fill="#F97316"/><path d="M323 160h14M330 153v14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <div class="stage draw" aria-hidden="true"><svg width="66%" viewBox="0 0 400 220"><rect x="30" y="40" width="150" height="150" rx="12" fill="#fff" stroke="#C9D3E3" stroke-width="2"/><path d="M60 80h90M60 105h60" stroke="#C9D3E3" stroke-width="8" stroke-linecap="round"/><rect x="60" y="128" width="90" height="36" rx="8" fill="#0B1F3A"/><path d="M85 146h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M230 70 h110 l20 30 v90 h-150 v-90 z" fill="#fff" stroke="#C9D3E3" stroke-width="2" stroke-linejoin="round"/><path d="M210 100h150" stroke="#C9D3E3" stroke-width="2"/><path d="M262 100 v-14 a23 23 0 0 1 46 0 v14" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="160" r="16" fill="#F97316"/><path d="M323 160h14M330 153v14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div>
           <div>
             <div class="no"><em>04</em>物販事業<span class="soon">古物商許可を申請中</span></div>
             <h3>古物の販売</h3>
@@ -269,7 +278,7 @@
           </div>
         </article>
         <article id="svc-app">
-          <div class="shot"><img src="kotei/og.png" alt="暮らしのアプリ「固定費みなおし」の画面" loading="lazy" style="object-position:top"></div>
+          <div class="stage phones"><div class="phs"><div class="ph"><img src="img/shots/kotei-sp.webp" alt="暮らしのアプリ「固定費みなおし」の画面" loading="lazy" width="1170" height="2532"></div><div class="ph"><img src="img/shots/futari-sp.webp" alt="" loading="lazy" width="1170" height="2532"></div><div class="ph"><img src="img/shots/hanko-sp.webp" alt="" loading="lazy" width="1170" height="2532"></div></div></div>
           <div>
             <div class="no"><em>05</em>ライフサービス事業</div>
             <h3>暮らしのアプリ</h3>
