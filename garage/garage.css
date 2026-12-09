@@ -259,3 +259,4 @@ button.btn:disabled{opacity:.5;cursor:wait}
 .app-card .no{font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--sub)}
 .app-card b{font-size:18px;letter-spacing:.06em}
 .app-card .d{font-size:13px;color:var(--sub);line-height:1.8}
+@media (max-width:720px){.app-grid{grid-template-columns:repeat(2,1fr)}.app-card{padding:14px 14px 18px}.app-card b{font-size:15px}.app-card .d{font-size:12px}.app-pic.none{font-size:44px}}
