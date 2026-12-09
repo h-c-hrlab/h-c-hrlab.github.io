@@ -23,12 +23,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="garage.css?v=20261209">
+<link rel="stylesheet" href="garage.css?v=20261209b">
 </head>
 <body>
 <header class="top">
   <div class="bar">
     <a class="logo" href="./" aria-label="HR GARAGE トップ">HR GARAGE</a>
+    <div class="tabs" role="navigation" aria-label="アパレルとアプリ"><a href="#apparel">アパレル</a><a href="#apps">アプリ</a></div>
     <nav aria-label="ページ内">
       <a href="#items">ITEMS</a>
       <a href="works.html">WORKS</a>
@@ -41,9 +42,19 @@
 </header>
 
 <main>
-  <section class="hero" aria-label="はじめに">
-    <div class="hero-photos" aria-hidden="true">
+  <section class="split" aria-label="アパレルとアプリ">
+    <a class="half apparel" href="#apparel">
       <img src="img/works/w06-model.jpg" alt="" width="1080" height="1440" fetchpriority="high">
+      <span class="half-in"><span class="eyebrow">APPAREL</span><span class="half-en">WEAR<br>YOUR ART.</span><span class="half-ja">描いた1枚を、服にする。</span><span class="half-go">アパレルはこちら<span aria-hidden="true">→</span></span></span>
+    </a>
+    <a class="half apps" href="#apps">
+      <span class="phones" aria-hidden="true"><img src="../img/shots/hanko-sp.webp" alt="" width="1170" height="2532"><img src="../img/shots/kotei-sp.webp" alt="" width="1170" height="2532"><img src="../img/shots/oshi-sp.webp" alt="" width="1170" height="2532"></span>
+      <span class="half-in"><span class="eyebrow">APPS</span><span class="half-en">SMALL TOOLS<br>FOR EVERY DAY.</span><span class="half-ja">毎日に、小さな道具を。</span><span class="half-go">アプリはこちら<span aria-hidden="true">→</span></span></span>
+    </a>
+  </section>
+  <section class="hero" id="apparel" aria-label="アパレル">
+    <div class="hero-photos" aria-hidden="true">
+      <img src="img/works/w06-model.jpg" alt="" width="1080" height="1440" loading="lazy">
       <img src="img/works/w08-model.jpg" alt="" width="1080" height="1440">
     </div>
     <div class="hero-copy">

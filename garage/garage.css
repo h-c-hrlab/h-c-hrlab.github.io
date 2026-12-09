@@ -260,3 +260,49 @@ button.btn:disabled{opacity:.5;cursor:wait}
 .app-card b{font-size:18px;letter-spacing:.06em}
 .app-card .d{font-size:13px;color:var(--sub);line-height:1.8}
 @media (max-width:720px){.app-grid{grid-template-columns:repeat(2,1fr)}.app-card{padding:14px 14px 18px}.app-card b{font-size:15px}.app-card .d{font-size:12px}.app-pic.none{font-size:44px}}
+
+/* トップの2分割とタブ（2026-12-09） */
+.tabs{display:flex;border:1px solid var(--ink);margin-left:18px}
+.tabs a{font-size:13px;letter-spacing:.1em;text-decoration:none;color:var(--ink);padding:0 16px;min-height:38px;display:inline-flex;align-items:center}
+.tabs a+a{border-left:1px solid var(--ink)}
+.tabs a:hover{background:var(--ink);color:#fff;opacity:1}
+.bar{gap:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;height:100vh;min-height:620px;max-height:980px}
+.half{position:relative;overflow:hidden;display:flex;align-items:flex-end;text-decoration:none;color:#fff}
+.half.apparel{background:#222}
+.half.apparel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 40%;transition:transform .6s}
+.half.apparel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.55))}
+.half.apps{background:#F3EFE6;color:var(--ink)}
+.phones{position:absolute;inset:8% 0 auto 0;display:flex;justify-content:center;gap:4%;transition:transform .6s}
+.phones img{width:26%;aspect-ratio:1170/2532;object-fit:cover;object-position:top;border:6px solid #1a1a1a;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.phones img:nth-child(2){margin-top:8%}
+.half:hover img{transform:scale(1.03)}
+.half-in{position:relative;z-index:1;padding:0 8% 9%;display:flex;flex-direction:column;gap:10px;width:100%}
+.half.apps .half-in{background:linear-gradient(180deg,rgba(243,239,230,0),#F3EFE6 30%);padding-top:60px}
+.half-en{font-family:var(--en);font-weight:300;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:.04em}
+.half-ja{font-size:15px;letter-spacing:.16em}
+.half-go{display:inline-flex;gap:14px;align-items:center;align-self:flex-start;margin-top:12px;border:1px solid currentColor;padding:12px 24px;font-size:14px;letter-spacing:.12em}
+.half .eyebrow{margin:0}
+@media (max-width:720px){
+ .split{grid-template-columns:1fr;height:auto;max-height:none}
+ .half{min-height:78vh}
+ .tabs{margin-left:auto}.tabs a{padding:0 10px;font-size:12px}
+ .top nav a:not(.nav-cta){display:none}
+}
+.phones{align-items:flex-start;inset:7% 0 auto 0}
+.phones img{width:22%;height:auto}
+.tabs a,.top nav a{white-space:nowrap}
+@media (max-width:720px){
+ .top .nav-cta{display:none}
+ .logo{letter-spacing:.24em}
+ .split{padding-top:60px}
+ .half{min-height:calc((100svh - 60px) / 2)}
+ .half-en{font-size:30px}
+ .half-ja{font-size:13px}
+ .half-go{padding:9px 16px;font-size:13px;margin-top:4px}
+ .half-in{padding:0 6% 6%;gap:6px}
+ .half .eyebrow{font-size:10px}
+ .phones{inset:6% 0 auto 0}.phones img{width:20%;border-width:4px;border-radius:12px}
+ .half.apps .half-in{padding-top:30px}
+}
+@media (min-width:721px){.phones{inset:100px 0 auto 0}.phones img{width:24%}}
