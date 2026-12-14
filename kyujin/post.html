@@ -98,6 +98,9 @@
   .how-l li::before{counter-increment:h;content:"STEP " counter(h);display:block;color:var(--blue);font-weight:900;font-size:12px;letter-spacing:.08em}
   .how-l b{display:block;font-size:16px;margin:2px 0 4px}
   .how-l span{font-size:13.5px;color:var(--ink-2)}
+  .rid{background:var(--bg);border-radius:10px;padding:10px 14px}
+  #hear{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+  #hear textarea,#hear select{width:100%;margin-top:4px}
   .faqs details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px}
   .faqs summary{font-weight:700;cursor:pointer}
   .faqs p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
@@ -219,6 +222,18 @@
   <section id="thanks" class="card done" hidden>
     <h2 style="border:0;padding:0">お申し込みを受け付けました</h2>
     <p id="thanks-t"></p>
+    <p class="rid">受付番号：<b id="rid"></b>（お問い合わせのときにお伝えください）</p>
+    <div id="hear">
+      <h3>よろしければ、もう少し教えてください（任意）</h3>
+      <p class="note">作った見本は保存しました。ここで教えていただいた内容を足して、採用ページをご提案します。</p>
+      <label class="f">会社や仕事の強み・自慢できること<textarea id="h-strong" rows="3" placeholder="例：入社3年で職長になった人がいる、道具は全部会社持ち"></textarea></label>
+      <label class="f">職場の雰囲気・どんな人が働いているか<textarea id="h-mood" rows="3" placeholder="例：20〜50代の8人、昼は皆で弁当"></textarea></label>
+      <label class="f">写真<select id="h-photo"><option value="">選んでください</option><option>使える写真がある</option><option>撮影してほしい</option><option>イメージ写真でよい</option></select></label>
+      <label class="f">気になるプラン<select id="h-plan"><option value="">選んでください</option><option>月額</option><option>スポット（1回払い）</option><option>相談して決めたい</option></select></label>
+      <label class="f">ほかに載せたいこと・見本で直したいところ<textarea id="h-more" rows="3"></textarea></label>
+      <button class="btn b" type="button" id="send-hear">追加の内容を送る</button>
+      <p class="note" id="hmsg" role="status"></p>
+    </div>
     <p><a class="btn w" href="./">HR Compass のトップへ</a></p>
   </section>
   <section class="faqs">
@@ -298,24 +313,44 @@
   f.addEventListener('submit', e => { e.preventDefault(); if (!check()) return; render(); f.hidden = true; $('#preview').hidden = false; step(2); $('.steps').scrollIntoView({ behavior: 'smooth' }); if (typeof gtag === 'function') gtag('event', 'post_preview', { trade: v('trade') }); });
   $('#back').addEventListener('click', () => { $('#preview').hidden = true; f.hidden = false; step(1); });
 
+  const b64 = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  const unb64 = t => JSON.parse(decodeURIComponent(escape(atob(t))));
+  let rid = '';
+  async function post(fields){ const body = new URLSearchParams(); for (const k in fields) body.append(FORM[k], fields[k]); await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body }); }
   async function send(kind){
     if (v('website')) return;
+    rid = 'HC' + Date.now().toString(36).toUpperCase().slice(-6);
     const lines = ['【HR Compass 掲載申し込み】' + (kind === 'lp' ? '掲載＋LP の無料相談' : '文字の掲載（無料）'),
       kind === 'lp' ? '相談しやすい日時：' + ($('#when').value.trim() || '（記入なし）') : null,
       '電話：' + (v('phone') || '（記入なし）'), '仕事：' + v('title'), '職種：' + v('trade'), '雇用形態：' + v('employment'), '勤務地：' + v('pref') + ' ' + v('city'),
-      '給与：' + pay(), '勤務時間：' + v('hours'), '休日：' + v('holidays'), '特長：' + flags().join('・'), '資格：' + v('quals'), '応募の受け付け：' + v('apply'), '仕事の内容：', v('desc')].filter(x => x != null);
+      '給与：' + pay(), '勤務時間：' + v('hours'), '休日：' + v('holidays'), '特長：' + flags().join('・'), '資格：' + v('quals'), '応募の受け付け：' + v('apply'), '仕事の内容：', v('desc'), '', '受付番号：' + rid, '見本を開く：https://h-c-hrlab.github.io/kyujin/post.html#d=' + b64(data()), 'データ：' + JSON.stringify(data())].filter(x => x != null);
     const body = new URLSearchParams();
     body.append(FORM.type, 'その他'); body.append(FORM.name, v('name')); body.append(FORM.company, v('company')); body.append(FORM.email, v('email')); body.append(FORM.message, lines.join('\n'));
     const btns = [$('#send-plain'), $('#send-lp')]; btns.forEach(b => b.disabled = true); $('#msg').textContent = '送っています…';
     try {
       await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body });
       if (typeof gtag === 'function') gtag('event', kind === 'lp' ? 'post_lp_consult' : 'post_plain', { trade: v('trade') });
-      $('#preview').hidden = true; $('#thanks').hidden = false; step(3);
+      $('#preview').hidden = true; $('#thanks').hidden = false; step(3); $('#rid').textContent = rid;
       $('.steps').scrollIntoView({ behavior: 'smooth' }); $('#thanks-t').textContent = kind === 'lp' ? '内容を確かめて、掲載の準備と、採用ページのご相談の日程について、ご入力のメールアドレスへご連絡します。' : '内容を確かめてから掲載します。掲載したら、ご入力のメールアドレスへお知らせします。';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) { $('#msg').textContent = '送れませんでした。通信をたしかめて、もう一度お試しください。'; }
     finally { btns.forEach(b => b.disabled = false); }
   }
+  $('#send-hear').addEventListener('click', async () => {
+    const h = id => $('#' + id).value.trim();
+    const lines = ['【HR Compass ヒアリング】受付番号：' + rid, '強み：' + (h('h-strong') || '（記入なし）'), '雰囲気：' + (h('h-mood') || '（記入なし）'), '写真：' + (h('h-photo') || '（記入なし）'), '気になるプラン：' + (h('h-plan') || '（記入なし）'), 'ほかに：' + (h('h-more') || '（記入なし）')];
+    if (lines.slice(1).every(x => x.endsWith('（記入なし）'))) { $('#hmsg').textContent = 'どれか1つ書いてから送ってください。'; return; }
+    $('#send-hear').disabled = true; $('#hmsg').textContent = '送っています…';
+    try { await post({ type: 'その他', name: v('name'), company: v('company'), email: v('email'), message: lines.join('\n') }); $('#hmsg').textContent = '受け取りました。ありがとうございます。担当からご連絡します。'; if (typeof gtag === 'function') gtag('event', 'post_hearing'); }
+    catch (err) { $('#hmsg').textContent = '送れませんでした。もう一度お試しください。'; $('#send-hear').disabled = false; }
+  });
+  // 作った見本を残す（この端末）と、#d= から見本を開く
+  function fill(d){ for (const k in d) { if (k === 'flags') f.querySelectorAll('input[name=flags]').forEach(i => i.checked = (d.flags || []).includes(i.value)); else if (f.elements[k]) f.elements[k].value = d[k]; } }
+  const KEY = 'hrc_post_v1';
+  f.addEventListener('submit', () => { try { localStorage.setItem(KEY, JSON.stringify(data())); } catch (e) {} });
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#d=')) location.reload(); });
+  if (location.hash.startsWith('#d=')) { try { fill(unb64(location.hash.slice(3))); render(); f.hidden = true; $('#preview').hidden = false; step(2); setTimeout(() => $('.steps').scrollIntoView(), 300); } catch (e) {} }
+  else { try { const sv = localStorage.getItem(KEY); if (sv) { fill(JSON.parse(sv)); $('#msg').textContent = ''; const n = el('p', { class: 'note' }, '前回この端末で入れた内容を戻しました。'); f.prepend(n); } } catch (e) {} }
   $('#send-plain').addEventListener('click', () => send('plain'));
   $('#send-lp').addEventListener('click', () => send('lp'));
 })();
