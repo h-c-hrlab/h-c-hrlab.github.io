@@ -76,6 +76,32 @@
   .mini{width:200px;height:400px;border:6px solid #1C2430;border-radius:22px;overflow:hidden;position:relative}
   .mini>div{width:390px;transform:scale(.4821);transform-origin:0 0;pointer-events:none}
   @media(max-width:560px){.slide{grid-template-columns:1fr}.mini{margin:0 auto}}
+  .lphero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin:6px 0 30px}
+  .eyebrow{display:inline-block;font-weight:700;font-size:13px;color:var(--blue);background:#fff;border:1px solid #C9D9F3;border-radius:999px;padding:3px 12px;margin:0 0 10px}
+  .lphero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.3}
+  .ticks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-weight:700}
+  .ticks li::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;margin-right:8px}
+  .lphero-v .phone{max-width:320px}
+  .sh{font-size:clamp(20px,2.8vw,26px);font-weight:900;margin:0 0 14px;text-align:center}
+  .vs,.how,.faqs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 22px}
+  .vs-g{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
+  .vs-l{font-weight:900;margin:0 0 8px;color:var(--ink-3)}
+  .vs-l.on{color:var(--blue)}
+  .vs-arrow{font-size:34px;font-weight:900;color:var(--yellow-2);align-self:center}
+  .vs-x,.vs-o{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px;display:grid;gap:4px}
+  .vs-x li::before{content:"△ ";color:var(--ink-3)}
+  .vs-o li::before{content:"◎ ";color:var(--blue);font-weight:900}
+  .mini.big{width:240px;height:440px;margin:0 auto}
+  .mini.big>div{transform:scale(.5846)}
+  .how-l{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:h}
+  .how-l li{background:var(--bg);border-radius:12px;padding:16px}
+  .how-l li::before{counter-increment:h;content:"STEP " counter(h);display:block;color:var(--blue);font-weight:900;font-size:12px;letter-spacing:.08em}
+  .how-l b{display:block;font-size:16px;margin:2px 0 4px}
+  .how-l span{font-size:13.5px;color:var(--ink-2)}
+  .faqs details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px}
+  .faqs summary{font-weight:700;cursor:pointer}
+  .faqs p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+  @media(max-width:760px){.lphero,.vs-g,.how-l{grid-template-columns:1fr}.vs-arrow{transform:rotate(90deg);justify-self:center}}
   /* 見本の LP（旧） */
   .lp{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;position:relative}
   .lp .wm{position:absolute;top:10px;right:10px;background:rgba(24,32,43,.78);color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:2px 8px;z-index:2}
@@ -109,14 +135,37 @@
 <body>
 <header class="top"><div class="wrap"><a class="logo" href="./">HR Compass</a><nav><a href="for-company.html">会社さま向けの案内</a><a href="faq.html">よくある質問</a></nav></div></header>
 <main class="wrap">
-  <h1>採用ページ（LP）の見本が、<span class="mk">無料・その場で</span>作れます</h1>
-  <p class="lead">求人の内容を入れるだけで、<b>採用ページ（LP）の見本</b>がその場でできあがります。そのまま HR Compass への<b>掲載（無料）</b>も申し込めます。</p>
-  <ol class="steps"><li id="s1" class="on">1. 求人の内容を入れる</li><li id="s2">2. 見本を見る</li><li id="s3">3. 申し込む</li></ol>
+  <section class="lphero">
+    <div class="lphero-t">
+      <p class="eyebrow">求人を出している会社さまへ</p>
+      <h1>その求人、<br><span class="mk">文字だけ</span>で<br>終わっていませんか？</h1>
+      <p class="lead">いつもの求人の内容を入れるだけで、<b>写真入りの採用ページ（LP）の見本</b>がその場でできあがります。HR Compass への掲載は<b>0円</b>。</p>
+      <ul class="ticks"><li>掲載は無料</li><li>見本はその場で、何度でも</li><li>本格的な採用ページは無料でご相談</li></ul>
+      <div class="actions"><a class="btn y" href="#f" data-cta="hero">見本をつくってみる（無料）</a><a class="btn w" href="#gal">ほかの会社の見本を見る</a></div>
+    </div>
+    <div class="lphero-v"><div class="phone"><span class="wm">見本</span><div class="scr" style="max-height:600px;overflow:hidden"><div id="heroLp"></div></div></div><p class="note" id="heroCap" style="text-align:center"></p></div>
+  </section>
 
-  <section class="gal" aria-label="ほかの会社の見本">
+  <section class="vs">
+    <h2 class="sh">同じ求人でも、見せ方でこんなに変わります</h2>
+    <div class="vs-g">
+      <div><p class="vs-l">ふつうの求人（文字だけ）</p><div class="plain" id="vsPlain"></div><ul class="vs-x"><li>どんな職場か想像しにくい</li><li>ほかの求人と並ぶと埋もれやすい</li></ul></div>
+      <div class="vs-arrow" aria-hidden="true">→</div>
+      <div><p class="vs-l on">採用ページ（LP）にすると</p><div class="mini big"><div id="vsLp"></div></div><ul class="vs-o"><li>写真で、働く様子が伝わる</li><li>給与・休み・時間がひと目でわかる</li><li>ポイントと1日の流れで、仕事を想像できる</li></ul></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2 class="sh">使い方は3ステップ</h2>
+    <ol class="how-l"><li><b>求人の内容を入れる</b><span>仕事・給与・勤務地・仕事の内容など。いま出している求人票の内容で大丈夫です。</span></li><li><b>見本を見比べる</b><span>文字だけの掲載と、採用ページの見本がその場で並びます。この時点では何も送られません。</span></li><li><b>申し込む</b><span>無料の掲載だけでも、採用ページの無料相談つきでも選べます。</span></li></ol>
+  </section>
+
+
+  <section class="gal" id="gal" aria-label="ほかの会社の見本">
     <div class="gal-h"><div><h2>入力した内容は、これだけ。</h2><small>※架空の会社でつくった見本です</small></div><div class="gal-nav"><button type="button" id="gp" aria-label="前へ">‹</button> <button type="button" id="gn" aria-label="次へ">›</button></div></div>
     <div class="track" id="track"></div>
   </section>
+  <ol class="steps"><li id="s1" class="on">1. 求人の内容を入れる</li><li id="s2">2. 見本を見る</li><li id="s3">3. 申し込む</li></ol>
   <form id="f" novalidate>
     <div class="card"><h2>会社とご担当者</h2>
       <div class="grid">
@@ -172,6 +221,13 @@
     <p id="thanks-t"></p>
     <p><a class="btn w" href="./">HR Compass のトップへ</a></p>
   </section>
+  <section class="faqs">
+    <h2 class="sh">よくある質問</h2>
+    <details><summary>本当に無料ですか？</summary><p>HR Compass への掲載と、採用ページの見本づくりは無料です。本格的な採用ページの制作は、ご相談のうえで内容と費用をご案内します。相談だけでも費用はかかりません。</p></details>
+    <details><summary>見本を作ると、そのまま公開されますか？</summary><p>公開されません。見本はお使いの画面の中で作るだけで、「申し込む」を押すまで何も送られません。</p></details>
+    <details><summary>写真がなくても大丈夫ですか？</summary><p>大丈夫です。見本では職種に合わせたイメージ写真を使います。本格的な採用ページでは、会社さまの写真を使うこともできます。</p></details>
+    <details><summary>どんな職種でも使えますか？</summary><p>建設・介護・運送・飲食・事務など、15の職種に合わせた見本ができます。</p></details>
+  </section>
 </main>
 <footer class="wrap"><a href="./">求人をさがす</a><a href="for-company.html">会社さま向けの案内</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシー</a></footer>
 <script src="lp.js"></script>
@@ -221,6 +277,13 @@
     { company: '株式会社ロジ・サンエイ', title: '倉庫のピッキング', trade: '倉庫・軽作業', employment: 'アルバイト・パート', pref: '埼玉県', city: '川口市', unit: '時給', min: 1250, max: 1400, hours: '9:00〜17:00', holidays: '土日', flags: ['未経験OK', '日払い・週払い', '週1日から'], desc: '日用品をリストのとおりに棚から集めて、箱に入れます。' },
     { company: 'Hair Salon MOKA', title: 'スタイリスト', trade: '美容・理容', employment: '正社員', pref: '広島県', city: '広島市中区', unit: '月給', min: 250000, max: 400000, hours: '10:00〜19:00', holidays: '火曜＋月6日', flags: ['社会保険', '道具の支給・貸与'], desc: 'カット・カラー・パーマなど、お客さまの施術を担当します。' }
   ];
+  // ヒーローの見本を順に入れ替える・見比べ
+  let hi = 0; const heroShow = () => { const sm = SAMPLES[hi % SAMPLES.length]; HRLP.render(sm, $('#heroLp')); $('#heroCap').textContent = sm.trade + 'の見本（架空の会社）'; hi++; };
+  heroShow(); setInterval(heroShow, 4000);
+  const vs = SAMPLES[0];
+  $('#vsPlain').replaceChildren(el('div', { class: 'co' }, vs.company), el('div', { class: 't' }, vs.title), el('div', {}, el('span', { class: 'p' }, vs.unit + ' ' + yen(vs.min) + '〜' + yen(vs.max) + '円'), '　' + vs.pref + ' ' + vs.city), el('div', { class: 'note' }, vs.employment + '／' + vs.trade));
+  HRLP.render(vs, $('#vsLp'));
+  document.querySelector('[data-cta=hero]').addEventListener('click', e => { e.preventDefault(); f.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => f.company.focus({ preventScroll: true }), 500); });
   const tr = $('#track');
   SAMPLES.forEach(sm => {
     const lp = document.createElement('div'); HRLP.render(sm, lp);
@@ -232,7 +295,7 @@
   const go = dir => tr.scrollBy({ left: dir * (tr.querySelector('.slide').offsetWidth + 14), behavior: 'smooth' });
   $('#gp').addEventListener('click', () => go(-1)); $('#gn').addEventListener('click', () => go(1));
 
-  f.addEventListener('submit', e => { e.preventDefault(); if (!check()) return; render(); f.hidden = true; $('#preview').hidden = false; step(2); window.scrollTo({ top: 0, behavior: 'smooth' }); if (typeof gtag === 'function') gtag('event', 'post_preview', { trade: v('trade') }); });
+  f.addEventListener('submit', e => { e.preventDefault(); if (!check()) return; render(); f.hidden = true; $('#preview').hidden = false; step(2); $('.steps').scrollIntoView({ behavior: 'smooth' }); if (typeof gtag === 'function') gtag('event', 'post_preview', { trade: v('trade') }); });
   $('#back').addEventListener('click', () => { $('#preview').hidden = true; f.hidden = false; step(1); });
 
   async function send(kind){
@@ -248,7 +311,7 @@
       await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body });
       if (typeof gtag === 'function') gtag('event', kind === 'lp' ? 'post_lp_consult' : 'post_plain', { trade: v('trade') });
       $('#preview').hidden = true; $('#thanks').hidden = false; step(3);
-      $('#thanks-t').textContent = kind === 'lp' ? '内容を確かめて、掲載の準備と、採用ページのご相談の日程について、ご入力のメールアドレスへご連絡します。' : '内容を確かめてから掲載します。掲載したら、ご入力のメールアドレスへお知らせします。';
+      $('.steps').scrollIntoView({ behavior: 'smooth' }); $('#thanks-t').textContent = kind === 'lp' ? '内容を確かめて、掲載の準備と、採用ページのご相談の日程について、ご入力のメールアドレスへご連絡します。' : '内容を確かめてから掲載します。掲載したら、ご入力のメールアドレスへお知らせします。';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) { $('#msg').textContent = '送れませんでした。通信をたしかめて、もう一度お試しください。'; }
     finally { btns.forEach(b => b.disabled = false); }
