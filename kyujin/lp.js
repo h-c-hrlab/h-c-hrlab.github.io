@@ -41,6 +41,8 @@
     '直行直帰': ['直行直帰OK', '現場や訪問先へ、家から直接向かえます。'],
     '道具の支給・貸与': ['道具は会社が用意', '仕事の道具を支給・貸与します。']
   };
+  // 職種ごとのバナー写真（Canva で作ったイメージ。ある職種だけ）
+  const PHOTO = { '建設・土木・設備': 'img/lp/kensetsu.webp' };
   const yen = n => Number(n).toLocaleString('ja-JP');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const svg = (k, cls) => '<svg class="' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">' + (ICON[k] || ICON.star) + '</svg>';
@@ -72,7 +74,8 @@
     el.style.cssText = '--c1:' + c1 + ';--c2:' + c2 + ';--soft:' + soft;
     el.innerHTML =
       '<div class="hlp-bar"><span>' + esc(d.company) + '</span><em>採用情報</em></div>' +
-      '<section class="hlp-hero">' + svg(icon, 'hlp-bg') +
+      (PHOTO[d.trade] ? '<figure class="hlp-ph"><img src="' + PHOTO[d.trade] + '" alt="" loading="lazy"><figcaption>※画像はイメージです</figcaption></figure>' : '') +
+      '<section class="hlp-hero' + (PHOTO[d.trade] ? ' hlp-hasph' : '') + '">' + (PHOTO[d.trade] ? '' : svg(icon, 'hlp-bg')) +
         '<p class="hlp-co">' + esc(d.company) + ' ｜ ' + esc(d.employment) + '募集</p>' +
         '<h1><span>' + esc(l1) + '</span><span><mark>' + esc(l2) + '</mark></span></h1>' +
         '<p class="hlp-title">' + esc(d.title) + '</p>' +
@@ -96,6 +99,12 @@
   .hlp-hero{position:relative;padding:30px 20px 26px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,var(--c1) 0%,var(--c2) 75%);overflow:hidden}
   .hlp-bg{position:absolute;right:-30px;bottom:-30px;width:190px;height:190px;color:#fff;opacity:.13}
   .hlp-hero::before{content:"";position:absolute;left:-40px;top:-60px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,255,255,.08)}
+  .hlp-ph{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--c2)}
+  .hlp-ph img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+  .hlp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,var(--c2) 100%)}
+  .hlp-ph figcaption{position:absolute;left:10px;top:8px;z-index:1;font-size:10px;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:0 6px}
+  .hlp-hasph{background:var(--c2);padding-top:6px}
+  .hlp-hasph::before{display:none}
   .hlp-co{position:relative;margin:0 0 10px;font-size:11.5px;font-weight:700;opacity:.92;letter-spacing:.03em}
   .hlp-hero h1{position:relative;margin:0 0 12px;font-size:27px;line-height:1.38;font-weight:900;letter-spacing:.01em}
   .hlp-hero h1 span{display:block}
