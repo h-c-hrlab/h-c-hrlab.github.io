@@ -67,14 +67,17 @@
     const lines = (d.desc || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
     const flow = lines.filter(s => /^\d{1,2}[:：]\d{2}/.test(s));
     const text = lines.filter(s => !/^\d{1,2}[:：]\d{2}/.test(s));
-    const stats = [['給与', d.min ? (d.unit || '') + ' ' + yen(d.min) + '円〜' : ''], ['勤務時間', d.hours], ['休日', d.holidays]].filter(s => s[1]);
-    const rows = [['職種', d.title + (d.trade ? '（' + d.trade + '）' : '')], ['雇用形態', d.employment], ['給与', d.min ? (d.unit || '') + ' ' + yen(d.min) + (d.max && +d.max !== +d.min ? '〜' + yen(d.max) : '') + '円' : ''], ['勤務地', place], ['勤務時間', d.hours], ['休日', d.holidays], ['資格', d.quals], ['待遇・特長', (d.flags || []).join('、')]].filter(r => r[1]);
+    const man = n => (n >= 10000 && n % 1000 === 0) ? (n / 10000).toLocaleString('ja-JP') + '万' : yen(n);
+    const payShort = d.min ? (d.unit || '') + man(+d.min) + '円〜' : '';
+    const stats = [['給与', payShort], d.annual ? ['年間休日', d.annual + '日'] : ['休日', d.holidays], ['勤務時間', d.hours]].filter(s => s[1]);
+    const badges = [payShort, d.annual ? '年間休日' + d.annual + '日' : ''].filter(Boolean);
+    const rows = [['職種', d.title + (d.trade ? '（' + d.trade + '）' : '')], ['雇用形態', d.employment], ['給与', d.min ? (d.unit || '') + ' ' + yen(d.min) + (d.max && +d.max !== +d.min ? '〜' + yen(d.max) : '') + '円' : ''], ['勤務地', place], ['勤務時間', d.hours], ['休日', d.holidays], ['年間休日', d.annual ? d.annual + '日' : ''], ['資格', d.quals], ['待遇・特長', (d.flags || []).join('、')]].filter(r => r[1]);
     const apply = d.apply ? (/^https?:/.test(d.apply) ? '採用ページから応募' : '電話で応募 ' + esc(d.apply)) : 'この求人に応募する';
     el.className = 'hlp';
     el.style.cssText = '--c1:' + c1 + ';--c2:' + c2 + ';--soft:' + soft;
     el.innerHTML =
       '<div class="hlp-bar"><span>' + esc(d.company) + '</span><em>採用情報</em></div>' +
-      (PHOTO[d.trade] ? '<figure class="hlp-ph"><img src="' + PHOTO[d.trade] + '" alt="" loading="lazy"><figcaption>※画像はイメージです</figcaption></figure>' : '') +
+      (PHOTO[d.trade] ? '<figure class="hlp-ph"><img src="' + PHOTO[d.trade] + '" alt="" loading="lazy"><figcaption>※画像はイメージです</figcaption>' + (badges.length ? '<div class="hlp-bd">' + badges.map(b => '<span>' + esc(b) + '</span>').join('') + '</div>' : '') + '</figure>' : '') +
       '<section class="hlp-hero' + (PHOTO[d.trade] ? ' hlp-hasph' : '') + '">' + (PHOTO[d.trade] ? '' : svg(icon, 'hlp-bg')) +
         '<p class="hlp-co">' + esc(d.company) + ' ｜ ' + esc(d.employment) + '募集</p>' +
         '<h1><span>' + esc(l1) + '</span><span><mark>' + esc(l2) + '</mark></span></h1>' +
@@ -103,6 +106,8 @@
   .hlp-ph img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
   .hlp-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,var(--c2) 100%)}
   .hlp-ph figcaption{position:absolute;left:10px;top:8px;z-index:1;font-size:10px;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:0 6px}
+  .hlp-bd{position:absolute;left:10px;bottom:12px;z-index:1;display:flex;gap:6px;flex-wrap:wrap}
+  .hlp-bd span{background:#FFE24A;color:#1C2430;font-weight:900;font-size:13px;border-radius:6px;padding:3px 9px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
   .hlp-hasph{background:var(--c2);padding-top:6px}
   .hlp-hasph::before{display:none}
   .hlp-co{position:relative;margin:0 0 10px;font-size:11.5px;font-weight:700;opacity:.92;letter-spacing:.03em}
