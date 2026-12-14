@@ -98,6 +98,17 @@
   .how-l li::before{counter-increment:h;content:"STEP " counter(h);display:block;color:var(--blue);font-weight:900;font-size:12px;letter-spacing:.08em}
   .how-l b{display:block;font-size:16px;margin:2px 0 4px}
   .how-l span{font-size:13.5px;color:var(--ink-2)}
+  .price{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin:0 0 22px}
+  .price h3{font-size:17px;margin:22px 0 8px}
+  .pz{text-align:center;margin:0 0 6px}
+  .ptbl{overflow-x:auto}
+  .ptbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  .ptbl th,.ptbl td{border:1px solid var(--line);padding:8px 10px;text-align:center;vertical-align:middle}
+  .ptbl tr:first-child th{background:var(--bg)}
+  .ptbl th:first-child,.ptbl td:first-child{text-align:left}
+  .ptbl b{font-size:18px;display:block}
+  .ptbl small{display:block;color:var(--ink-3);font-size:12px}
+  .ptbl .rec{background:#FFF8D6}
   .rid{background:var(--bg);border-radius:10px;padding:10px 14px}
   #hear{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
   #hear textarea,#hear select{width:100%;margin-top:4px}
@@ -143,7 +154,7 @@
       <p class="eyebrow">求人を出している会社さまへ</p>
       <h1>その求人、<br><span class="mk">文字だけ</span>で<br>終わっていませんか？</h1>
       <p class="lead">いつもの求人の内容を入れるだけで、<b>写真入りの採用ページ（LP）の見本</b>がその場でできあがります。HR Compass への掲載は<b>0円</b>。</p>
-      <ul class="ticks"><li>掲載は無料</li><li>見本はその場で、何度でも</li><li>本格的な採用ページは無料でご相談</li></ul>
+      <ul class="ticks"><li>掲載は無料</li><li>見本はその場で、何度でも</li><li>本格的な採用ページは月額4,980円〜（税込5,478円〜）　<a href="#price">料金を見る</a></li></ul>
       <div class="actions"><a class="btn y" href="#f" data-cta="hero">見本をつくってみる（無料）</a><a class="btn w" href="#gal">ほかの会社の見本を見る</a></div>
     </div>
     <div class="lphero-v"><div class="phone"><span class="wm">見本</span><div class="scr" style="max-height:600px;overflow:hidden"><div id="heroLp"></div></div></div><p class="note" id="heroCap" style="text-align:center"></p></div>
@@ -163,6 +174,50 @@
     <ol class="how-l"><li><b>求人の内容を入れる</b><span>仕事・給与・勤務地・仕事の内容など。いま出している求人票の内容で大丈夫です。</span></li><li><b>見本を見比べる</b><span>文字だけの掲載と、採用ページの見本がその場で並びます。この時点では何も送られません。</span></li><li><b>申し込む</b><span>無料の掲載だけでも、採用ページの無料相談つきでも選べます。</span></li></ol>
   </section>
 
+
+  <section class="price" id="price">
+    <h2 class="sh">料金</h2>
+    <p class="pz">HR Compass への<b>求人の掲載</b>と、<b>採用ページの見本づくり</b>は<b>0円</b>です。採用ページを本番で公開するときは、次のプランからお選びいただけます。</p>
+    <h3>月額プラン（制作・公開・修正・応募の受け付けこみ）</h3>
+    <div class="ptbl"><table>
+      <tr><th></th><th>ライト</th><th class="rec">スタンダード</th><th>プレミアム</th></tr>
+      <tr><th>月額</th><td><b>4,980円</b><small>税込5,478円</small></td><td class="rec"><b>9,800円</b><small>税込10,780円</small></td><td><b>19,800円</b><small>税込21,780円</small></td></tr>
+      <tr><th>初期費用</th><td>0円</td><td class="rec">0円</td><td>0円</td></tr>
+      <tr><th>ページ数</th><td>1</td><td class="rec">1</td><td>3まで</td></tr>
+      <tr><th>写真</th><td>1枚</td><td class="rec">5枚まで</td><td>15枚まで</td></tr>
+      <tr><th>修正（月あたり）</th><td>1回</td><td class="rec">3回</td><td>10回</td></tr>
+      <tr><th>原稿</th><td>求人票から作成</td><td class="rec">作成＋校正</td><td>ヒアリングから作成</td></tr>
+      <tr><th>アクセスの報告</th><td>—</td><td class="rec">毎月</td><td>毎月＋改善の提案</td></tr>
+    </table></div>
+    <p class="note">最低契約期間は6か月、以降は1か月ごとの自動更新です。解約後は採用ページの公開を終え、文字の求人（無料掲載）に戻ります。</p>
+    <h3>スポットプラン（1回払い）</h3>
+    <div class="ptbl"><table>
+      <tr><th></th><th>ライト</th><th>スタンダード</th><th>プレミアム</th></tr>
+      <tr><th>制作費</th><td><b>12,000円</b><small>税込13,200円</small></td><td><b>39,800円</b><small>税込43,780円</small></td><td><b>198,000円</b><small>税込217,800円</small></td></tr>
+      <tr><th>ページ数</th><td>1</td><td>1</td><td>3まで</td></tr>
+      <tr><th>写真</th><td>1枚</td><td>5枚まで</td><td>15枚まで</td></tr>
+      <tr><th>原稿</th><td>求人票から作成</td><td>作成＋校正</td><td>ヒアリング・競合調査から作成</td></tr>
+      <tr><th>納期の目安</th><td>3営業日</td><td>7営業日</td><td>3〜4週間</td></tr>
+      <tr><th>公開期間</th><td>1年</td><td>1年</td><td>1年</td></tr>
+    </table></div>
+    <p class="note">スポットプランの修正は、1回ごとに3,000円（税込3,300円）です。</p>
+    <h3>オプション</h3>
+    <div class="ptbl"><table>
+      <tr><th>内容</th><th>料金（税別／税込）</th></tr>
+      <tr><td>修正 1回（月額は月の回数を超えた分）</td><td>3,000円／3,300円</td></tr>
+      <tr><td>写真の追加 1枚</td><td>1,000円／1,100円</td></tr>
+      <tr><td>ページの追加 1職種</td><td>プランの制作費の50%</td></tr>
+      <tr><td>公開の延長 1年（スポット）</td><td>5,000円／5,500円</td></tr>
+      <tr><td>Google の求人検索に対応した形で作成</td><td>5,000円／5,500円<small>月額スタンダード以上は0円</small></td></tr>
+      <tr><td>貴社HPへの設置：採用ボタン・リンク</td><td>0円</td></tr>
+      <tr><td>貴社HPへの設置：ページ内への埋め込み</td><td>5,000円／5,500円</td></tr>
+      <tr><td>貴社HPへの設置：求人情報の記載</td><td>10,000円／11,000円</td></tr>
+      <tr><td>独自ドメインでの公開（ドメイン代は貴社負担）</td><td>5,000円／5,500円</td></tr>
+      <tr><td>現地での撮影</td><td>お見積もり</td></tr>
+    </table></div>
+    <p class="note">金額は税別で、税込も並べて書いています。お支払いはクレジットカードです。Google の求人検索に載るかどうかと表示の順番は Google が決めるため、掲載はお約束できません。ご契約は、無料のご相談で内容をご確認いただいてからです。</p>
+    <p style="text-align:center"><a class="btn y" href="#f" data-cta="price">まずは無料で見本をつくる</a></p>
+  </section>
 
   <section class="gal" id="gal" aria-label="ほかの会社の見本">
     <div class="gal-h"><div><h2>入力した内容は、これだけ。</h2><small>※架空の会社でつくった見本です</small></div><div class="gal-nav"><button type="button" id="gp" aria-label="前へ">‹</button> <button type="button" id="gn" aria-label="次へ">›</button></div></div>
@@ -238,7 +293,7 @@
   </section>
   <section class="faqs">
     <h2 class="sh">よくある質問</h2>
-    <details><summary>本当に無料ですか？</summary><p>HR Compass への掲載と、採用ページの見本づくりは無料です。本格的な採用ページの制作は、ご相談のうえで内容と費用をご案内します。相談だけでも費用はかかりません。</p></details>
+    <details><summary>本当に無料ですか？</summary><p>HR Compass への掲載と、採用ページの見本づくりは無料です。採用ページを本番で公開するときは、<a href="#price">料金</a>のプランからお選びいただけます。ご相談だけなら費用はかかりません。</p></details>
     <details><summary>見本を作ると、そのまま公開されますか？</summary><p>公開されません。見本はお使いの画面の中で作るだけで、「申し込む」を押すまで何も送られません。</p></details>
     <details><summary>写真がなくても大丈夫ですか？</summary><p>大丈夫です。見本では職種に合わせたイメージ写真を使います。本格的な採用ページでは、会社さまの写真を使うこともできます。</p></details>
     <details><summary>どんな職種でも使えますか？</summary><p>建設・介護・運送・飲食・事務など、15の職種に合わせた見本ができます。</p></details>
@@ -298,7 +353,7 @@
   const vs = SAMPLES[0];
   $('#vsPlain').replaceChildren(el('div', { class: 'co' }, vs.company), el('div', { class: 't' }, vs.title), el('div', {}, el('span', { class: 'p' }, vs.unit + ' ' + yen(vs.min) + '〜' + yen(vs.max) + '円'), '　' + vs.pref + ' ' + vs.city), el('div', { class: 'note' }, vs.employment + '／' + vs.trade));
   HRLP.render(vs, $('#vsLp'));
-  document.querySelector('[data-cta=hero]').addEventListener('click', e => { e.preventDefault(); f.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => f.company.focus({ preventScroll: true }), 500); });
+  document.querySelectorAll('[data-cta=hero],[data-cta=price]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); f.scrollIntoView({ behavior: 'smooth' }); setTimeout(() => f.company.focus({ preventScroll: true }), 500); }));
   const tr = $('#track');
   SAMPLES.forEach(sm => {
     const lp = document.createElement('div'); HRLP.render(sm, lp);
