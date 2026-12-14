@@ -42,7 +42,8 @@
     '道具の支給・貸与': ['道具は会社が用意', '仕事の道具を支給・貸与します。']
   };
   // 職種ごとのバナー写真（Canva で作ったイメージ。ある職種だけ）
-  const PHOTO = { '建設・土木・設備': 'img/lp/kensetsu.webp' };
+  const SLUG = { '建設・土木・設備': 'kensetsu', '介護・福祉': 'kaigo', '医療・看護': 'iryo', '保育・教育': 'kyoiku', '運送・ドライバー': 'driver', '倉庫・軽作業': 'butsuryu', '製造・工場': 'seizo', '飲食': 'inshoku', '販売・接客': 'hanbai', 'IT・エンジニア': 'it', '営業': 'eigyo', '事務': 'jimu', '清掃・警備': 'seiso', '美容・理容': 'biyo', 'その他': 'other' };
+  const PHOTO = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [k, 'img/lp/' + v + '.webp']));
   const yen = n => Number(n).toLocaleString('ja-JP');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const svg = (k, cls) => '<svg class="' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">' + (ICON[k] || ICON.star) + '</svg>';
