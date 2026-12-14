@@ -138,7 +138,6 @@
           <span class="err">給与の下限を入れてください</span></div>
         <div><label class="f">勤務時間<input type="text" name="hours" placeholder="例：8:00〜17:00（休憩60分）"></label></div>
         <div><label class="f">休日<input type="text" name="holidays" placeholder="例：土日祝、年末年始"></label></div>
-        <div><label class="f">年間休日（日）<input type="number" name="annual" inputmode="numeric" placeholder="例：120"></label></div>
         <div class="full" data-k="desc"><label class="f">仕事の内容・1日の流れ・職場のようす<b>必須</b><textarea name="desc" placeholder="どんな仕事を、どこで、誰と行うか。1日の流れ、未経験の人への教え方など。"></textarea></label><span class="err">仕事の内容を入れてください</span></div>
         <div class="full"><span class="f" style="font-size:13px;font-weight:700;color:var(--ink-2)">特長（あてはまるもの）</span><div class="chips" id="flags"></div></div>
         <div><label class="f">必要な資格・あると良い資格<input type="text" name="quals" placeholder="例：普通自動車免許"></label></div>
@@ -203,7 +202,7 @@
     return !first;
   }
 
-  const data = () => ({ company: v('company'), title: v('title'), trade: v('trade'), employment: v('employment'), pref: v('pref'), city: v('city'), unit: v('unit'), min: v('min'), max: v('max'), hours: v('hours'), holidays: v('holidays'), annual: v('annual'), desc: v('desc'), flags: flags(), quals: v('quals'), apply: v('apply') });
+  const data = () => ({ company: v('company'), title: v('title'), trade: v('trade'), employment: v('employment'), pref: v('pref'), city: v('city'), unit: v('unit'), min: v('min'), max: v('max'), hours: v('hours'), holidays: v('holidays'), desc: v('desc'), flags: flags(), quals: v('quals'), apply: v('apply') });
   function render(){
     const d = data(), place = d.pref + (d.city ? ' ' + d.city : '');
     $('#plain').replaceChildren(el('div', { class: 'co' }, d.company), el('div', { class: 't' }, d.title), el('div', {}, el('span', { class: 'p' }, pay()), '　' + place), el('div', { class: 'note' }, d.employment + '／' + d.trade));
@@ -211,9 +210,9 @@
   }
   // 見本のカルーセル（架空の会社）
   const SAMPLES = [
-    { company: '大和舗道株式会社', title: '道路工事の施工管理（未経験から）', trade: '建設・土木・設備', employment: '正社員', pref: '大阪府', city: '堺市', unit: '月給', min: 260000, max: 380000, hours: '8:00〜17:00', holidays: '日曜・祝日、隔週土曜', annual: 105, flags: ['未経験OK', '資格取得の支援', '社会保険'], desc: '道路の舗装や補修の現場で、写真の記録・材料の手配・職人さんとの段取りを担当します。\n8:00 朝礼・その日の段取りの確認\n10:00 現場の写真を撮って記録\n15:00 翌日の材料を手配\n17:00 片付けをして終わり' },
+    { company: '大和舗道株式会社', title: '道路工事の施工管理（未経験から）', trade: '建設・土木・設備', employment: '正社員', pref: '大阪府', city: '堺市', unit: '月給', min: 260000, max: 380000, hours: '8:00〜17:00', holidays: '日曜・祝日、隔週土曜', flags: ['未経験OK', '資格取得の支援', '社会保険'], desc: '道路の舗装や補修の現場で、写真の記録・材料の手配・職人さんとの段取りを担当します。\n8:00 朝礼・その日の段取りの確認\n10:00 現場の写真を撮って記録\n15:00 翌日の材料を手配\n17:00 片付けをして終わり' },
     { company: 'ひだまり介護サービス', title: '訪問介護スタッフ', trade: '介護・福祉', employment: 'アルバイト・パート', pref: '福岡県', city: '北九州市', unit: '時給', min: 1300, max: 1600, hours: '9:00〜13:00の間で週2日から', holidays: 'シフト制', flags: ['週1日から', '直行直帰', '交通費支給'], desc: 'ご自宅に伺い、食事や掃除などの生活のお手伝いをします。1件はおよそ1時間です。' },
-    { company: 'みなと配送株式会社', title: '2tトラックのルート配送', trade: '運送・ドライバー', employment: '正社員', pref: '愛知県', city: '名古屋市港区', unit: '月給', min: 300000, max: 420000, hours: '7:00〜16:00', holidays: '土日祝', annual: 120, flags: ['土日休み', '社会保険', '交通費支給'], desc: '決まったスーパー8店舗に、食品を配送します。積み込みは台車を使います。' },
+    { company: 'みなと配送株式会社', title: '2tトラックのルート配送', trade: '運送・ドライバー', employment: '正社員', pref: '愛知県', city: '名古屋市港区', unit: '月給', min: 300000, max: 420000, hours: '7:00〜16:00', holidays: '土日祝', flags: ['土日休み', '社会保険', '交通費支給'], desc: '決まったスーパー8店舗に、食品を配送します。積み込みは台車を使います。' },
     { company: 'こもれび保育園', title: '保育士（正社員）', trade: '保育・教育', employment: '正社員', pref: '東京都', city: '世田谷区', unit: '月給', min: 245000, max: 290000, hours: '7:30〜18:30の間で8時間', holidays: '日曜・祝日、年末年始', flags: ['社会保険', '交通費支給'], desc: '定員40名の園で、1歳児クラスの担任をお任せします。' },
     { company: '株式会社ナカニシ精工', title: 'NC旋盤のオペレーター', trade: '製造・工場', employment: '正社員', pref: '兵庫県', city: '尼崎市', unit: '月給', min: 240000, max: 320000, hours: '8:30〜17:30', holidays: '土日', flags: ['未経験OK', '土日休み', '資格取得の支援'], desc: '自動車部品の加工機械に材料をセットし、できあがりの寸法を測って確かめます。' },
     { company: '麺処 つばき', title: 'ラーメン店のキッチン', trade: '飲食', employment: 'アルバイト・パート', pref: '北海道', city: '札幌市中央区', unit: '時給', min: 1150, max: 1300, hours: '11:00〜15:00、17:00〜22:00', holidays: 'シフト制', flags: ['未経験OK', '日払い・週払い'], desc: '麺のゆで上げと盛り付けを担当します。スープは店長がつくります。' },
@@ -241,7 +240,7 @@
     const lines = ['【HR Compass 掲載申し込み】' + (kind === 'lp' ? '掲載＋LP の無料相談' : '文字の掲載（無料）'),
       kind === 'lp' ? '相談しやすい日時：' + ($('#when').value.trim() || '（記入なし）') : null,
       '電話：' + (v('phone') || '（記入なし）'), '仕事：' + v('title'), '職種：' + v('trade'), '雇用形態：' + v('employment'), '勤務地：' + v('pref') + ' ' + v('city'),
-      '給与：' + pay(), '勤務時間：' + v('hours'), '休日：' + v('holidays'), '年間休日：' + (v('annual') ? v('annual') + '日' : ''), '特長：' + flags().join('・'), '資格：' + v('quals'), '応募の受け付け：' + v('apply'), '仕事の内容：', v('desc')].filter(x => x != null);
+      '給与：' + pay(), '勤務時間：' + v('hours'), '休日：' + v('holidays'), '特長：' + flags().join('・'), '資格：' + v('quals'), '応募の受け付け：' + v('apply'), '仕事の内容：', v('desc')].filter(x => x != null);
     const body = new URLSearchParams();
     body.append(FORM.type, 'その他'); body.append(FORM.name, v('name')); body.append(FORM.company, v('company')); body.append(FORM.email, v('email')); body.append(FORM.message, lines.join('\n'));
     const btns = [$('#send-plain'), $('#send-lp')]; btns.forEach(b => b.disabled = true); $('#msg').textContent = '送っています…';

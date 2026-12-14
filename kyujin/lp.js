@@ -58,6 +58,26 @@
     return [area + 'で、', d.title + 'として働く。'];
   }
 
+  // 今ある入力だけから、魅力を言い換える（計算は入力の数字だけ。足りない情報は足さない）
+  // 返す形：[枠の見出し, 枠の中身, 写真の札]
+  function appeal(d, man) {
+    const out = [], h = d.holidays || '', hrs = d.hours || '', txt = (d.desc || '') + ' ' + (d.title || '');
+    const min = +d.min || 0, max = +d.max || 0;
+    if (d.unit === '月給' && min) out.push(['月給×12か月', '約' + man(min * 12) + '円〜', '月給×12で約' + man(min * 12) + '円〜']);
+    if (max > min && min) out.push(['給与の幅', '最大 ' + (d.unit || '') + man(max) + '円', '最大' + man(max) + '円']);
+    if (/土日祝/.test(h)) out.push(['休日', '土日祝はお休み', '土日祝休み']);
+    else if (/土日/.test(h)) out.push(['休日', '土日はお休み', '土日休み']);
+    else if (/日曜/.test(h) && /祝/.test(h)) out.push(['休日', '日曜・祝日はお休み', '日祝休み']);
+    else if (/日曜/.test(h)) out.push(['休日', '日曜はお休み', '日曜休み']);
+    if (/年末年始|夏季|GW|ゴールデン/.test(h)) out.push(['長いお休み', h.match(/年末年始|夏季|GW|ゴールデンウィーク/g).join('・'), '長期休みあり']);
+    const end = hrs.match(/[〜~\-]\s*(\d{1,2})[:：](\d{2})/);
+    if (end && +end[1] <= 18 && +end[1] >= 12) out.push(['終わる時間', end[1] + '時' + (end[2] !== '00' ? end[2] + '分' : '') + 'に終わる', end[1] + '時' + (end[2] !== '00' ? end[2] + '分' : '') + 'あがり']);
+    if (/先輩|教え|研修|同行/.test(txt)) out.push(['はじめての人へ', '先輩について覚えられる', '先輩が教えます']);
+    if (d.unit === '時給' && min) out.push(['1日4時間なら', yen(min * 4) + '円', '']);
+    if (!out.length && hrs) out.push(['勤務時間', hrs, '']);
+    return out;
+  }
+
   function render(d, el) {
     const [c1, c2, soft, icon] = THEME[d.trade] || THEME['その他'];
     const pay = d.min ? (d.unit || '') + ' <b>' + yen(d.min) + '</b>' + (d.max && +d.max !== +d.min ? '〜<b>' + yen(d.max) + '</b>' : '') + '円' : '';
@@ -69,9 +89,13 @@
     const text = lines.filter(s => !/^\d{1,2}[:：]\d{2}/.test(s));
     const man = n => (n >= 10000 && n % 1000 === 0) ? (n / 10000).toLocaleString('ja-JP') + '万' : yen(n);
     const payShort = d.min ? (d.unit || '') + man(+d.min) + '円〜' : '';
-    const stats = [['給与', payShort], d.annual ? ['年間休日', d.annual + '日'] : ['休日', d.holidays], ['勤務時間', d.hours]].filter(s => s[1]);
-    const badges = [payShort, d.annual ? '年間休日' + d.annual + '日' : ''].filter(Boolean);
-    const rows = [['職種', d.title + (d.trade ? '（' + d.trade + '）' : '')], ['雇用形態', d.employment], ['給与', d.min ? (d.unit || '') + ' ' + yen(d.min) + (d.max && +d.max !== +d.min ? '〜' + yen(d.max) : '') + '円' : ''], ['勤務地', place], ['勤務時間', d.hours], ['休日', d.holidays], ['年間休日', d.annual ? d.annual + '日' : ''], ['資格', d.quals], ['待遇・特長', (d.flags || []).join('、')]].filter(r => r[1]);
+    const ap = appeal(d, man);
+    const isPay = a => /月給×|給与の幅|1日4時間/.test(a[0]);
+    const life = ap.filter(a => !isPay(a)), money = ap.filter(isPay);
+    const pick = life.slice(0, 2).concat(money).slice(0, 2);
+    const stats = [['給与', payShort]].concat(pick.map(a => [a[0], a[1]])).filter(s => s[1]);
+    const badges = [payShort].concat((life[0] || money[0] || [])[2] || []).filter(Boolean);
+    const rows = [['職種', d.title + (d.trade ? '（' + d.trade + '）' : '')], ['雇用形態', d.employment], ['給与', d.min ? (d.unit || '') + ' ' + yen(d.min) + (d.max && +d.max !== +d.min ? '〜' + yen(d.max) : '') + '円' : ''], ['勤務地', place], ['勤務時間', d.hours], ['休日', d.holidays], ['資格', d.quals], ['待遇・特長', (d.flags || []).join('、')]].filter(r => r[1]);
     const apply = d.apply ? (/^https?:/.test(d.apply) ? '採用ページから応募' : '電話で応募 ' + esc(d.apply)) : 'この求人に応募する';
     el.className = 'hlp';
     el.style.cssText = '--c1:' + c1 + ';--c2:' + c2 + ';--soft:' + soft;
