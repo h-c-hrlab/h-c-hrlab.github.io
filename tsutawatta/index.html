@@ -120,8 +120,10 @@ function draw() {
   if (G.ways.includes('tap')) SONGS.forEach(t => all.push(['tap', t]));
   if (G.ways.includes('form')) FORMS.forEach(t => all.push(['form', t]));
   if (G.ways.includes('five')) WORDS.forEach(w => all.push(['five', w[0]]));
-  // 方法がかたよらないように、方法を先に選ぶ
-  const ways = G.ways.filter(w => G.ways.length === 1 || !G.now || w !== G.now[0]), way = ways[Math.floor(Math.random() * ways.length)];
+  // 方法がかたよらないように、出た回数の少ない方法から選ぶ（直前と同じ方法は続けない）
+  G.cnt = G.cnt || {}; const cnt = w => G.cnt[w] || 0;
+  let ways = G.ways.filter(w => G.ways.length === 1 || !G.now || w !== G.now[0]); const least = Math.min(...ways.map(cnt));
+  ways = ways.filter(w => cnt(w) === least); const way = ways[Math.floor(Math.random() * ways.length)]; G.cnt[way] = cnt(way) + 1;
   let c = all.filter(a => a[0] === way && !mem.used.includes(a[1]));
   if (!c.length) { mem.used = mem.used.filter(u => !all.some(a => a[0] === way && a[1] === u)); c = all.filter(a => a[0] === way && !(G.now && a[1] === G.now[1])); }
   G.now = c[Math.floor(Math.random() * c.length)]; mem.used.push(G.now[1]);
@@ -226,7 +228,7 @@ const A = {
   less: () => { mem.count--; render(); }, more: () => { mem.count++; render(); }, start,
   resume: () => { const s = G.back || 'pass'; go(s); },
   open: () => { sel = null; go(duo() ? (G.guess === null ? 'guess' : 'topic') : 'topic'); },
-  swap: () => { G.swap = false; draw(); render(); }, guess: () => { sel = null; go('guess'); },
+  swap: () => { G.swap = false; G.cnt[G.now[0]]--; draw(); render(); }, guess: () => { sel = null; go('guess'); },
   guessed: () => { G.guess = sel; if (duo()) go('topic'); else send(); }, send,
   replay: () => { stopPlay(); const p = $('#pad'); taps.forEach(t => timers.push(setTimeout(() => p.hit(p.clientWidth / 2, p.clientHeight / 2), t - taps[0]))); },
   retap: () => { stopPlay(); taps = []; render(); },
