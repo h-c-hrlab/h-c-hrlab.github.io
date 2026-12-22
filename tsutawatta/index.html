@@ -57,7 +57,7 @@ p{font-size:16px;text-wrap:pretty}
 .names input::placeholder{color:#6B7688}
 .step{display:flex;justify-content:center;align-items:center;gap:22px}.step output{font-size:44px;font-weight:900;min-width:104px;line-height:1.1;font-variant-numeric:tabular-nums}
 .step button{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--cream);font-size:28px;font-weight:900;box-shadow:var(--sh)}.step button:disabled{opacity:.3}
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ways button{min-height:52px;border:3px solid var(--navy);border-radius:8px;font-size:15px;font-weight:900;padding:4px}.ways button[aria-pressed=true]{background:var(--yel)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modes button{background:#FFFCF5;box-shadow:var(--sh);border-radius:8px;padding:14px 8px;display:grid;justify-items:center;gap:2px;transition:transform .08s}.modes button:active{transform:translateY(2px)}.modes svg{width:50px;height:50px;margin-bottom:4px}.modes b{font-size:21px;font-weight:900;line-height:1.3}.modes small{font-size:13px;line-height:1.45}
 .lab{font-size:15px;margin-bottom:8px;text-align:left}
 .pad{flex:1;min-height:300px;width:100%;border-radius:18px;background:var(--red);color:#fff;font-size:30px;font-weight:900;box-shadow:var(--sh);position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .pad i{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--yel);pointer-events:none;animation:rip .5s ease-out forwards}
@@ -101,6 +101,13 @@ const FORMS = '雪だるま,おでん,信号機,ロケット,アイスクリー�
 const WORDS = [['エスカレーター',['えすかれーたー']],['満員電車',['まんいん','でんしゃ']],['二度寝',['にど','ね']],['花火',['はなび','はな','ひ']],['歯医者',['はいしゃ','いしゃ','は']],['回転寿司',['かいてん','すし','ずし']],['筋肉痛',['きんにく','つう']],['夏休み',['なつ','やすみ']],['コンビニ',['こんびに']],['宝くじ',['たから','くじ']],['お化け屋敷',['おばけ','ばけ','やしき']],['温泉',['おんせん']],['運動会',['うんどう','うんどうかい']],['失恋',['しつれん']],['消しゴム',['けし','ごむ']],['新幹線',['しんかんせん']],['お年玉',['としだま','おとしだま']],['サウナ',['さうな']],['寝坊',['ねぼう','ね']],['迷子',['まいご']],['冷蔵庫',['れいぞうこ']],['結婚式',['けっこん','けっこんしき']],['忍者',['にんじゃ']],['宇宙人',['うちゅう','うちゅうじん','ひと']],['傘',['かさ']],['くしゃみ',['くしゃみ']],['ダイエット',['だいえっと']],['遅刻',['ちこく']],['ジェットコースター',['じぇっと','こーすたー']],['初詣',['はつもうで','もうで','はつ']],['サンタクロース',['さんた','くろーす']],['美容院',['びよう','びよういん']],['一人暮らし',['ひとり','くらし','ぐらし']],['行列',['ぎょうれつ','れつ']],['停電',['ていでん']],['自転車',['じてんしゃ']]];
 const WAY = {tap:'トントン', form:'かたち3つ', five:'5文字'};
 const TIP = {tap:'リズムだけで、曲を伝える', form:'丸・三角・四角を3つまで置いて伝える', five:'ひらがな5文字以内で伝える'};
+const MODE = {
+  tap:{n:'音', t:'叩くリズムで曲を伝える', w:['tap'], i:'<circle r="13" fill="#DF4320"/><circle r="26" fill="none" stroke="#DF4320" stroke-width="6"/><circle r="41" fill="none" stroke="#DF4320" stroke-width="5" opacity=".5"/>'},
+  form:{n:'かたち', t:'丸・三角・四角で伝える', w:['form'], i:'<circle cx="-22" cy="-18" r="22" fill="#1F3B63"/><path d="M22-42 46 2H-2Z" fill="#DF4320"/><rect x="-18" y="6" width="38" height="38" fill="#F6C93F"/>'},
+  five:{n:'ことば', t:'ひらがな5文字で伝える', w:['five'], i:'<path d="M-42-36H42V22H-8L-26 42V22H-42Z" fill="#F6C93F"/><text y="10" text-anchor="middle" font-size="44" font-weight="900" fill="#1F3B63">あ</text>'},
+  mix:{n:'まぜる', t:'3つが入れかわりで出る', w:['tap','form','five'], i:'<circle cx="-20" cy="-16" r="22" fill="#DF4320"/><circle cx="20" cy="-16" r="22" fill="#F6C93F"/><circle cy="20" r="22" fill="#1F3B63"/>'}
+};
+const modeOf = w => Object.keys(MODE).find(k => MODE[k].w.join() === w.join()) || 'mix';
 const KEY = 'tsutawatta_v1', $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const ev = (n, p) => { try { gtag('event', n, p || {}); } catch (e) {} };
@@ -131,7 +138,7 @@ function draw() {
 function start() {
   const names = []; for (let i = 0; i < mem.count; i++) names.push((mem.names[i] || '').trim() || (i + 1) + '人目');
   G = mem.game = {players:names, ways:mem.ways.slice(), turn:0, now:null, swap:true, guess:null, guesses:names.map(() => 0), sent:names.map(() => 0), got:names.map(() => 0), last:null};
-  draw(); ev('tsu_start', {players:names.length}); go('pass');
+  draw(); ev('tsu_start', {players:names.length, mode:modeOf(mem.ways)}); go('pass');
 }
 function record(list) {
   const g = giver();
@@ -181,8 +188,8 @@ function fiveError(raw, topic) {
 const ART = '<img class="art" src="art.webp" width="1030" height="540" alt="">';
 const bar = () => `<div class="top"><span>${duo() ? `${esc(G.players[giver()])}さんの ${G.turn % 5 + 1}問目 / 5` : `${G.turn + 1} / ${total()}回`}</span><button data-a="quit">やめる</button></div>`;
 const V = {
-  home: () => `<main>${ART}<h1>伝わった<br>つもり</h1><p>「これなら伝わる」の自信は、<br>どこまで当たる？</p><div class="stack">${G && !G.over ? '<button class="btn" data-a="resume">つづきから</button><button class="btn sub" data-a="setup">新しくはじめる</button>' : '<button class="btn" data-a="setup">はじめる</button>'}<button class="btn sub" data-a="how">遊び方</button></div><p style="font-size:14px">スマホ1台・2〜8人・無料</p></main><footer><a href="privacy.html">プライバシー</a><a href="../contact.html">お問い合わせ</a><a href="../">HRlab</a></footer>`,
-  setup: () => `<div class="top"><button data-a="home">もどる</button></div><main><h2>何人で遊ぶ？</h2><div class="step"><button data-a="less" aria-label="1人減らす" ${mem.count <= 2 ? 'disabled' : ''}>−</button><output>${mem.count}人</output><button data-a="more" aria-label="1人増やす" ${mem.count >= 8 ? 'disabled' : ''}>＋</button></div><div><p class="lab">名前（書かなくても遊べます）</p><div class="names">${Array.from({length:mem.count}, (_, i) => `<input data-n="${i}" maxlength="8" autocomplete="off" aria-label="${i + 1}人目の名前" placeholder="${i + 1}人目" value="${esc(mem.names[i] || '')}">`).join('')}</div></div><div><p class="lab">伝え方（1つ以上）</p><div class="ways">${Object.keys(WAY).map(w => `<button data-w="${w}" aria-pressed="${mem.ways.includes(w)}">${WAY[w]}</button>`).join('')}</div></div><button class="btn" data-a="start">これで遊ぶ</button></main>`,
+  home: () => `<main>${ART}<h1>伝わった<br>つもり</h1><p>「これなら伝わる」の自信は、<br>どこまで当たる？</p>${G && !G.over ? '<button class="btn" data-a="resume">つづきから</button>' : ''}<div class="modes">${Object.keys(MODE).map(k => `<button data-m="${k}"><svg viewBox="-50 -50 100 100" aria-hidden="true">${MODE[k].i}</svg><b>${MODE[k].n}</b><small>${MODE[k].t}</small></button>`).join('')}</div><button class="btn sub" data-a="how">遊び方</button><p style="font-size:14px">スマホ1台・2〜8人・無料</p></main><footer><a href="privacy.html">プライバシー</a><a href="../contact.html">お問い合わせ</a><a href="../">HRlab</a></footer>`,
+  setup: () => `<div class="top"><button data-a="home">もどる</button></div><main><p><span class="chip">${MODE[modeOf(mem.ways)].n}</span><br>${MODE[modeOf(mem.ways)].t}</p><h2>何人で遊ぶ？</h2><div class="step"><button data-a="less" aria-label="1人減らす" ${mem.count <= 2 ? 'disabled' : ''}>−</button><output>${mem.count}人</output><button data-a="more" aria-label="1人増やす" ${mem.count >= 8 ? 'disabled' : ''}>＋</button></div><div><p class="lab">名前（書かなくても遊べます）</p><div class="names">${Array.from({length:mem.count}, (_, i) => `<input data-n="${i}" maxlength="8" autocomplete="off" aria-label="${i + 1}人目の名前" placeholder="${i + 1}人目" value="${esc(mem.names[i] || '')}">`).join('')}</div></div><button class="btn" data-a="start">これで遊ぶ</button></main>`,
   pass: () => `${bar()}<main>${ART}<h2>${esc(G.players[giver()])}さんに<br>渡してください</h2><p>ほかの人は、画面を見ないでね。</p><button class="btn" data-a="open">${esc(G.players[giver()])}です</button></main>`,
   topic: () => `${bar()}<main><p>${esc(G.players[giver()])}さんだけが見るお題</p><div class="paper"><span class="chip">${WAY[G.now[0]]}</span><p class="topic">${esc(G.now[1])}</p><p>${TIP[G.now[0]]}</p></div><div class="stack"><button class="btn" data-a="${duo() ? 'send' : 'guess'}">${duo() ? 'これで伝える' : '覚えた'}</button>${G.swap ? '<button class="btn sub" data-a="swap">お題を変える（1回だけ）</button>' : ''}</div></main>`,
   guess: () => `${bar()}<main><div><h2>${duo() ? '5問中いくつ伝わる？' : '何人に伝わる？'}</h2><p>こっそり予想してください</p></div>${ART}<div class="nums ${maxGuess() === 2 ? 'n3' : maxGuess() === 5 || maxGuess() === 4 ? 'n6' : ''}">${Array.from({length:maxGuess() + 1}, (_, i) => `<button class="num" data-g="${i}" aria-pressed="${sel === i}">${i}</button>`).join('')}</div><button class="btn" data-a="guessed" ${sel === null ? 'disabled' : ''}>${duo() ? 'これでいく' : 'これで伝える'}</button></main>`,
@@ -194,7 +201,7 @@ const V = {
   judge: () => `${bar()}<main><div class="paper"><p>正解は</p><p class="topic">${esc(G.now[1])}</p></div>${duo() ? '<p>伝わりましたか？</p><div class="whos"><button class="who" data-a="no">伝わらなかった</button><button class="who" data-a="yes">伝わった</button></div>' : `<p>当たった人を押してください</p><div class="whos">${others().map(i => `<button class="who" data-h="${i}" aria-pressed="${hits.includes(i)}">${esc(G.players[i])}</button>`).join('')}</div><button class="btn" data-a="judged">${hits.length ? hits.length + '人に伝わった' : 'だれにも伝わらなかった'}</button>`}</main>`,
   turn: () => { const l = G.last, d = l.guess - l.real; return `${bar()}<main><h2>${d > 0 ? '伝わったつもり！' : d < 0 ? '思ったより伝わった！' : '予想どおり！'}</h2><div class="vs"><div>予想<b>${l.guess}</b>人</div><span>→</span><div class="r">実際<b class="pop">${l.real}</b>人</div></div><p>${esc(G.players[giver()])}さんの今回の呪い度は <span class="chip">${signed(d)}</span></p><button class="btn" data-a="next">${G.turn + 1 >= total() ? '結果発表へ' : '次の人へ'}</button></main>`; },
   half: () => { const g = giver(), d = curse(g); return `${bar()}<main><h2>${d > 0 ? '伝わったつもり！' : d < 0 ? '思ったより伝わった！' : '予想どおり！'}</h2><div class="vs"><div>予想<b>${G.guesses[g]}</b>問</div><span>→</span><div class="r">実際<b class="pop">${G.sent[g]}</b>問</div></div><p>${esc(G.players[g])}さんの呪い度は <span class="chip">${signed(d)}</span></p><button class="btn" data-a="next">${G.turn + 1 >= total() ? '結果発表へ' : '交代する'}</button></main>`; },
-  final: () => { const r = ranking(), t = r.filter(i => curse(i) === curse(r[0])); return `<main><div><p>${curse(r[0]) > 0 ? '今日いちばん呪われていたのは' : '今日は、だれも呪われていませんでした'}</p>${curse(r[0]) > 0 ? `<h2>${t.map(i => esc(G.players[i]) + 'さん').join('と')}</h2>` : ''}</div><ol class="rank">${r.map(i => `<li><span class="n">${esc(G.players[i])}</span><span class="d">${signed(curse(i))}</span><small>${title(i)}<br>予想${G.guesses[i]}・実際${G.sent[i]}・当てた数${G.got[i]}</small></li>`).join('')}</ol><p style="font-size:14px">呪い度＝予想の合計−実際の合計。0に近いほど、自分が見えています。</p><label class="check"><input type="checkbox" id="wn" checked>画像に名前を入れる</label><div class="stack"><button class="btn" data-a="image">結果を画像にする</button><button class="btn sub" data-a="again">同じメンバーでもう1回</button><button class="btn sub" data-a="end">おわる</button></div></main>`; }
+  final: () => { const r = ranking(), t = r.filter(i => curse(i) === curse(r[0])); return `<main><div><p><span class="chip">${MODE[modeOf(G.ways)].n}</span></p><p>${curse(r[0]) > 0 ? '今日いちばん呪われていたのは' : '今日は、だれも呪われていませんでした'}</p>${curse(r[0]) > 0 ? `<h2>${t.map(i => esc(G.players[i]) + 'さん').join('と')}</h2>` : ''}</div><ol class="rank">${r.map(i => `<li><span class="n">${esc(G.players[i])}</span><span class="d">${signed(curse(i))}</span><small>${title(i)}<br>予想${G.guesses[i]}・実際${G.sent[i]}・当てた数${G.got[i]}</small></li>`).join('')}</ol><p style="font-size:14px">呪い度＝予想の合計−実際の合計。0に近いほど、自分が見えています。</p><label class="check"><input type="checkbox" id="wn" checked>画像に名前を入れる</label><div class="stack"><button class="btn" data-a="image">結果を画像にする</button><button class="btn sub" data-a="again">同じメンバーでもう1回</button><button class="btn sub" data-a="end">おわる</button></div></main>`; }
 };
 function path(k, f) { return k === 'c' ? `<circle r="42" fill="${f}"/>` : k === 't' ? `<path d="M0-44 46 38H-46Z" fill="${f}"/>` : `<rect x="-40" y="-40" width="80" height="80" fill="${f}"/>`; }
 function shapeSvg(s, i) { return `<g class="s${i === pick ? ' on' : ''}" data-i="${i}" transform="translate(${s.x} ${s.y}) rotate(${s.r}) scale(${s.z})">${path(s.k, ['#1F3B63','#DF4320','#F6C93F'][s.c])}<circle class="ring" r="60" fill="none" stroke="#1F3B63" stroke-width="2" stroke-dasharray="5 5"/></g>`; }
@@ -238,14 +245,14 @@ const A = {
   ans: () => go('answer'), judge: () => { hits = []; go('judge'); },
   yes: () => { record(others()); G.turn % 5 === 4 ? go('half') : next(); }, no: () => { record([]); G.turn % 5 === 4 ? go('half') : next(); },
   judged: () => { record(hits); go('turn'); }, next,
-  again: () => start(), end: () => { G = mem.game = null; go('home'); }, image: () => makeImage()
+  again: () => { mem.ways = G.ways.slice(); start(); }, end: () => { G = mem.game = null; go('home'); }, image: () => makeImage()
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
   if (d.a) A[d.a]();
   else if (d.g) { sel = +d.g; app.querySelectorAll('.num').forEach(n => n.setAttribute('aria-pressed', +n.dataset.g === sel)); $('[data-a=guessed]').disabled = false; }
   else if (d.h) { const i = +d.h; hits = hits.includes(i) ? hits.filter(x => x !== i) : hits.concat(i); render(); }
-  else if (d.w) { mem.ways = mem.ways.includes(d.w) ? (mem.ways.length > 1 ? mem.ways.filter(x => x !== d.w) : mem.ways) : Object.keys(WAY).filter(w => w === d.w || mem.ways.includes(w)); render(); }
+  else if (d.m) { mem.ways = MODE[d.m].w.slice(); A.setup(); }
   else if (d.s) { const c = [0, 1, 2].find(n => !shapes.some(s => s.c === n)); shapes.push({k:d.s, x:150, y:60 + shapes.length * 85, r:0, z:1, c}); pick = shapes.length - 1; render(); }
 });
 document.addEventListener('input', e => { if (e.target.dataset.n) { mem.names[+e.target.dataset.n] = e.target.value; save(); } else if (e.target.id === 'five') $('#err').textContent = ''; });
@@ -256,11 +263,11 @@ $('#quity').onclick = () => { $('#quit').close(); G = mem.game = null; go('home'
 async function makeImage() {
   const withName = $('#wn').checked, r = ranking(), W = 1080, H = 1350, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
   const F = '"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif';
-  try { await document.fonts.load('900 60px "Zen Kaku Gothic New"', '伝わったつもり呪い度'); } catch (e) {}
+  try { await document.fonts.load('900 60px "Zen Kaku Gothic New"', '伝わったつもり呪い度音かたちことばまぜる'); } catch (e) {}
   x.fillStyle = '#F7F1E6'; x.fillRect(0, 0, W, H);
   const im = app.querySelector('.art') || new Image(); if (!im.src) im.src = 'art.webp'; try { await im.decode(); x.globalCompositeOperation = 'multiply'; x.drawImage(im, 240, 40, 600, 315); } catch (e) {} x.globalCompositeOperation = 'source-over';
   const fit = (t, s, m) => { do { x.font = `900 ${s}px ${F}`; s -= 2; } while (x.measureText(t).width > m && s > 20); };
-  x.fillStyle = '#1F3B63'; x.textAlign = 'center'; fit('伝わったつもり', 84, 900); x.fillText('伝わったつもり', W / 2, 455); x.font = `700 32px ${F}`; x.fillText('きょうの呪い度', W / 2, 515);
+  x.fillStyle = '#1F3B63'; x.textAlign = 'center'; fit('伝わったつもり', 84, 900); x.fillText('伝わったつもり', W / 2, 455); x.font = `700 32px ${F}`; x.fillText('きょうの呪い度（' + MODE[modeOf(G.ways)].n + '）', W / 2, 515);
   const h = Math.min(150, 690 / r.length);
   r.forEach((i, n) => {
     const y = 555 + n * h; x.fillStyle = n ? '#FFFCF5' : '#F6C93F'; x.shadowColor = 'rgba(70,45,15,.25)'; x.shadowBlur = 10; x.shadowOffsetY = 4; x.fillRect(90, y, 900, h - 14); x.shadowColor = 'transparent';
