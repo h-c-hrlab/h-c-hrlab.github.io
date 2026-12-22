@@ -131,6 +131,8 @@
   .rlines li{display:grid;grid-template-columns:3.2em 1fr auto auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dotted var(--rule)}
   .rlines li.ln{grid-template-columns:1fr auto;gap:2px}
   .rlines li button.main{display:grid;grid-template-columns:3.2em 1fr auto;gap:6px;align-items:center;text-align:left;min-height:40px;min-width:0;font-family:var(--mono)}
+  .rlines .d{white-space:nowrap}
+  .rlines.q li button.main{grid-template-columns:5.2em 1fr auto}
   .rlines .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rlines .t i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:1px}
   .rlines .a{text-align:right;white-space:nowrap}
@@ -625,11 +627,11 @@
       : db.spends.filter((s) => ym(s.date) === recMonth);
     list = list.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     $('r-sub').textContent = q ? '「' + q + '」でさがした結果（全期間）' : recMonth.slice(0, 4) + '年' + (+recMonth.slice(5)) + '月ぶん';
-    const ul = $('lines'); ul.innerHTML = '';
+    const ul = $('lines'); ul.innerHTML = ''; ul.classList.toggle('q', !!q);
     list.forEach((s) => {
       const li = document.createElement('li'); li.className = 'ln';
       const main = document.createElement('button'); main.type = 'button'; main.className = 'main';
-      const d = document.createElement('span'); d.textContent = (q ? s.date.slice(2, 4) + '/' : '') + (+s.date.slice(5, 7)) + '/' + (+s.date.slice(8));
+      const d = document.createElement('span'); d.className = 'd'; d.textContent = (q ? s.date.slice(2, 4) + '/' : '') + (+s.date.slice(5, 7)) + '/' + (+s.date.slice(8));
       const t = document.createElement('span'); t.className = 't';
       (s.oshi || []).map(oshiById).filter(Boolean).forEach((o) => t.append(oshiChip(o)));
       t.append((s.title || CATS[s.cat]) + (s.rid ? ' ↻' : ''));
