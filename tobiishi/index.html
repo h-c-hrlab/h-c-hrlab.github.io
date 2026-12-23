@@ -117,6 +117,7 @@
   dialog{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%}
   dialog::backdrop{background:rgba(37,35,31,.5)}
   .done{background:#FAF8F2;border:1px solid var(--sand-2);padding:18px 16px;max-height:88vh;overflow:auto}
+  .done h2:focus{outline:none}
   .done h2{text-align:center;font-size:24px;letter-spacing:.2em}
   .seal{display:block;margin:4px auto 8px;width:74px;height:74px;border:3px solid var(--shu);border-radius:50%;color:var(--shu);display:grid;place-items:center;font-family:var(--mincho);font-weight:800;font-size:17px;line-height:1.1;text-align:center;transform:rotate(-10deg)}
   .words{list-style:none;margin:8px 0;padding:0}
@@ -169,13 +170,13 @@
   <section id="pane-play" class="pane hide">
     <div class="play-head"><button class="back" id="btn-back" type="button">← もどる</button><span class="play-title" id="play-title"></span><span class="need" id="play-need"></span></div>
     <div class="garden" id="garden"><svg class="trail" id="trail" aria-hidden="true"></svg><div class="grid" id="grid" role="grid" aria-label="庭の石"></div></div>
-    <div class="steps" id="steps" aria-live="polite"></div>
-    <p class="msg" id="play-msg" role="status" style="text-align:center"></p>
-    <div class="tools">
+    <div class="tools" style="margin-top:16px">
       <button class="btn" id="btn-undo" type="button">ひとつ戻る</button>
       <button class="btn" id="btn-reset" type="button">はじめから</button>
       <button class="btn moss" id="btn-hint" type="button">ヒント</button>
     </div>
+    <div class="steps" id="steps" aria-live="polite"></div>
+    <p class="msg" id="play-msg" role="status" style="text-align:center"></p>
     <p class="tally" id="tally"></p>
   </section>
 
@@ -256,7 +257,7 @@
 <dialog id="dlg-done" aria-labelledby="done-h">
   <div class="done">
     <span class="seal" id="done-seal">渡<br>了</span>
-    <h2 id="done-h">渡りました</h2>
+    <h2 id="done-h" tabindex="-1">渡りました</h2>
     <p class="small" style="text-align:center" id="done-note"></p>
     <ul class="words" id="done-words"></ul>
     <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="btn-done-close" type="button">庭を見る</button><button class="btn main" id="btn-next" type="button">次の庭へ</button></div>
@@ -361,7 +362,8 @@
       if (i === ans[0]) s.classList.add('start'); if (i === ans[ans.length - 1]) s.classList.add('goal');
       s.setAttribute('aria-label', ch + (i === ans[0] ? '（入口）' : i === ans[ans.length - 1] ? '（出口）' : ''));
       s.addEventListener('click', () => step(i)); grid.append(s); });
-    PANES.forEach((p) => $('pane-' + p).classList.add('hide')); $('pane-play').classList.remove('hide');
+    curTab = mode === 'lv' ? 'levels' : mode === 'hard' ? 'hard' : 'today';
+    PANES.forEach((p) => { $('pane-' + p).classList.add('hide'); $('tab-' + p).setAttribute('aria-selected', p === curTab ? 'true' : 'false'); }); $('pane-play').classList.remove('hide');
     $('play-msg').textContent = ''; draw(); track('level_start', { mode, n: mode === 'day' ? 0 : n });
     window.scrollTo({ top: 0 });
   }
@@ -411,7 +413,7 @@
     const ul = $('done-words'); ul.textContent = '';
     ws.forEach((w) => { const li = document.createElement('li'); li.innerHTML = '<b>' + esc(w) + '</b><span>' + esc(D.words[w] || '') + '</span><a href="https://kotobank.jp/search?q=' + encodeURIComponent(w) + '" target="_blank" rel="noopener">意味を調べる</a>'; ul.append(li); });
     const nx = nextOf(); $('btn-next').classList.toggle('hide', !nx); $('btn-next').textContent = nx && nx.pay ? '次の庭（買い切り）' : '次の庭へ';
-    $('dlg-done').showModal();
+    $('dlg-done').showModal(); $('done-h').focus();
   }
   function nextOf() {
     if (G.mode === 'lv') return G.n < D.levels.length ? { mode: 'lv', n: G.n + 1, pay: G.n + 1 > FREE_LV && !owned() } : null;
@@ -421,7 +423,7 @@
   }
   $('btn-next').addEventListener('click', () => { const nx = nextOf(); $('dlg-done').close(); if (!nx) return; if (nx.pay) return paywall(nx.mode === 'hard' ? 'hard' : 'levels'); startGame(nx.mode, nx.n); });
   $('btn-done-close').addEventListener('click', () => $('dlg-done').close());
-  $('btn-undo').addEventListener('click', () => { if (G && G.path.length > 1) { G.path.pop(); draw(); } });
+  $('btn-undo').addEventListener('click', () => { if (G && G.path.length > 1) { G.path.pop(); $('play-msg').textContent = ''; draw(); } });
   $('btn-reset').addEventListener('click', () => { if (G) { G.path = [G.ans[0]]; $('play-msg').textContent = ''; draw(); } });
   $('btn-hint').addEventListener('click', () => {
     if (!G || G.done) return;
